@@ -170,6 +170,17 @@ body.dot-live-theme .studio-card,body.dot-live-theme .glass-card,body.dot-live-t
 .dot-live-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dot-live-controls button{padding:9px 14px;border-radius:10px;border:1px solid #55436a;background:#282039;color:#f5edff;cursor:pointer}
 .dot-live-controls input[type=range]{width:210px;max-width:100%;accent-color:#bc80ff}
+
+/* v2.0.1: Global update notification and transparent icon */
+#dotGlobalUpdateBadge{display:none;align-items:center;gap:6px;border:1px solid #b679f7;border-radius:999px;background:#35204f;color:#f6e8ff;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+#dotGlobalUpdateBadge.is-visible{display:inline-flex}
+#dotGlobalUpdateToast{position:fixed;top:18px;right:18px;z-index:9999;width:min(390px,calc(100vw - 36px));padding:18px;background:linear-gradient(145deg,#2c1b43,#151121);border:1px solid #aa6cf0;border-radius:18px;box-shadow:0 15px 50px #0009;color:#f6ecff;display:none}
+#dotGlobalUpdateToast.is-visible{display:block;animation:dotToastIn .25s ease-out}
+#dotGlobalUpdateToast p{margin:9px 0 14px;color:#cfc0de;font-size:13px;line-height:1.45}
+#dotGlobalUpdateToast button{border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
+#dotGlobalUpdateGo{background:linear-gradient(110deg,#9c4cf0,#d447e6);color:#fff}
+#dotGlobalUpdateLater{border:1px solid #73588d;color:#e9d8f8;background:#281d37;margin-left:8px}
+@keyframes dotToastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 </style>
 <style>
 #dotSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#2c1748 0%,#130c22 44%,#090810 100%);transition:opacity .55s ease,visibility .55s ease;overflow:hidden;pointer-events:auto}
@@ -277,6 +288,7 @@ setTimeout(finish,6500);
 
         <!-- Sağ Taraf: Önizleme Rozeti & Backend Kurulumu Butonu -->
         <div class="flex items-center gap-2.5">
+            <button id="dotGlobalUpdateBadge" type="button" aria-label="Güncelleme mevcut">🔔 Güncelleme var</button>
             <span id="dotEngineBadge" role="status" aria-live="polite" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/90 border border-zinc-800 text-zinc-300">
                 <span id="dotEngineDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                 <span id="dotEngineText">Motor kontrol ediliyor</span>
@@ -289,6 +301,13 @@ setTimeout(finish,6500);
             </button>
         </div>
     </header>
+
+    <aside id="dotGlobalUpdateToast" role="status" aria-live="polite" aria-label="DOT Media güncelleme bildirimi">
+      <strong>✨ DOT Media güncellemesi hazır!</strong>
+      <p id="dotGlobalUpdateText">Yeni sürüm yayınlandı.</p>
+      <button id="dotGlobalUpdateGo" type="button">💜 Güncelle</button>
+      <button id="dotGlobalUpdateLater" type="button">Daha Sonra</button>
+    </aside>
 
     <!-- Ana İçerik -->
     <main id="originalMain" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pb-16 pt-4 sm:pt-8 space-y-6">
@@ -1706,6 +1725,17 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  const status=message=>el('dotUpdateStatus').textContent=message;
  const note=message=>{el('dotUpdateNotes').textContent=String(message||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/^#+\s*/gm,'').trim()};
  const showNotice=visible=>el('dotUpdateNotice').classList.toggle('hidden',!visible);
+ const globalToast=el('dotGlobalUpdateToast'),globalBadge=el('dotGlobalUpdateBadge');
+ let dismissedVersion=null;
+ function globalNotice(version){
+  globalBadge.classList.add('is-visible');
+  el('dotGlobalUpdateText').textContent='v'+version+' sürümü hazır. İstersen şimdi güvenli şekilde güncelleyebilirsin.';
+  if(dismissedVersion!==version)globalToast.classList.add('is-visible');
+ }
+ function hideGlobalToast(){globalToast.classList.remove('is-visible');dismissedVersion=release?.latest||null}
+ globalBadge.addEventListener('click',()=>{dismissedVersion=null;globalToast.classList.add('is-visible')});
+ el('dotGlobalUpdateLater').addEventListener('click',hideGlobalToast);
+ el('dotGlobalUpdateGo').addEventListener('click',()=>{hideGlobalToast();el('dotUpdateInstall').click()});
  async function check(automatic=false){
   if(!api()?.update_check)return;
   if(!automatic)status('GitHub sürümleri kontrol ediliyor...');
@@ -1721,10 +1751,8 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
    note(r.notes);
    if(r.newer&&r.can_install){
     el('dotUpdateInstall').classList.remove('hidden');showNotice(true);
-    if(automatic){
-     const b=el('dotUpdateNotice');b.scrollIntoView({behavior:'smooth',block:'center'});
-    }
-   }
+    globalNotice(r.latest);
+   }else{globalBadge.classList.remove('is-visible');globalToast.classList.remove('is-visible')}
   }catch(e){if(!automatic)status('Kontrol hatası: '+e.message)}
  }
  async function init(){
@@ -1745,7 +1773,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
   catch(e){status(String(e))}
  });
  el('dotUpdateCheck').addEventListener('click',()=>check(false));
- el('dotUpdateNoticeLater').addEventListener('click',()=>showNotice(false));
+ el('dotUpdateNoticeLater').addEventListener('click',()=>{showNotice(false);hideGlobalToast()});
  el('dotUpdateNoticeInstall').addEventListener('click',()=>el('dotUpdateInstall').click());
  el('dotUpdateInstall').addEventListener('click',async()=>{
   if(!release?.can_install||!release.newer)return;
