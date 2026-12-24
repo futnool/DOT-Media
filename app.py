@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '1.9.8'
+APP_VERSION = '2.0.0'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -162,6 +162,30 @@ class API:
         except (OSError, ValueError): self.known_downloads = {}
         self._start_tray_if_enabled()
 
+    def gallery_favorites(self):
+        path = OUTPUT / '.dot_favorites.json'
+        try:
+            data = json.loads(path.read_text(encoding='utf-8'))
+            return data if isinstance(data, list) else []
+        except (OSError, ValueError):
+            return []
+
+    def gallery_toggle_favorite(self, relative):
+        path = (OUTPUT / str(relative)).resolve()
+        if not path.is_relative_to(OUTPUT.resolve()) or not path.is_file():
+            return {'error': 'Geçersiz dosya.'}
+        favorites = set(self.gallery_favorites())
+        key = str(path.relative_to(OUTPUT.resolve()))
+        if key in favorites: favorites.remove(key)
+        else: favorites.add(key)
+        (OUTPUT / '.dot_favorites.json').write_text(json.dumps(sorted(favorites), ensure_ascii=False), encoding='utf-8')
+        return {'ok': True, 'favorite': key in favorites}
+
+    def engine_status(self):
+        import yt_dlp
+        return {'app_version': APP_VERSION, 'yt_dlp': getattr(getattr(yt_dlp, 'version', None), '__version__', 'bilinmiyor'),
+                'ffmpeg': bool(ffmpeg_path()), 'download_dir': str(OUTPUT)}
+
     # GitHub Releases updater. Only the configured owner/repository is queried.
     # Downloads require a SHA-256 digest published in GitHub's release asset metadata
     # or a matching .sha256 sidecar. No arbitrary URLs are executed.
@@ -187,12 +211,12 @@ class API:
             return {'error': 'Önce GitHub depo adresini kaydet.'}
         try:
             req = urllib.request.Request('https://api.github.com/repos/' + repo + '/releases/latest',
-                headers={'User-Agent': 'DOT-Media-Updater/1.9.8', 'Accept': 'application/vnd.github+json'})
+                headers={'User-Agent': 'DOT-Media-Updater/2.0.0', 'Accept': 'application/vnd.github+json'})
             with urllib.request.urlopen(req, timeout=12) as res:
                 data = json.load(res)
             tag = str(data.get('tag_name', ''))
             version = self._version_tuple(tag)
-            if version is None: return {'error': 'GitHub sürüm etiketi v1.9.8 biçiminde olmalı.'}
+            if version is None: return {'error': 'GitHub sürüm etiketi v2.0.0 biçiminde olmalı.'}
             assets = data.get('assets', [])
             installer = next((a for a in assets if a.get('name') == f'DOT-Media-Setup-v{version[0]}.{version[1]}.{version[2]}.exe'), None)
             digest = (installer or {}).get('digest', '')
@@ -232,7 +256,7 @@ class API:
         target = OUTPUT / ('DOT-Media-Setup-v' + latest + '.exe')
         partial = target.with_suffix('.exe.part')
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'DOT-Media-Updater/1.9.8'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'DOT-Media-Updater/2.0.0'})
             hasher = hashlib.sha256()
             size = 0
             with urllib.request.urlopen(req, timeout=30) as response, partial.open('wb') as file:
@@ -428,7 +452,7 @@ class API:
         return {'path':str(report)}
 
     def gallery_files(self, platform='all', limit=240):
-        extensions={'.mp4','.m4v','.mov','.webm','.jpg','.jpeg','.png','.webp','.mp3','.m4a','.wav'}
+        extensions={'.mp4','.m4v','.mov','.webm','.jpg','.jpeg','.png','.webp','.gif','.mp3','.m4a','.wav','.flac','.ogg'}
         files=[]
         for root,dirs,names in os.walk(OUTPUT):
             dirs[:]=[d for d in dirs if not d.startswith('.')]
@@ -440,7 +464,7 @@ class API:
                 if platform not in ('all',group): continue
                 try: stat=path.stat()
                 except OSError: continue
-                files.append({'name':name,'relative':str(relative),'size':stat.st_size,'modified':stat.st_mtime,'platform':group,'video':path.suffix.lower() in ('.mp4','.m4v','.mov','.webm'),'image':path.suffix.lower() in ('.jpg','.jpeg','.png','.webp')})
+                files.append({'name':name,'relative':str(relative),'size':stat.st_size,'modified':stat.st_mtime,'platform':group,'video':path.suffix.lower() in ('.mp4','.m4v','.mov','.webm'),'image':path.suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif'), 'kind': ('video' if path.suffix.lower() in ('.mp4','.m4v','.mov','.webm') else 'image' if path.suffix.lower() in ('.jpg','.jpeg','.png','.webp','.gif') else 'audio')})
         files.sort(key=lambda f:f['modified'],reverse=True)
         return files[:min(max(int(limit),1),500)]
     def open_gallery_file(self, relative):
