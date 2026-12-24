@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '1.9.6'
+APP_VERSION = '1.9.8'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -166,7 +166,7 @@ class API:
     # Downloads require a SHA-256 digest published in GitHub's release asset metadata
     # or a matching .sha256 sidecar. No arbitrary URLs are executed.
     def update_get_config(self):
-        return {'version': APP_VERSION, 'repo': self.preferences.get('update_repo', '')}
+        return {'version': APP_VERSION, 'repo': self.preferences.get('update_repo', 'futnool/DOT-Media')}
 
     def update_set_repo(self, repo):
         repo = str(repo or '').strip().removeprefix('https://github.com/').strip('/')
@@ -182,17 +182,17 @@ class API:
         return tuple(map(int, nums.groups())) if nums else None
 
     def update_check(self):
-        repo = self.preferences.get('update_repo', '')
+        repo = self.preferences.get('update_repo', 'futnool/DOT-Media')
         if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo):
             return {'error': 'Önce GitHub depo adresini kaydet.'}
         try:
             req = urllib.request.Request('https://api.github.com/repos/' + repo + '/releases/latest',
-                headers={'User-Agent': 'DOT-Media-Updater/1.9.5', 'Accept': 'application/vnd.github+json'})
+                headers={'User-Agent': 'DOT-Media-Updater/1.9.8', 'Accept': 'application/vnd.github+json'})
             with urllib.request.urlopen(req, timeout=12) as res:
                 data = json.load(res)
             tag = str(data.get('tag_name', ''))
             version = self._version_tuple(tag)
-            if version is None: return {'error': 'GitHub sürüm etiketi v1.9.5 biçiminde olmalı.'}
+            if version is None: return {'error': 'GitHub sürüm etiketi v1.9.8 biçiminde olmalı.'}
             assets = data.get('assets', [])
             installer = next((a for a in assets if a.get('name') == f'DOT-Media-Setup-v{version[0]}.{version[1]}.{version[2]}.exe'), None)
             digest = (installer or {}).get('digest', '')
@@ -232,7 +232,7 @@ class API:
         target = OUTPUT / ('DOT-Media-Setup-v' + latest + '.exe')
         partial = target.with_suffix('.exe.part')
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'DOT-Media-Updater/1.9.5'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'DOT-Media-Updater/1.9.8'})
             hasher = hashlib.sha256()
             size = 0
             with urllib.request.urlopen(req, timeout=30) as response, partial.open('wb') as file:
@@ -247,8 +247,20 @@ class API:
             partial.replace(target)
             if os.name != 'nt':
                 return {'ok':True,'path':str(target),'message':'Windows dışında otomatik kurulum başlatılmaz.'}
-            subprocess.Popen([str(target)], creationflags=getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0))
-            return {'ok':True,'path':str(target),'message':'Kurulum açıldı. DOT Media uygulamasını kapatıp kurulum adımlarını tamamla.'}
+            # Inno Setup preserves the existing AppId and install directory. The installer
+            # is verified above and runs quietly after DOT Media closes.
+            subprocess.Popen([str(target), '/VERYSILENT', '/SUPPRESSMSGBOXES',
+                              '/NORESTART', '/CLOSEAPPLICATIONS'],
+                             creationflags=getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0))
+            def close_for_update():
+                time.sleep(1.0)  # Allow the JS bridge to receive the response.
+                try:
+                    if self.tray_icon is not None: self.tray_icon.stop()
+                except Exception: logging.exception('Tray kapanisi')
+                try: webview.windows[0].destroy()
+                except Exception: logging.exception('Guncelleme kapanisi')
+            threading.Thread(target=close_for_update, daemon=True).start()
+            return {'ok':True,'path':str(target),'message':'Güncelleme doğrulandı. DOT Media kapanacak ve mevcut kurulum güncellenecek.'}
         except Exception as exc:
             logging.exception('Güncelleme indirilemedi')
             return {'error': 'Güncelleme indirilemedi: '+str(exc)[:220]}
