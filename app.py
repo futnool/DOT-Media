@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.0.2'
+APP_VERSION = '2.0.3'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -659,15 +659,33 @@ class API:
                 opts.update({'format':'bestaudio/best','postprocessors':[{'key':'FFmpegExtractAudio','preferredcodec':'mp3','preferredquality':bitrate}]})
             else:
                 h={'1080p':1080,'720p':720}.get(quality)
-                opts['format']=f'bestvideo[height<={h}]+bestaudio/best[height<={h}]/best' if h else 'bestvideo+bestaudio/best'
-                opts['merge_output_format']='mp4'
-                if not ff: opts['format']=f'best[height<={h}]/best' if h else 'best'
-            with YoutubeDL(opts) as ydl:
-                info=ydl.extract_info(url,download=True)
-                self._set(jid,title=info.get('title') or 'İndirilen medya')
-                target=ydl.prepare_filename(info)
-                if kind=='audio': target=str(Path(target).with_suffix('.mp3'))
-                elif ff: target=str(Path(target).with_suffix('.mp4'))
+                # YouTube may not expose the requested resolution or a separate
+                # video/audio pair. Fall back to a playable lower/higher format
+                # instead of aborting with 'Requested format is not available'.
+                if ff:
+                    opts['format'] = (f'bestvideo[height<={h}]+bestaudio/'
+                                      f'best[height<={h}]/bestvideo+bestaudio/best') if h else 'bestvideo+bestaudio/best'
+                    opts['merge_output_format'] = 'mp4'
+                else:
+                    opts['format'] = f'best[height<={h}]/best' if h else 'best'
+            try:
+                with YoutubeDL(opts) as ydl:
+                    info=ydl.extract_info(url,download=True)
+                    target=ydl.prepare_filename(info)
+            except Exception as first_error:
+                # Do not retry authentication, network, or permission failures.
+                message=str(first_error).lower()
+                if kind != 'video' or 'requested format is not available' not in message:
+                    raise
+                logging.warning('Requested format unavailable; retrying best format for %s', jid)
+                fallback_opts=dict(opts, format='best', merge_output_format='mp4')
+                with YoutubeDL(fallback_opts) as ydl:
+                    info=ydl.extract_info(url,download=True)
+                    target=ydl.prepare_filename(info)
+            self._set(jid,title=info.get('title') or 'İndirilen medya')
+            if kind=='audio': target=str(Path(target).with_suffix('.mp3'))
+            elif ff and info.get('requested_downloads') and len(info['requested_downloads'])>1:
+                target=str(Path(target).with_suffix('.mp4'))
             self._set(jid,progress=100,status='done',path=target)
             self._remember(url,target)
         except Exception as e:
@@ -1066,21 +1084,21 @@ class API:
         except Exception as exc:
             self._set(jid,status='error',error=('Video erişimi reddedildi (403). ' if '403' in str(exc) else '')+str(exc)[:220])
 
-    def instagram_profile_scan(self, username, limit=25):
+    def instagram_profile_scan(self, username, limit=4):
         username=str(username).strip().lstrip('@')
         if not re.fullmatch(r'[A-Za-z0-9._]{1,30}',username): return {'error':'Geçerli Instagram kullanıcı adı gir.'}
         try: limit=int(limit)
-        except (ValueError,TypeError):limit=25
-        if limit not in (10,25,50,100): return {'error':'10, 25, 50 veya 100 gönderi seç.'}
+        except (ValueError,TypeError):limit=4
+        if limit < 1 or limit > 100 or limit % 4: return {'error':'Gönderi sayısı 4’ün katı olmalı (en fazla 100).'}
         try:
             with self.ig_lock:
                 loader=self.ig_loader if self.ig_loader else self._ig_loader()
                 profile=instaloader.Profile.from_username(loader.context,username)
-                if profile.is_private: return {'error':'Gizli profiller girişsiz indirilemez.'}
+                if profile.is_private and self.ig_loader is None: return {'error':'Gizli profillere girişsiz erişilemez.'}
                 posts=[]
                 for post in profile.get_posts():
                     if len(posts)>=limit: break
-                    posts.append({'shortcode':post.shortcode,'date':post.date_utc.strftime('%Y-%m-%d'),'type':'Reels / Video' if post.is_video else 'Fotoğraf / Galeri','url':f'https://www.instagram.com/p/{post.shortcode}/'})
+                    posts.append({'shortcode':post.shortcode,'date':post.date_utc.strftime('%Y-%m-%d'),'type':'Reels / Video' if post.is_video else 'Fotoğraf / Galeri','thumbnail':str(post.url or ''),'url':f'https://www.instagram.com/p/{post.shortcode}/'})
             with self.profile_lock:self.profile_results[username]=posts
             return {'ok':True,'username':username,'posts':posts,'count':len(posts),'note':'Instagram erişimi sınırlayabilir; yalnızca erişilebilir gönderiler gösterilir.'}
         except Exception as exc:return {'error':'Profil okunamadı. Instagram erişimi sınırlamış olabilir: '+str(exc)[:180]}
