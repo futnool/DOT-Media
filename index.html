@@ -174,13 +174,15 @@ body.dot-live-theme .studio-card,body.dot-live-theme .glass-card,body.dot-live-t
 /* v2.0.1: Global update notification and transparent icon */
 #dotGlobalUpdateBadge{display:none;align-items:center;gap:6px;border:1px solid #b679f7;border-radius:999px;background:#35204f;color:#f6e8ff;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
 #dotGlobalUpdateBadge.is-visible{display:inline-flex}
-#dotGlobalUpdateToast{position:fixed;top:18px;right:18px;z-index:9999;width:min(390px,calc(100vw - 36px));padding:18px;background:linear-gradient(145deg,#2c1b43,#151121);border:1px solid #aa6cf0;border-radius:18px;box-shadow:0 15px 50px #0009;color:#f6ecff;display:none}
+#dotGlobalUpdateToast{position:fixed;top:50%;left:50%;right:auto;transform:translate(-50%,-50%);z-index:9999;width:min(390px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow-y:auto;box-sizing:border-box;padding:18px;background:linear-gradient(145deg,#2c1b43,#151121);border:1px solid #aa6cf0;border-radius:18px;box-shadow:0 15px 50px #0009;color:#f6ecff;display:none}
 #dotGlobalUpdateToast.is-visible{display:block;animation:dotToastIn .25s ease-out}
+#dotGlobalUpdateBackdrop{display:none;position:fixed;inset:0;z-index:9998;background:rgba(7,5,16,.65);backdrop-filter:blur(3px)}
+#dotGlobalUpdateBackdrop.is-visible{display:block}
 #dotGlobalUpdateToast p{margin:9px 0 14px;color:#cfc0de;font-size:13px;line-height:1.45}
 #dotGlobalUpdateToast button{border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
 #dotGlobalUpdateGo{background:linear-gradient(110deg,#9c4cf0,#d447e6);color:#fff}
 #dotGlobalUpdateLater{border:1px solid #73588d;color:#e9d8f8;background:#281d37;margin-left:8px}
-@keyframes dotToastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dotToastIn{from{opacity:0;transform:translate(-50%,calc(-50% - 12px))}to{opacity:1;transform:translate(-50%,-50%)}}
 </style>
 <style>
 #dotSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#2c1748 0%,#130c22 44%,#090810 100%);transition:opacity .55s ease,visibility .55s ease;overflow:hidden;pointer-events:auto}
@@ -309,6 +311,7 @@ setTimeout(finish,6500);
         </div>
     </header>
 
+    <div id="dotGlobalUpdateBackdrop" aria-hidden="true"></div>
     <aside id="dotGlobalUpdateToast" role="status" aria-live="polite" aria-label="DOT Media güncelleme bildirimi">
       <strong>✨ DOT Media güncellemesi hazır!</strong>
       <p id="dotGlobalUpdateText">Yeni sürüm yayınlandı.</p>
@@ -612,7 +615,8 @@ setTimeout(finish,6500);
 
 <div id="profilePage" class="studio-page hidden space-y-6">
   <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs">v1.8</span></div>
-  <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><select id="profileLimit" class="studio-field"><option value="10">Son 10</option><option value="25" selected>Son 25</option><option value="50">Son 50</option><option value="100">Son 100</option></select><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></section>
+  <div class="space-y-2"><label for="profileSavedSelect" class="studio-muted text-xs font-bold">💜 Kayıtlı Profillerim</label><div class="flex flex-wrap gap-2 items-center"><select id="profileSavedSelect" class="studio-field flex-1 min-w-[170px]" aria-label="Kayıtlı Instagram profili seç"><option value="">Kayıtlı profil seç...</option></select><button id="profileSave" class="studio-button" type="button">♡ Profili Kaydet</button><button id="profileRemove" class="studio-button" type="button">🗑 Kaydı Sil</button></div><p class="studio-muted text-xs">Kayıtlar yalnızca bu bilgisayarda saklanır. Listeden bir profil seçince ilk 4 gönderi otomatik taranır.</p></div>
+  <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><span class="studio-muted text-xs self-center">İlk 4 gönderi otomatik gösterilir</span><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div><div class="flex flex-wrap gap-2"><button id="profileMore" class="studio-button hidden" type="button">＋ 4 Daha Göster</button><button id="profileStories" class="studio-button" type="button">◎ Bu Profilin Hikâyeleri</button></div></section>
 </div>
 <div id="galleryPage" class="studio-page hidden space-y-6">
   <section class="studio-card space-y-4"><div class="flex justify-between items-center flex-wrap gap-2"><div><h2 class="text-2xl font-black">▧ DOT Galeri</h2><p class="studio-muted">İndirdiğin dosyaları tek yerden yönet.</p></div><button id="galleryRefresh" class="studio-button">↻ Yenile</button></div><div class="flex flex-wrap gap-2"><input id="dotGallerySearch" class="studio-field" placeholder="🔎 Dosya adında ara" aria-label="Galeride ara"><select id="dotGallerySort" class="studio-field"><option value="new">En yeni</option><option value="old">En eski</option><option value="name">Dosya adı</option><option value="size">Dosya boyutu</option></select><select id="galleryFilter" class="studio-field"><option value="all">Tüm platformlar</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="rednote">RedNote</option><option value="pinterest">Pinterest</option><option value="other">Diğer</option></select><select id="nebulaKind" class="studio-field" aria-label="Medya türü"><option value="all">Tüm medya</option><option value="video">🎬 Videolar</option><option value="image">🖼️ Görseller ve GIF</option><option value="audio">🎵 Ses dosyaları</option><option value="favorites">💜 Favoriler</option></select><button id="galleryOpenFolder" class="studio-button">📂 Klasörü Aç</button></div><p id="galleryStatus" class="studio-muted" role="status"></p><div id="galleryResults" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div></section>
@@ -1507,22 +1511,84 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
         document.getElementById('galleryFilter').onchange=refreshDotGallery;
         document.getElementById('nebulaKind').onchange=refreshDotGallery;
         document.getElementById('galleryOpenFolder').onclick=()=>bridge()?.open_folder();
+        const profileInput=document.getElementById('profileUsername');
+        const profileSavedSelect=document.getElementById('profileSavedSelect');
+        const PROFILE_SAVED_KEY='dot_ig_saved_profiles_v1';
+        const PROFILE_LAST_KEY='dot_ig_last_profile_v1';
+        const normalizeIgUsername=(value)=>{
+            const raw=String(value||'').trim().replace(/^@/,'');
+            return /^[a-zA-Z0-9._]{1,30}$/.test(raw)?raw:'';
+        };
+        const readSavedProfiles=()=>{
+            try{
+                const data=JSON.parse(localStorage.getItem(PROFILE_SAVED_KEY)||'[]');
+                if(!Array.isArray(data))return [];
+                return [...new Set(data.map(normalizeIgUsername).filter(Boolean))].slice(0,100);
+            }catch(_){return [];}
+        };
+        let savedIgProfiles=readSavedProfiles();
+        const refreshSavedProfiles=()=>{
+            const current=normalizeIgUsername(profileInput.value);
+            profileSavedSelect.replaceChildren(new Option('Kayıtlı profil seç...',''));
+            savedIgProfiles.forEach(name=>profileSavedSelect.add(new Option('@'+name,name)));
+            profileSavedSelect.value=savedIgProfiles.find(name=>name.toLowerCase()===current.toLowerCase())||'';
+        };
+        const persistSavedProfiles=()=>{
+            try{localStorage.setItem(PROFILE_SAVED_KEY,JSON.stringify(savedIgProfiles));}catch(_){showToast('Profil listesi kaydedilemedi.');}
+            refreshSavedProfiles();
+        };
+        document.getElementById('profileSave').addEventListener('click',()=>{
+            const name=normalizeIgUsername(profileInput.value);
+            if(!name)return showToast('Geçerli bir Instagram kullanıcı adı yaz.');
+            if(savedIgProfiles.some(p=>p.toLowerCase()===name.toLowerCase()))return showToast('Bu profil zaten kayıtlı.');
+            if(savedIgProfiles.length>=100)return showToast('En fazla 100 profil kaydedebilirsin.');
+            savedIgProfiles.push(name);persistSavedProfiles();showToast('@'+name+' kaydedildi. 💜');
+        });
+        document.getElementById('profileRemove').addEventListener('click',()=>{
+            const name=profileSavedSelect.value;
+            if(!name)return showToast('Silmek için kayıtlı profil seç.');
+            savedIgProfiles=savedIgProfiles.filter(p=>p!==name);
+            try{if(localStorage.getItem(PROFILE_LAST_KEY)===name)localStorage.removeItem(PROFILE_LAST_KEY);}catch(_){}
+            persistSavedProfiles();showToast('@'+name+' kayıtlı profillerden çıkarıldı.');
+        });
+        profileSavedSelect.addEventListener('change',()=>{
+            const name=profileSavedSelect.value;
+            if(!name)return;
+            profileInput.value=name;
+            dotProfileCount=4;
+            document.getElementById('profileMore').classList.add('hidden');
+            try{localStorage.setItem(PROFILE_LAST_KEY,name);}catch(_){}
+            document.getElementById('profileScan').click();
+        });
+        profileInput.addEventListener('input',refreshSavedProfiles);
+        refreshSavedProfiles();
+        try{
+            const last=localStorage.getItem(PROFILE_LAST_KEY);
+            if(last&&savedIgProfiles.includes(last)){profileInput.value=last;refreshSavedProfiles();}
+        }catch(_){}
         let dotProfileUser='';
+        let dotProfileCount=4;
         const profileStatus=document.getElementById('profileStatus');
         document.getElementById('profileScan').addEventListener('click',async()=>{
             if(!bridge()){profileStatus.textContent='Uygulamayı BASLAT.bat ile aç.';return;}
             const btn=document.getElementById('profileScan');btn.disabled=true;btn.textContent='Taranıyor...';
             profileStatus.textContent='Instagram profili okunuyor. Biraz sürebilir...';
             try{
-                const r=await bridge().instagram_profile_scan(document.getElementById('profileUsername').value,Number(document.getElementById('profileLimit').value));
+                const r=await bridge().instagram_profile_scan(document.getElementById('profileUsername').value,dotProfileCount);
                 if(r.error){profileStatus.textContent=r.error;return;}
                 dotProfileUser=r.username;
+                if(savedIgProfiles.some(p=>p.toLowerCase()===r.username.toLowerCase())){
+                    try{localStorage.setItem(PROFILE_LAST_KEY,savedIgProfiles.find(p=>p.toLowerCase()===r.username.toLowerCase()));}catch(_){}
+                }
+                refreshSavedProfiles();
                 const root=document.getElementById('profileResults');root.replaceChildren();
-                profileStatus.textContent='@'+r.username+' • '+r.count+' erişilebilir gönderi bulundu.';
+                profileStatus.textContent='@'+r.username+' • '+r.count+' erişilebilir gönderi gösteriliyor.';
+                document.getElementById('profileMore').classList.toggle('hidden',r.count<dotProfileCount);
                 for(const post of r.posts){
                     const card=document.createElement('label');card.className='dot-file-card flex items-start gap-3 cursor-pointer';
                     const check=document.createElement('input');check.type='checkbox';check.checked=true;check.className='dot-profile-check mt-1';check.value=post.shortcode;
-                    const detail=document.createElement('div');detail.className='text-sm min-w-0';
+                    const detail=document.createElement('div');detail.className='text-sm min-w-0 flex-1';
+                    if(post.thumbnail){const thumb=document.createElement('img');thumb.src=post.thumbnail;thumb.alt='Gönderi ön izlemesi';thumb.loading='lazy';thumb.referrerPolicy='no-referrer';thumb.className='w-24 h-24 object-cover rounded-xl bg-zinc-900';card.append(thumb);}
                     const title=document.createElement('p');title.textContent=post.type+' • '+post.date;
                     const link=document.createElement('a');link.textContent=post.shortcode;link.href=post.url;link.target='_blank';link.rel='noopener noreferrer';link.className='text-xs text-fuchsia-300';
                     detail.append(title,link);card.append(check,detail);root.append(card);
@@ -1530,6 +1596,20 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
             }catch(e){profileStatus.textContent='Tarama hatası: '+String(e);}
             finally{btn.disabled=false;btn.textContent='🔎 Profili Tara';}
         });
+        document.getElementById('profileUsername').addEventListener('input',()=>{dotProfileCount=4;document.getElementById('profileMore').classList.add('hidden');});
+        document.getElementById('profileMore').onclick=async()=>{
+            if(!dotProfileUser)return showToast('Önce profili tara.');
+            dotProfileCount=Math.min(100,dotProfileCount+4);
+            document.getElementById('profileScan').click();
+        };
+        document.getElementById('profileStories').onclick=()=>{
+            const username=(document.getElementById('profileUsername').value||'').trim().replace(/^@/,'');
+            if(!username)return showToast('Önce kullanıcı adı gir.');
+            document.getElementById('storyUsername').value=username;
+            navigateStudio('stories');
+            document.getElementById('storyInstagram').click();
+            document.getElementById('storySearch').click();
+        };
         document.getElementById('profileSelectAll').onclick=()=>document.querySelectorAll('.dot-profile-check').forEach(c=>c.checked=true);
         document.getElementById('profileSelectNone').onclick=()=>document.querySelectorAll('.dot-profile-check').forEach(c=>c.checked=false);
         document.getElementById('profileDownload').onclick=async()=>{
@@ -1764,15 +1844,15 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  const status=message=>el('dotUpdateStatus').textContent=message;
  const note=message=>{el('dotUpdateNotes').textContent=String(message||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/^#+\s*/gm,'').trim()};
  const showNotice=visible=>el('dotUpdateNotice').classList.toggle('hidden',!visible);
- const globalToast=el('dotGlobalUpdateToast'),globalBadge=el('dotGlobalUpdateBadge');
+ const globalToast=el('dotGlobalUpdateToast'),globalBadge=el('dotGlobalUpdateBadge'),globalBackdrop=el('dotGlobalUpdateBackdrop');
  let dismissedVersion=null;
  function globalNotice(version){
   globalBadge.classList.add('is-visible');
   el('dotGlobalUpdateText').textContent='v'+version+' sürümü hazır. İstersen şimdi güvenli şekilde güncelleyebilirsin.';
-  if(dismissedVersion!==version)globalToast.classList.add('is-visible');
+  if(dismissedVersion!==version){globalToast.classList.add('is-visible');globalBackdrop.classList.add('is-visible');}
  }
- function hideGlobalToast(){globalToast.classList.remove('is-visible');dismissedVersion=release?.latest||null}
- globalBadge.addEventListener('click',()=>{dismissedVersion=null;globalToast.classList.add('is-visible')});
+ function hideGlobalToast(){globalToast.classList.remove('is-visible');globalBackdrop.classList.remove('is-visible');dismissedVersion=release?.latest||null}
+ globalBadge.addEventListener('click',()=>{dismissedVersion=null;globalToast.classList.add('is-visible');globalBackdrop.classList.add('is-visible')});
  el('dotGlobalUpdateLater').addEventListener('click',hideGlobalToast);
  el('dotGlobalUpdateGo').addEventListener('click',()=>{hideGlobalToast();el('dotUpdateInstall').click()});
  async function check(automatic=false){
