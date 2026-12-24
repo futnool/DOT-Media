@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.0.1'
+APP_VERSION = '2.0.2'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -1168,6 +1168,57 @@ class API:
             try: target.unlink(missing_ok=True)
             except OSError: pass
             self._set(jid, status='error', error=str(exc)[:500])
+
+    def read_clipboard_text(self):
+        """Read Unicode clipboard text on Windows, only on explicit user action."""
+        if os.name != 'nt': return {'error': 'Pano okuma yalnızca Windows üzerinde kullanılabilir.'}
+        try:
+            import ctypes
+            from ctypes import wintypes
+            user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
+            CF_UNICODETEXT = 13
+            if not user32.OpenClipboard(None): return {'error': 'Pano şu anda kullanılıyor. Tekrar dene.'}
+            try:
+                handle = user32.GetClipboardData(CF_UNICODETEXT)
+                if not handle: return {'text': ''}
+                kernel32.GlobalLock.argtypes = [wintypes.HGLOBAL]
+                kernel32.GlobalLock.restype = ctypes.c_void_p
+                ptr = kernel32.GlobalLock(handle)
+                if not ptr: return {'text': ''}
+                try: return {'text': ctypes.wstring_at(ptr)[:8192]}
+                finally: kernel32.GlobalUnlock(handle)
+            finally: user32.CloseClipboard()
+        except Exception as exc: return {'error': 'Pano okunamadı: ' + str(exc)[:160]}
+
+    def _job_output_path(self, jid):
+        with self.lock:
+            job = self.jobs.get(str(jid))
+            if not job or job.get('status') != 'done': return None
+            raw = job.get('path')
+        if not raw: return None
+        path = Path(raw).resolve()
+        if not path.exists() or not path.is_relative_to(OUTPUT.resolve()): return None
+        return path
+
+    def open_job_output(self, jid):
+        path = self._job_output_path(jid)
+        if path is None: return {'error': 'Tamamlanan indirme dosyası bulunamadı.'}
+        try:
+            if os.name == 'nt': os.startfile(str(path))
+            else: subprocess.Popen(['xdg-open', str(path)])
+            return {'ok': True}
+        except Exception as exc: return {'error': str(exc)[:200]}
+
+    def reveal_job_output(self, jid):
+        path = self._job_output_path(jid)
+        if path is None: return {'error': 'Tamamlanan indirme dosyası bulunamadı.'}
+        try:
+            if os.name == 'nt':
+                if path.is_dir(): os.startfile(str(path))
+                else: subprocess.Popen(['explorer.exe', '/select,', str(path)])
+            else: subprocess.Popen(['xdg-open', str(path if path.is_dir() else path.parent)])
+            return {'ok': True}
+        except Exception as exc: return {'error': str(exc)[:200]}
 
     def open_folder(self):
         if os.name=='nt':os.startfile(OUTPUT)
