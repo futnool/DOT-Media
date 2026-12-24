@@ -615,7 +615,7 @@ setTimeout(finish,6500);
 
 <div id="profilePage" class="studio-page hidden space-y-6">
   <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs" id="dotProfileVersion">v2.0.4</span></div>
-  <div class="space-y-2"><label for="profileSavedSelect" class="studio-muted text-xs font-bold">💜 Kayıtlı Profillerim</label><div class="flex flex-wrap gap-2 items-center"><select id="profileSavedSelect" class="studio-field flex-1 min-w-[170px]" aria-label="Kayıtlı Instagram profili seç"><option value="">Kayıtlı profil seç...</option></select><button id="profileSave" class="studio-button" type="button">♡ Profili Kaydet</button><button id="profileRemove" class="studio-button" type="button">🗑 Kaydı Sil</button></div><p class="studio-muted text-xs">Kayıtlar yalnızca bu bilgisayarda saklanır. Listeden bir profil seçince ilk 4 gönderi otomatik taranır.</p></div>
+  <div class="space-y-2"><label for="profileSavedSelect" class="studio-muted text-xs font-bold">💜 Kayıtlı Profillerim</label><div class="flex flex-wrap gap-2 items-center"><select id="profileSavedSelect" class="studio-field flex-1 min-w-[170px]" aria-label="Kayıtlı Instagram profili seç"><option value="">Kayıtlı profil seç...</option></select><button id="profileSave" class="studio-button" type="button">♡ Profili Kaydet</button><button id="profileRemove" class="studio-button" type="button">🗑 Kaydı Sil</button></div><p class="studio-muted text-xs">Kayıtlar Windows AppData\Roaming\DOT Media klasöründe tutulur. Profil seçince ilk 4 gönderi taranır.</p><div class="flex flex-wrap gap-2 mt-2"><button id="profileExport" class="studio-button" type="button">📤 JSON Yedeği Al</button><button id="profileImport" class="studio-button" type="button">📥 JSON İçe Aktar</button><input id="profileImportFile" type="file" accept=".json,application/json" class="hidden"><span id="profileSaveStatus" class="studio-muted text-xs self-center" role="status">Kayıt sistemi yükleniyor...</span></div></div>
   <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><span class="studio-muted text-xs self-center">İlk 4 gönderi otomatik gösterilir</span><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div><div class="flex flex-wrap gap-2"><button id="profileMore" class="studio-button hidden" type="button">＋ 4 Daha Göster</button><button id="profileStories" class="studio-button" type="button">◎ Bu Profilin Hikâyeleri</button></div></section>
 </div>
 <div id="galleryPage" class="studio-page hidden space-y-6">
@@ -1552,30 +1552,86 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
                 return [...new Set(data.map(normalizeIgUsername).filter(Boolean))].slice(0,100);
             }catch(_){return [];}
         };
-        let savedIgProfiles=readSavedProfiles();
+        let savedIgProfiles=[];
+        let profilesReady=false;
+        let profilesBusy=false;
+        const profileSaveStatus=document.getElementById('profileSaveStatus');
+        const setProfileStatus=(message)=>{profileSaveStatus.textContent=message;};
         const refreshSavedProfiles=()=>{
             const current=normalizeIgUsername(profileInput.value);
             profileSavedSelect.replaceChildren(new Option('Kayıtlı profil seç...',''));
             savedIgProfiles.forEach(name=>profileSavedSelect.add(new Option('@'+name,name)));
             profileSavedSelect.value=savedIgProfiles.find(name=>name.toLowerCase()===current.toLowerCase())||'';
         };
-        const persistSavedProfiles=()=>{
-            try{localStorage.setItem(PROFILE_SAVED_KEY,JSON.stringify(savedIgProfiles));}catch(_){showToast('Profil listesi kaydedilemedi.');}
+        const persistSavedProfiles=async(next)=>{
+            if(!profilesReady||profilesBusy){showToast('Kayıt sistemi meşgul veya hazır değil.');return false;}
+            profilesBusy=true;
+            let result;
+            try{result=await bridge().profiles_save(next);}catch(e){result={ok:false,error:String(e)};}
+            finally{profilesBusy=false;}
+            if(!result?.ok){setProfileStatus('⚠ '+(result?.error||'Kayıt hatası'));showToast('Profil kaydedilemedi!');return false;}
+            savedIgProfiles=result.profiles;
             refreshSavedProfiles();
+            setProfileStatus('✓ '+savedIgProfiles.length+' profil kalıcı dosyaya kaydedildi.');
+            return true;
         };
-        document.getElementById('profileSave').addEventListener('click',()=>{
+        const initProfileStorage=async()=>{
+            const b=bridge();
+            if(!b?.profiles_load){setProfileStatus('⚠ Kalıcı kayıt API bulunamadı.');return;}
+            try{
+                const loaded=await b.profiles_load();
+                if(!loaded?.ok){setProfileStatus('⚠ '+(loaded?.error||'Kayıtlar okunamadı'));return;}
+                savedIgProfiles=loaded.profiles||[];
+                profilesReady=true;
+                // One-time migration: never replace existing native profiles with an empty WebView list.
+                const legacy=readSavedProfiles();
+                const merged=[...savedIgProfiles];
+                for(const name of legacy){if(!merged.some(x=>x.toLowerCase()===name.toLowerCase()))merged.push(name);}
+                if(merged.length!==savedIgProfiles.length){
+                    const ok=await persistSavedProfiles(merged);
+                    if(ok){try{localStorage.removeItem(PROFILE_SAVED_KEY);}catch(_){}}
+                }
+                refreshSavedProfiles();
+                if(loaded.warning)showToast(loaded.warning);
+                setProfileStatus('✓ '+savedIgProfiles.length+' profil kalıcı kayıt sisteminde.');
+            }catch(e){profilesReady=false;setProfileStatus('⚠ Kayıt sistemi hatası: '+String(e));}
+        };
+        if(bridge()?.profiles_load)initProfileStorage();
+        else window.addEventListener('pywebviewready',initProfileStorage,{once:true});
+        document.getElementById('profileSave').addEventListener('click',async()=>{
             const name=normalizeIgUsername(profileInput.value);
             if(!name)return showToast('Geçerli bir Instagram kullanıcı adı yaz.');
+            if(!profilesReady)return showToast('Kayıt sistemi henüz hazır değil.');
             if(savedIgProfiles.some(p=>p.toLowerCase()===name.toLowerCase()))return showToast('Bu profil zaten kayıtlı.');
-            if(savedIgProfiles.length>=100)return showToast('En fazla 100 profil kaydedebilirsin.');
-            savedIgProfiles.push(name);persistSavedProfiles();showToast('@'+name+' kaydedildi. 💜');
+            if(savedIgProfiles.length>=1000)return showToast('En fazla 1000 profil kaydedebilirsin.');
+            if(await persistSavedProfiles([...savedIgProfiles,name]))showToast('@'+name+' kalıcı kaydedildi. 💜');
         });
-        document.getElementById('profileRemove').addEventListener('click',()=>{
+        document.getElementById('profileRemove').addEventListener('click',async()=>{
             const name=profileSavedSelect.value;
             if(!name)return showToast('Silmek için kayıtlı profil seç.');
-            savedIgProfiles=savedIgProfiles.filter(p=>p!==name);
-            try{if(localStorage.getItem(PROFILE_LAST_KEY)===name)localStorage.removeItem(PROFILE_LAST_KEY);}catch(_){}
-            persistSavedProfiles();showToast('@'+name+' kayıtlı profillerden çıkarıldı.');
+            if(await persistSavedProfiles(savedIgProfiles.filter(p=>p!==name))){
+                try{if(localStorage.getItem(PROFILE_LAST_KEY)===name)localStorage.removeItem(PROFILE_LAST_KEY);}catch(_){}
+                showToast('@'+name+' kayıtlı profillerden çıkarıldı.');
+            }
+        });
+        document.getElementById('profileExport').addEventListener('click',async()=>{
+            if(!profilesReady)return showToast('Kayıt sistemi henüz hazır değil.');
+            const r=await bridge().profiles_export();
+            if(r?.ok){setProfileStatus('✓ JSON yedeği: '+r.path);showToast(r.count+' profil JSON dosyasına aktarıldı.');}
+            else showToast('Yedek alınamadı: '+(r?.error||'Bilinmeyen hata'));
+        });
+        document.getElementById('profileImport').addEventListener('click',()=>document.getElementById('profileImportFile').click());
+        document.getElementById('profileImportFile').addEventListener('change',async(e)=>{
+            const file=e.target.files?.[0];if(!file)return;
+            try{
+                if(!profilesReady)return showToast('Kayıt sistemi henüz hazır değil.');
+                const r=await bridge().profiles_import(await file.text());
+                if(!r?.ok)return showToast('İçe aktarılamadı: '+(r?.error||'Bilinmeyen hata'));
+                savedIgProfiles=r.profiles;refreshSavedProfiles();
+                setProfileStatus('✓ '+savedIgProfiles.length+' profil kalıcı dosyada.');
+                showToast('Profiller başarıyla içe aktarıldı. 💜');
+            }catch(err){showToast('JSON dosyası okunamadı: '+String(err));}
+            finally{e.target.value='';}
         });
         profileSavedSelect.addEventListener('change',()=>{
             const name=profileSavedSelect.value;
