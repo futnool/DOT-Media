@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '1.9.5'
+APP_VERSION = '1.9.6'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -25,15 +25,91 @@ class API:
         webview.windows[0].minimize()
         return True
 
+    def _windows_hwnd(self):
+        """Find this process's visible DOT Media top-level window."""
+        import ctypes
+        from ctypes import wintypes
+        user32 = ctypes.windll.user32
+        process_id = os.getpid()
+        found = []
+        callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def callback(hwnd, unused):
+            pid = wintypes.DWORD()
+            user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+            if pid.value == process_id and user32.IsWindowVisible(hwnd):
+                title_buffer = ctypes.create_unicode_buffer(512)
+                user32.GetWindowTextW(hwnd, title_buffer, 512)
+                if 'DOT Media' in title_buffer.value:
+                    found.append(hwnd)
+                    return False
+            return True
+        user32.EnumWindows(callback_type(callback), 0)
+        return found[0] if found else None
+
     def window_toggle_maximize(self):
         window = webview.windows[0]
-        # pywebview Window does not consistently expose a `maximized` boolean.
-        # Keep an explicit state, synchronized with native maximize/restore events.
+        if os.name != 'nt':
+            if getattr(self, '_dot_is_maximized', False):
+                window.restore()
+                self._dot_is_maximized = False
+            else:
+                window.maximize()
+                self._dot_is_maximized = True
+            return {'maximized': self._dot_is_maximized}
+
+        # Frameless pywebview windows can cover the Windows taskbar when using
+        # native maximize(). Fit the window to the MONITOR WORK AREA instead.
+        import ctypes
+        from ctypes import wintypes
+        user32 = ctypes.windll.user32
+        hwnd = self._windows_hwnd()
+        if not hwnd:
+            return {'error': 'DOT Media pencere taniticisi bulunamadi.'}
+
+        class MONITORINFO(ctypes.Structure):
+            _fields_ = [('cbSize', wintypes.DWORD), ('rcMonitor', wintypes.RECT),
+                        ('rcWork', wintypes.RECT), ('dwFlags', wintypes.DWORD)]
+        monitor_from_window = user32.MonitorFromWindow
+        monitor_from_window.argtypes = [wintypes.HWND, wintypes.DWORD]
+        monitor_from_window.restype = wintypes.HANDLE
+        get_monitor_info = user32.GetMonitorInfoW
+        get_monitor_info.argtypes = [wintypes.HANDLE, ctypes.POINTER(MONITORINFO)]
+        get_monitor_info.restype = wintypes.BOOL
+        set_window_pos = user32.SetWindowPos
+        set_window_pos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int,
+                                   ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
+        set_window_pos.restype = wintypes.BOOL
+        SWP_NOZORDER = 0x0004
+        SWP_NOACTIVATE = 0x0010
         if getattr(self, '_dot_is_maximized', False):
-            window.restore()
+            old = getattr(self, '_dot_restore_rect', None)
+            if old:
+                # A monitor configuration change may make saved coordinates invalid;
+                # native restore still gives a usable fallback.
+                user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+                if not set_window_pos(hwnd, None, old[0], old[1], old[2], old[3],
+                                      SWP_NOZORDER | SWP_NOACTIVATE):
+                    window.restore()
+            else:
+                window.restore()
             self._dot_is_maximized = False
         else:
-            window.maximize()
+            rect = wintypes.RECT()
+            if not user32.GetWindowRect(hwnd, ctypes.byref(rect)):
+                return {'error': 'Pencere boyutu okunamadi.'}
+            self._dot_restore_rect = (rect.left, rect.top,
+                                      rect.right - rect.left, rect.bottom - rect.top)
+            monitor = monitor_from_window(hwnd, 2)  # MONITOR_DEFAULTTONEAREST
+            info = MONITORINFO()
+            info.cbSize = ctypes.sizeof(MONITORINFO)
+            if not monitor or not get_monitor_info(monitor, ctypes.byref(info)):
+                return {'error': 'Windows calisma alani okunamadi.'}
+            work = info.rcWork
+            user32.ShowWindow(hwnd, 9)  # Remove native maximized state if any
+            if not set_window_pos(hwnd, None, work.left, work.top,
+                                  work.right - work.left, work.bottom - work.top,
+                                  SWP_NOZORDER):
+                return {'error': 'Pencere calisma alanina yerlestirilemedi.'}
             self._dot_is_maximized = True
         return {'maximized': self._dot_is_maximized}
 
@@ -1066,6 +1142,4 @@ if __name__=='__main__':
     api = API()
     window = webview.create_window('DOT Media • Medya Merkezi',str(ROOT/'index.html'),js_api=api,width=1150,height=850,min_size=(820,650),background_color='#09090b',frameless=True,easy_drag=False)
     # Sync when users maximize/restore using Windows keyboard shortcuts too.
-    window.events.maximized += lambda: setattr(api, '_dot_is_maximized', True)
-    window.events.restored += lambda: setattr(api, '_dot_is_maximized', False)
     webview.start(debug=False)
