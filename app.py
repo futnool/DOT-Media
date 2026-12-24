@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.0.4'
+APP_VERSION = '2.0.5'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -20,7 +20,105 @@ def ffmpeg_path():
 LOG_FILE = OUTPUT / 'dot_media.log'
 logging.basicConfig(filename=str(LOG_FILE), level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s', encoding='utf-8')
 
+# Persistent user-owned state is deliberately independent of the temporary WebView profile.
+DATA_HOME = Path(os.environ.get('APPDATA') or (Path.home() / '.config')) / 'DOT Media'
+PROFILE_FILE = DATA_HOME / 'instagram_profiles.json'
+PROFILE_BACKUP = DATA_HOME / 'instagram_profiles.backup.json'
+PROFILE_LOCK = threading.RLock()
+
+def _profile_names(values):
+    if not isinstance(values, list):
+        raise ValueError('Profil listesi JSON dizisi olmalı.')
+    result = []
+    seen = set()
+    for value in values:
+        if not isinstance(value, str):
+            continue
+        name = value.strip().lstrip('@')
+        if re.fullmatch(r'[A-Za-z0-9._]{1,30}', name) and name.lower() not in seen:
+            result.append(name)
+            seen.add(name.lower())
+    if len(result) > 1000:
+        raise ValueError('En fazla 1000 profil saklanabilir.')
+    return result
+
+def _read_profile_file(path):
+    data = json.loads(path.read_text(encoding='utf-8'))
+    return _profile_names(data['profiles'] if isinstance(data, dict) else data)
+
+def _atomic_json(path, profiles):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+    try:
+        with temporary.open('w', encoding='utf-8') as handle:
+            json.dump({'schema': 1, 'profiles': profiles, 'updated_at': datetime.datetime.now(datetime.timezone.utc).isoformat()}, handle, ensure_ascii=False, indent=2)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
 class API:
+    def profiles_load(self):
+        with PROFILE_LOCK:
+            try:
+                if PROFILE_FILE.exists():
+                    return {'ok': True, 'profiles': _read_profile_file(PROFILE_FILE), 'source': 'primary'}
+                if PROFILE_BACKUP.exists():
+                    return {'ok': True, 'profiles': _read_profile_file(PROFILE_BACKUP), 'source': 'backup', 'warning': 'Ana dosya bulunamadı; yedekten okundu.'}
+                return {'ok': True, 'profiles': [], 'source': 'new'}
+            except Exception as exc:
+                # Do not silently replace a damaged database with an empty list.
+                logging.exception('Instagram profile read failure')
+                try:
+                    if PROFILE_BACKUP.exists():
+                        return {'ok': True, 'profiles': _read_profile_file(PROFILE_BACKUP), 'source': 'backup', 'warning': 'Ana kayıt okunamadı; yedek yüklendi. Ana dosya değiştirilmedi.'}
+                except Exception:
+                    logging.exception('Instagram backup read failure')
+                return {'ok': False, 'error': 'Kayıt dosyası okunamadı: ' + str(exc)[:160]}
+
+    def profiles_save(self, values):
+        with PROFILE_LOCK:
+            try:
+                profiles = _profile_names(values)
+                # Backup always contains the last known valid primary version.
+                if PROFILE_FILE.exists():
+                    old = _read_profile_file(PROFILE_FILE)
+                    _atomic_json(PROFILE_BACKUP, old)
+                _atomic_json(PROFILE_FILE, profiles)
+                if not PROFILE_BACKUP.exists():
+                    _atomic_json(PROFILE_BACKUP, profiles)
+                return {'ok': True, 'profiles': profiles, 'path': str(PROFILE_FILE)}
+            except Exception as exc:
+                logging.exception('Instagram profile save failure')
+                return {'ok': False, 'error': 'Profil kaydedilemedi: ' + str(exc)[:160]}
+
+    def profiles_export(self):
+        with PROFILE_LOCK:
+            loaded = self.profiles_load()
+            if not loaded.get('ok'):
+                return loaded
+            try:
+                target = OUTPUT / ('DOT_Instagram_Profilleri_' + datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + '.json')
+                _atomic_json(target, loaded['profiles'])
+                return {'ok': True, 'path': str(target), 'count': len(loaded['profiles'])}
+            except Exception as exc:
+                return {'ok': False, 'error': str(exc)[:160]}
+
+    def profiles_import(self, json_text):
+        try:
+            if not isinstance(json_text, str) or len(json_text) > 200000:
+                raise ValueError('Geçersiz veya çok büyük JSON dosyası.')
+            data = json.loads(json_text)
+            names = _profile_names(data['profiles'] if isinstance(data, dict) else data)
+            loaded = self.profiles_load()
+            if not loaded.get('ok'):
+                return loaded
+            merged = _profile_names(loaded['profiles'] + names)
+            return self.profiles_save(merged)
+        except Exception as exc:
+            return {'ok': False, 'error': 'İçe aktarma başarısız: ' + str(exc)[:160]}
+
     def window_minimize(self):
         webview.windows[0].minimize()
         return True
