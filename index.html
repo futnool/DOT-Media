@@ -188,6 +188,18 @@ body.dot-live-theme .studio-card,body.dot-live-theme .glass-card,body.dot-live-t
 @keyframes dotFloat{to{transform:translateY(-19px) rotate(25deg);opacity:.25}}@keyframes dotSlide{to{transform:translateX(140%)}}@keyframes dotBreathe{50%{box-shadow:0 12px 75px #c477fa88,inset 0 1px 2px #ffffff88;transform:scale(1.035)}}@keyframes dotArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#dotSplash,#dotSplash *{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* NEBULA 2.0: progressive enhancement; no dependency on remote assets. */
+#dotUpdateCenter{background:linear-gradient(145deg,rgba(36,25,58,.91),rgba(16,13,30,.91));border:1px solid rgba(173,131,255,.33);box-shadow:0 14px 42px rgba(5,4,13,.2)}
+.nebula-version-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nebula-version{display:flex;flex-direction:column;gap:9px;border:1px solid rgba(175,150,220,.17);background:rgba(140,110,195,.09);padding:18px;border-radius:16px;min-width:0}
+.nebula-version span{font-size:10px;font-weight:800;letter-spacing:.11em;color:#b9a9d4}.nebula-version strong{font-size:clamp(16px,2vw,24px);color:#ddd0ff;overflow-wrap:anywhere}.nebula-version small{font-size:11px;color:#a9a2bb}
+.nebula-update-progress{display:flex;gap:10px;align-items:center;color:#e2d6ff;font-size:12px;padding:10px 13px;border-radius:12px;background:rgba(141,100,211,.16)}.nebula-pulse{height:10px;width:10px;background:#b5a0ff;border-radius:50%;animation:nebulaPulse 1s ease-in-out infinite alternate}@keyframes nebulaPulse{to{opacity:.25;transform:scale(.65)}}
+.nebula-download-card{border:1px solid rgba(166,127,243,.2)!important;background:linear-gradient(110deg,rgba(65,45,93,.23),rgba(22,20,35,.65))!important;transition:border-color .2s}.nebula-download-card:hover{border-color:rgba(180,150,255,.55)!important}
+.nebula-fav{color:#dfb4ff!important}.nebula-mini{position:fixed;right:18px;bottom:18px;z-index:200;max-width:min(310px,calc(100vw - 36px));font-family:inherit}.nebula-mini>button{border:1px solid rgba(191,153,255,.55);background:linear-gradient(135deg,#342253,#1d1634);border-radius:99px;padding:10px 16px;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35);cursor:pointer}.nebula-mini #nebulaMiniPanel{margin-bottom:8px;background:rgba(24,18,39,.97);border:1px solid rgba(185,145,255,.4);border-radius:16px;padding:16px;color:#f1eaff;box-shadow:0 15px 35px #0006}.nebula-mini p{font-size:12px;margin:10px 0}.nebula-mini #nebulaMiniFolder{font-size:12px;background:#392957;border-radius:9px;padding:8px;color:white}.nebula-mini .hidden{display:none!important}
+@media(max-width:580px){.nebula-version-grid{grid-template-columns:1fr}.nebula-mini{right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.nebula-pulse{animation:none}}
+</style>
 </head>
 <body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
 <div id="dotLiveBackdrop" aria-hidden="true"></div>
@@ -577,7 +589,7 @@ setTimeout(finish,6500);
   <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><select id="profileLimit" class="studio-field"><option value="10">Son 10</option><option value="25" selected>Son 25</option><option value="50">Son 50</option><option value="100">Son 100</option></select><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></section>
 </div>
 <div id="galleryPage" class="studio-page hidden space-y-6">
-  <section class="studio-card space-y-4"><div class="flex justify-between items-center flex-wrap gap-2"><div><h2 class="text-2xl font-black">▧ DOT Galeri</h2><p class="studio-muted">İndirdiğin dosyaları tek yerden yönet.</p></div><button id="galleryRefresh" class="studio-button">↻ Yenile</button></div><div class="flex flex-wrap gap-2"><input id="dotGallerySearch" class="studio-field" placeholder="🔎 Dosya adında ara" aria-label="Galeride ara"><select id="dotGallerySort" class="studio-field"><option value="new">En yeni</option><option value="old">En eski</option><option value="name">Dosya adı</option><option value="size">Dosya boyutu</option></select><select id="galleryFilter" class="studio-field"><option value="all">Tüm platformlar</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="rednote">RedNote</option><option value="pinterest">Pinterest</option><option value="other">Diğer</option></select><button id="galleryOpenFolder" class="studio-button">📂 Klasörü Aç</button></div><p id="galleryStatus" class="studio-muted" role="status"></p><div id="galleryResults" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div></section>
+  <section class="studio-card space-y-4"><div class="flex justify-between items-center flex-wrap gap-2"><div><h2 class="text-2xl font-black">▧ DOT Galeri</h2><p class="studio-muted">İndirdiğin dosyaları tek yerden yönet.</p></div><button id="galleryRefresh" class="studio-button">↻ Yenile</button></div><div class="flex flex-wrap gap-2"><input id="dotGallerySearch" class="studio-field" placeholder="🔎 Dosya adında ara" aria-label="Galeride ara"><select id="dotGallerySort" class="studio-field"><option value="new">En yeni</option><option value="old">En eski</option><option value="name">Dosya adı</option><option value="size">Dosya boyutu</option></select><select id="galleryFilter" class="studio-field"><option value="all">Tüm platformlar</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="rednote">RedNote</option><option value="pinterest">Pinterest</option><option value="other">Diğer</option></select><select id="nebulaKind" class="studio-field" aria-label="Medya türü"><option value="all">Tüm medya</option><option value="video">🎬 Videolar</option><option value="image">🖼️ Görseller ve GIF</option><option value="audio">🎵 Ses dosyaları</option><option value="favorites">💜 Favoriler</option></select><button id="galleryOpenFolder" class="studio-button">📂 Klasörü Aç</button></div><p id="galleryStatus" class="studio-muted" role="status"></p><div id="galleryResults" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div></section>
 </div>
 <div id="centerPage" class="studio-page hidden space-y-6">
   <section class="studio-card space-y-3"><h2 class="text-2xl font-black">🛡 DOT Kontrol Merkezi</h2><p class="studio-muted">Hata onarımı, bildirimler ve indirme raporları.</p><div class="flex gap-2 flex-wrap"><button class="studio-button" id="dotCenterRefresh">↻ Yenile</button><button class="studio-button" id="dotExportLogs">📄 Hata Raporu Oluştur</button></div><p id="dotCenterStatus" class="studio-muted"></p></section>
@@ -625,10 +637,12 @@ setTimeout(finish,6500);
     </section>
     <section class="studio-card space-y-4" id="dotUpdateCenter">
       <div><h3>🚀 DOT Media Update Center</h3><p class="studio-muted mt-1">GitHub Releases üzerinden güvenli sürüm kontrolü. İndirmeler SHA-256 ile doğrulanır.</p></div>
+      <div class="nebula-version-grid"><div class="nebula-version"><span>MEVCUT SÜRÜM</span><strong id="nebulaCurrentVersion">v2.0.0</strong><small>Bilgisayarında yüklü</small></div><div class="nebula-version"><span>GITHUB'DAKİ SÜRÜM</span><strong id="nebulaLatestVersion">Kontrol bekleniyor</strong><small id="nebulaReleaseHint">Resmî GitHub Releases</small></div></div>
+      <div class="nebula-update-progress hidden" id="nebulaUpdateProgress"><span class="nebula-pulse"></span><span id="nebulaUpdateProgressText">Güncelleme hazırlanıyor...</span></div>
       <label class="studio-muted block">GitHub depon (kullanıcı/depo)<input id="dotUpdateRepo" class="studio-field block w-full mt-1" placeholder="kullanici/dot-media" autocomplete="off"></label>
       <div class="flex gap-2 flex-wrap"><button id="dotUpdateSave" class="studio-button" type="button">Depoyu Kaydet</button><button id="dotUpdateCheck" class="studio-button" type="button">🔍 Güncellemeleri Kontrol Et</button><button id="dotUpdateInstall" class="studio-button hidden" type="button">⬇ İndir ve Kur</button></div>
       <label class="studio-muted flex items-center gap-2"><input id="dotUpdateAuto" type="checkbox" checked> Açılışta güncellemeleri otomatik kontrol et</label>
-      <p id="dotUpdateStatus" class="studio-muted" role="status">Mevcut sürüm: v1.9.8</p>
+      <p id="dotUpdateStatus" class="studio-muted" role="status">Mevcut sürüm: v2.0.0</p>
       <div id="dotUpdateNotice" class="hidden" style="padding:12px;border:1px solid #a855f7;border-radius:12px;background:rgba(100,35,145,.18)">✨ Yeni sürüm bulundu! <button id="dotUpdateNoticeInstall" class="studio-button" type="button">Güncelle</button> <button id="dotUpdateNoticeLater" class="studio-button" type="button">Daha Sonra</button></div>
       <pre id="dotUpdateNotes" class="studio-muted" style="white-space:pre-wrap;max-height:160px;overflow:auto"></pre>
       <p class="studio-muted">Kurulum başlamadan önce dosyanın SHA-256 değeri doğrulanır. Güncelleme kullanıcı onayıyla başlar; eski sürümü elle kaldırmana gerek yoktur.</p>
@@ -905,14 +919,14 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
                 const empty=document.createElement('p');empty.className='text-xs text-zinc-400 p-5';empty.textContent='Henüz indirme yok.';queueList.append(empty);return;
             }
             for(const item of state.queue.slice(0,100)){
-                const card=document.createElement('div');card.className='dot-file-card space-y-2';
+                const card=document.createElement('div');card.className='dot-file-card nebula-download-card space-y-2';
                 const header=document.createElement('div');header.className='flex justify-between gap-3 items-start';
                 const title=document.createElement('div');title.className='text-xs font-semibold text-zinc-100 break-all';title.textContent=item.title||'Medya';
                 const status=document.createElement('span');status.className='text-xs text-fuchsia-300 shrink-0';
                 const names={done:'✓ Tamamlandı',queued:'⏳ Bekliyor',downloading:'⬇ İndiriliyor',processing:'⚙ İşleniyor',error:'⚠ Hata',cancelled:'İptal'};
                 status.textContent=names[item.status]||item.status||'Bekliyor';header.append(title,status);
                 const bar=document.createElement('div');bar.className='h-2 rounded-full bg-zinc-800 overflow-hidden';
-                const fill=document.createElement('div');fill.className='h-full rounded-full bg-fuchsia-600';fill.style.width=Math.max(0,Math.min(100,Number(item.progress)||0))+'%';bar.append(fill);
+                const fill=document.createElement('div');fill.className='h-full rounded-full bg-fuchsia-600';fill.style.width=Math.max(0,Math.min(100,Number(item.progress)||0))+'%';bar.append(fill);bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(Math.round(Number(item.progress)||0)));
                 const meta=document.createElement('p');meta.className='text-[11px] text-zinc-400';meta.textContent=(Number(item.progress)||0).toFixed(0)+'%'+(item.speed?' • '+item.speed:'')+(item.eta?' • Kalan '+item.eta:'');
                 const controls=document.createElement('div');controls.className='flex gap-2 flex-wrap';
                 const control=(label,action)=>{const btn=document.createElement('button');btn.className='text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5';btn.textContent=label;btn.onclick=async()=>{if(!bridge())return;try{const r=await action();if(r.error)showToast(r.error);else await pollJobs();}catch(e){showToast(String(e));}};controls.append(btn);};
@@ -1403,10 +1417,11 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
             if(!bridge()){galleryStatus.textContent='Galeriyi görmek için uygulamayı BASLAT.bat ile aç.';return;}
             galleryStatus.textContent='Dosyalar taranıyor...';
             try{
-                const files=await bridge().gallery_files(document.getElementById('galleryFilter').value,240);
+                const [files,favorites]=await Promise.all([bridge().gallery_files(document.getElementById('galleryFilter').value,500),bridge().gallery_favorites()]);
                 const root=document.getElementById('galleryResults');root.replaceChildren();
                 const search=dotGallerySearch.value.trim().toLocaleLowerCase('tr');
-                const filtered=files.filter(f=>f.name.toLocaleLowerCase('tr').includes(search));
+                const kind=document.getElementById('nebulaKind').value;
+                const filtered=files.filter(f=>f.name.toLocaleLowerCase('tr').includes(search)&&(kind==='all'||(kind==='favorites'?favorites.includes(f.relative):f.kind===kind)));
                 const sort=document.getElementById('dotGallerySort').value;
                 filtered.sort((a,b)=>sort==='old'?a.modified-b.modified:sort==='name'?a.name.localeCompare(b.name,'tr'):sort==='size'?b.size-a.size:b.modified-a.modified);
                 galleryStatus.textContent=filtered.length+' dosya listelendi. Ön izleme için dosyayı açabilirsin.';
@@ -1416,6 +1431,8 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
                     const name=document.createElement('div');name.className='dot-file-name';name.textContent=file.name;
                     const meta=document.createElement('p');meta.className='text-xs text-zinc-400';meta.textContent=file.platform+' • '+(file.size/1048576).toFixed(2)+' MB';
                     const controls=document.createElement('div');controls.className='flex gap-2 flex-wrap';
+                    const fav=document.createElement('button');fav.textContent=favorites.includes(file.relative)?'💜 Favoriden Çıkar':'♡ Favorile';fav.className='nebula-fav';
+                    fav.onclick=async()=>{const r=await bridge().gallery_toggle_favorite(file.relative);if(r.error)showToast(r.error);else refreshDotGallery();};controls.append(fav);
                     for(const [label,action] of [['▶ Aç','open_gallery_file'],['📁 Göster','reveal_gallery_file'],['🗑 Sil','delete_gallery_file']]){
                         const btn=document.createElement('button');btn.textContent=label;
                         btn.addEventListener('click',async()=>{
@@ -1430,6 +1447,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
         }
         document.getElementById('galleryRefresh').onclick=refreshDotGallery;
         document.getElementById('galleryFilter').onchange=refreshDotGallery;
+        document.getElementById('nebulaKind').onchange=refreshDotGallery;
         document.getElementById('galleryOpenFolder').onclick=()=>bridge()?.open_folder();
         let dotProfileUser='';
         const profileStatus=document.getElementById('profileStatus');
@@ -1696,6 +1714,9 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
    const r=await api().update_check();
    if(r.error&&!r.ok){if(!automatic)status(r.error);return}
    release=r;
+   el('nebulaLatestVersion').textContent='v'+r.latest;
+   el('nebulaLatestVersion').style.color=r.newer?'#80e6b0':'#c4b5fd';
+   el('nebulaReleaseHint').textContent=r.newer?'Yeni güncelleme mevcut':'Güncel sürüm';
    status(r.newer?'✨ Yeni sürüm: v'+r.latest+(r.can_install?' · Kuruluma hazır':' · '+r.error):'✓ Güncelsin! v'+r.current);
    note(r.notes);
    if(r.newer&&r.can_install){
@@ -1711,7 +1732,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
   try{
    const data=await api().update_get_config();
    el('dotUpdateRepo').value=data.repo||'futnool/DOT-Media';
-   status('Mevcut sürüm: v'+data.version);
+   status('Mevcut sürüm: v'+data.version);el('nebulaCurrentVersion').textContent='v'+data.version;
    const enabled=localStorage.getItem('dot_auto_update_check')!=='0';
    el('dotUpdateAuto').checked=enabled;
    if(enabled)check(true);
@@ -1729,12 +1750,23 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  el('dotUpdateInstall').addEventListener('click',async()=>{
   if(!release?.can_install||!release.newer)return;
   if(!confirm('DOT Media v'+release.latest+' indirilsin ve mevcut kurulum güncellensin mi?'))return;
-  el('dotUpdateInstall').disabled=true;status('Kurulum indiriliyor ve SHA-256 doğrulanıyor. Lütfen bekle...');
+  el('dotUpdateInstall').disabled=true;el('nebulaUpdateProgress').classList.remove('hidden');el('nebulaUpdateProgressText').textContent='İndiriliyor ve SHA-256 doğrulanıyor...';status('Kurulum indiriliyor ve SHA-256 doğrulanıyor. Lütfen bekle...');
   try{const r=await api().update_install(release.latest,release.asset_url,release.sha256);status(r.error||'✓ '+r.message)}
   catch(e){status('Güncelleme hatası: '+e.message)}
-  finally{el('dotUpdateInstall').disabled=false}
+  finally{el('dotUpdateInstall').disabled=false;el('nebulaUpdateProgress').classList.add('hidden')}
  });
  if(api())init();else window.addEventListener('pywebviewready',init,{once:true});
+})();
+</script>
+<div id="nebulaMini" class="nebula-mini" aria-live="polite"><button id="nebulaMiniToggle" type="button" title="DOT Mini'yi aç / kapat">💙 <span id="nebulaMiniBadge">DOT</span></button><div id="nebulaMiniPanel" class="hidden"><strong>🐾 DOT Mini</strong><p id="nebulaMiniStatus">İndirmelerini buradan takip edebilirsin.</p><button type="button" id="nebulaMiniFolder">📁 İndirme klasörünü aç</button></div></div>
+<script>
+(function(){
+ const mini=document.getElementById('nebulaMini'),panel=document.getElementById('nebulaMiniPanel'),toggle=document.getElementById('nebulaMiniToggle');
+ const pref=localStorage.getItem('nebula_mini_visible')!=='0';mini.style.display=pref?'':'none';
+ toggle.onclick=()=>panel.classList.toggle('hidden');
+ document.getElementById('nebulaMiniFolder').onclick=()=>window.pywebview?.api?.open_folder?.();
+ async function tick(){try{if(!window.pywebview?.api?.jobs_snapshot)return;const jobs=await window.pywebview.api.jobs_snapshot();const active=jobs.filter(j=>j.status==='downloading'||j.status==='processing');const waiting=jobs.filter(j=>j.status==='queued');document.getElementById('nebulaMiniBadge').textContent=active.length?active.length+' aktif':'DOT';document.getElementById('nebulaMiniStatus').textContent=active.length?active.length+' indirme devam ediyor 💙':waiting.length?waiting.length+' indirme sırada 🧸':'Her şey hazır! Yeni bir bağlantı bekliyorum. ✨';}catch{}}
+ setInterval(tick,4000);window.addEventListener('pywebviewready',tick);tick();
 })();
 </script>
 </body>
