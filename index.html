@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOT Media — PRO EVOLUTION v1.8</title>
+    <title>DOT Media — v2.0.4</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -223,7 +223,7 @@ body.dot-live-theme .studio-card,body.dot-live-theme .glass-card,body.dot-live-t
 </head>
 <body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
 <div id="dotLiveBackdrop" aria-hidden="true"></div>
-<div id="dotWindowBar"><div id="dotWindowDrag" class="pywebview-drag-region"><img src="dot-icon.png" alt="DOT Media"><span>DOT <span style="color:#c88dff">Media</span></span><span style="font-weight:400;color:#84768f;margin-left:8px">PRO EVOLUTION</span></div><div id="dotWindowActions"><button class="dot-win-btn" id="dotWinMin" title="Küçült" aria-label="Küçült">−</button><button class="dot-win-btn" id="dotWinMax" title="Büyüt / Geri al" aria-label="Büyüt">□</button><button class="dot-win-btn dot-win-close" id="dotWinClose" title="Kapat" aria-label="Kapat">×</button></div></div>
+<div id="dotWindowBar"><div id="dotWindowDrag" class="pywebview-drag-region"><img src="dot-icon.png" alt="DOT Media"><span>DOT <span style="color:#c88dff">Media</span></span><span style="font-weight:400;color:#84768f;margin-left:8px">DOT MEDIA</span></div><div id="dotWindowActions"><button class="dot-win-btn" id="dotWinMin" title="Küçült" aria-label="Küçült">−</button><button class="dot-win-btn" id="dotWinMax" title="Büyüt / Geri al" aria-label="Büyüt">□</button><button class="dot-win-btn dot-win-close" id="dotWinClose" title="Kapat" aria-label="Kapat">×</button></div></div>
 <script>
 (function(){
   function callWin(name){if(window.pywebview&&window.pywebview.api&&window.pywebview.api[name])window.pywebview.api[name]();}
@@ -249,7 +249,7 @@ setTimeout(finish,6500);
 </script>
 <div id="desktopShell">
 <aside id="desktopSidebar">
-  <div class="dot-brand"><div class="dot-brand-icon" aria-hidden="true"><img src="dot-icon.png" alt="" class="dot-brand-image"></div><div class="dot-brand-text"><div class="dot-brand-name">DOT <span>Media</span></div><div class="dot-brand-edition">PRO EVOLUTION <span>·</span> DESKTOP</div></div></div>
+  <div class="dot-brand"><div class="dot-brand-icon" aria-hidden="true"><img src="dot-icon.png" alt="" class="dot-brand-image"></div><div class="dot-brand-text"><div class="dot-brand-name">DOT <span>Media</span></div><div class="dot-brand-edition">WINDOWS <span>·</span> DESKTOP</div></div></div>
   <nav class="space-y-1" aria-label="Ana menü">
     <button class="dot-nav active" data-page="home"><span class="dot-nav-icon">◈</span><span class="dot-nav-text">Ana Sayfa</span></button>
     <button class="dot-nav" data-page="download"><span class="dot-nav-icon">↓</span><span class="dot-nav-text">Tekli İndirme</span></button>
@@ -265,7 +265,7 @@ setTimeout(finish,6500);
   </nav>
   <div class="sidebar-footer mt-auto">
     <div class="dot-runtime-row"><span class="dot-runtime-indicator" aria-hidden="true"></span><span>MASAÜSTÜ SÜRÜMÜ</span></div>
-    <div class="dot-version-row"><span class="dot-version-number">v1.8</span><span class="dot-version-separator"></span><span class="dot-version-label">PRO EVOLUTION</span></div>
+    <div class="dot-version-row"><span class="dot-version-number" id="dotSidebarVersion">v2.0.4</span><span class="dot-version-separator"></span><span class="dot-version-label" id="dotSidebarEdition">VERSION SYNC</span></div>
     <div class="dot-footer-caption">DOT Media · WINDOWS</div>
   </div>
 </aside>
@@ -614,7 +614,7 @@ setTimeout(finish,6500);
 
 
 <div id="profilePage" class="studio-page hidden space-y-6">
-  <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs">v1.8</span></div>
+  <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs" id="dotProfileVersion">v2.0.4</span></div>
   <div class="space-y-2"><label for="profileSavedSelect" class="studio-muted text-xs font-bold">💜 Kayıtlı Profillerim</label><div class="flex flex-wrap gap-2 items-center"><select id="profileSavedSelect" class="studio-field flex-1 min-w-[170px]" aria-label="Kayıtlı Instagram profili seç"><option value="">Kayıtlı profil seç...</option></select><button id="profileSave" class="studio-button" type="button">♡ Profili Kaydet</button><button id="profileRemove" class="studio-button" type="button">🗑 Kaydı Sil</button></div><p class="studio-muted text-xs">Kayıtlar yalnızca bu bilgisayarda saklanır. Listeden bir profil seçince ilk 4 gönderi otomatik taranır.</p></div>
   <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><span class="studio-muted text-xs self-center">İlk 4 gönderi otomatik gösterilir</span><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div><div class="flex flex-wrap gap-2"><button id="profileMore" class="studio-button hidden" type="button">＋ 4 Daha Göster</button><button id="profileStories" class="studio-button" type="button">◎ Bu Profilin Hikâyeleri</button></div></section>
 </div>
@@ -743,10 +743,36 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
 .dot-file-card button:hover{background:#51356d}
 .dot-file-card .dot-file-name{overflow-wrap:anywhere;font-size:12px;font-weight:700}
 </style>
+<style>
+/* DOT Media 2.0.4 — Hakkında sayfası: hafif, duyarlı ve tema dostu */
+.dot-about-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,rgba(50,28,79,.95),rgba(23,19,36,.95) 65%);border:1px solid #8053aa66;border-radius:22px;padding:28px;box-shadow:0 12px 35px #09051235}
+.dot-about-hero:before{content:"";position:absolute;right:-60px;top:-100px;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,#b74ff333,transparent 70%);pointer-events:none}
+.dot-about-identity{display:flex;align-items:center;gap:16px;position:relative}
+.dot-about-identity img{width:70px;height:70px;object-fit:contain;filter:drop-shadow(0 8px 18px #b36aff55)}
+.dot-about-identity h2{font-size:30px;font-weight:900;letter-spacing:-.05em;color:#fff;margin:0}
+.dot-about-kicker{color:#d5a8ff;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.dot-about-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #9d71ce77;background:#a45de51b;color:#f1dbff;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:750}
+.dot-about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dot-about-feature{padding:18px;border:1px solid #654b8255;border-radius:17px;background:linear-gradient(145deg,#281d36,#1c1729)}
+.dot-about-feature .dot-about-symbol{font-size:22px;margin-bottom:12px}
+.dot-about-feature h3{font-weight:850;color:#fff;margin-bottom:7px}
+.dot-about-feature p{font-size:12px;line-height:1.65;color:#b8acc7}
+.dot-about-muted{font-size:12px;line-height:1.7;color:#b8acc7}
+@media(max-width:700px){.dot-about-grid{grid-template-columns:1fr}.dot-about-hero{padding:20px}.dot-about-identity h2{font-size:25px}.dot-about-identity img{width:56px;height:56px}}
+</style>
 <div id="aboutPage" class="studio-page hidden space-y-6">
-  <section class="studio-card space-y-4"><div class="text-fuchsia-400 text-xs tracking-widest font-bold">GELİŞTİRİCİ · BÜNO 💙</div><h2>DOT Media</h2><p class="text-violet-300 text-sm">PRO EVOLUTION • v1.8</p><p class="studio-muted leading-7">Instagram, TikTok, RedNote, YouTube ve diğer desteklenen bağlantıları tek tek veya topluca indirmek için tasarlanmış Windows masaüstü uygulaması.</p></section>
-  <div class="grid lg:grid-cols-3 gap-4"><section class="studio-card"><h3>✦ Toplu İndirme</h3><p class="studio-muted mt-2">Bağlantı listeleri ve akıllı kuyruk.</p></section><section class="studio-card"><h3>◈ Hikâyeler</h3><p class="studio-muted mt-2">Platform erişim koşullarına bağlı hikâye araçları.</p></section><section class="studio-card"><h3>⌘ Masaüstü</h3><p class="studio-muted mt-2">Windows için geniş ekran arayüzü.</p></section></div>
-  <section class="studio-card"><h3>Bilgilendirme</h3><p class="studio-muted mt-3">DOT Media sosyal medya platformlarının resmî uygulaması değildir. İçerik haklarına ve platform kurallarına dikkat et.</p></section>
+ <section class="dot-about-hero space-y-5">
+  <div class="dot-about-kicker">GELİŞTİRİCİ · BÜNO 💙</div>
+  <div class="dot-about-identity"><img src="dot-icon.png" alt="DOT Media logosu"><div><h2>DOT Media</h2><p class="studio-muted text-sm">Medyanın en güzel hâli, tek bir yerde.</p></div></div>
+  <div class="flex flex-wrap items-center gap-2"><span class="dot-about-pill">✦ <span id="dotAboutVersion">v2.0.4</span></span><span class="dot-about-pill" id="dotAboutEdition">VERSION SYNC & UI FIX</span><span class="dot-about-pill">🖥️ Windows Masaüstü</span></div>
+  <p class="studio-muted leading-7 text-sm">Instagram, YouTube, TikTok, RedNote ve desteklenen diğer platformlardan erişilebilir içerikleri tek tek veya toplu indir. Profil keşfi, hikâyeler, indirme kuyruğu ve akıllı araçlar tek bir merkezde.</p>
+ </section>
+ <div class="dot-about-grid">
+  <section class="dot-about-feature"><div class="dot-about-symbol">📸</div><h3>Instagram Hub</h3><p>Profil gönderilerini incele, kayıtlı hesaplar arasında geçiş yap ve erişilebilir içerikleri seçerek indir.</p></section>
+  <section class="dot-about-feature"><div class="dot-about-symbol">⚡</div><h3>Akıllı İndirme</h3><p>Bağlantı tanıma, indirme kuyruğu, tamamlanma bildirimi ve dosyaya hızlı erişim.</p></section>
+  <section class="dot-about-feature"><div class="dot-about-symbol">✨</div><h3>Güncelleme Merkezi</h3><p>Yeni sürümleri uygulama içinden kontrol et. Sürüm bilgisi otomatik olarak eşitlensin.</p></section>
+ </div>
+ <section class="studio-card space-y-3"><div class="flex items-center justify-between gap-3 flex-wrap"><h3>💙 DOT Media Hakkında</h3><span class="dot-about-pill">Büno tarafından geliştirildi</span></div><p class="dot-about-muted">DOT Media bağımsız bir masaüstü uygulamasıdır; adı geçen sosyal medya platformlarının resmî ürünü değildir. Yalnızca erişim hakkın olan içerikleri indir; telif haklarına, kişisel gizliliğe ve platform kurallarına saygı göster.</p></section>
 </div>
     <script>
         // Durum (State)
@@ -1880,6 +1906,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
    const data=await api().update_get_config();
    el('dotUpdateRepo').value=data.repo||'futnool/DOT-Media';
    status('Mevcut sürüm: v'+data.version);el('nebulaCurrentVersion').textContent='v'+data.version;
+   syncDotVersion(data.version);
    const enabled=localStorage.getItem('dot_auto_update_check')!=='0';
    el('dotUpdateAuto').checked=enabled;
    if(enabled)check(true);
@@ -1914,6 +1941,31 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  document.getElementById('nebulaMiniFolder').onclick=()=>window.pywebview?.api?.open_folder?.();
  async function tick(){try{if(!window.pywebview?.api?.jobs_snapshot)return;const jobs=await window.pywebview.api.jobs_snapshot();const active=jobs.filter(j=>j.status==='downloading'||j.status==='processing');const waiting=jobs.filter(j=>j.status==='queued');document.getElementById('nebulaMiniBadge').textContent=active.length?active.length+' aktif':'DOT';document.getElementById('nebulaMiniStatus').textContent=active.length?active.length+' indirme devam ediyor 💙':waiting.length?waiting.length+' indirme sırada 🧸':'Her şey hazır! Yeni bir bağlantı bekliyorum. ✨';}catch{}}
  setInterval(tick,4000);window.addEventListener('pywebviewready',tick);tick();
+})();
+</script>
+<script>
+/* Versiyonun tek kaynağı Python APP_VERSION / update_get_config(). */
+(function(){
+ const EDITION='VERSION SYNC & UI FIX';
+ function apply(version){
+  if(!/^\d+\.\d+\.\d+$/.test(String(version||'')))return;
+  const v='v'+version;
+  for(const id of ['dotSidebarVersion','dotAboutVersion','dotProfileVersion']){
+   const node=document.getElementById(id);if(node)node.textContent=v;
+  }
+  for(const id of ['dotSidebarEdition','dotAboutEdition']){
+   const node=document.getElementById(id);if(node)node.textContent=EDITION;
+  }
+  document.title='DOT Media — '+v;
+ }
+ window.syncDotVersion=apply;
+ async function boot(){
+  try{const api=window.pywebview?.api;if(!api?.update_get_config)return;
+   const info=await api.update_get_config();apply(info?.version);
+  }catch(err){console.warn('Sürüm bilgisi alınamadı:',err)}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+ window.addEventListener('pywebviewready',boot,{once:true});
 })();
 </script>
 </body>
