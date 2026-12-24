@@ -1,0 +1,94 @@
+
+name: DOT Media Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Surumu kontrol et
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') {
+            throw 'vX.Y.Z etiketi gerekli'
+          }
+          $version = $Matches[1]
+          $app = Select-String -Path app.py -Pattern "APP_VERSION = '$version'" -SimpleMatch
+          if (-not $app) {
+            throw "app.py surumu uyusmuyor: $version"
+          }
+          $iss = Select-String -Path installer/DOT_BUNO_Setup.iss -Pattern "#define AppVersion `"$version`"" -SimpleMatch
+          if (-not $iss) {
+            throw "Installer surumu uyusmuyor: $version"
+          }
+
+      - name: Bagimliliklari kur
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install "pyinstaller>=6,<7"
+
+      - name: Python kontrolu
+        run: python -m py_compile app.py
+
+      - name: Windows EXE olustur
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir --name DOT_Media --icon dot-icon.ico --add-data "index.html;." --add-data "dot-icon.png;." --collect-all webview --collect-all yt_dlp --collect-all gallery_dl --collect-all instaloader app.py
+          if (-not (Test-Path dist/DOT_Media/DOT_Media.exe)) {
+            throw 'EXE olusturulamadi'
+          }
+
+      - name: Inno Setup ile kurulum paketi olustur
+        shell: pwsh
+        run: |
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) {
+            $iscc = 'C:\Program Files\Inno Setup 6\ISCC.exe'
+          }
+          if (-not (Test-Path $iscc)) {
+            throw 'Inno Setup 6 bulunamadi'
+          }
+          & $iscc installer/DOT_BUNO_Setup.iss
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Kurulum paketi olusturulamadi'
+          }
+
+      - name: SHA256 dosyasi olustur
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path app.py -Pattern "APP_VERSION = '(\d+\.\d+\.\d+)'").Matches.Groups[1].Value
+          $file = "release/DOT-Media-Setup-v$version.exe"
+          if (-not (Test-Path $file)) {
+            throw "Kurulum dosyasi bulunamadi: $file"
+          }
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  DOT-Media-Setup-v$version.exe" | Set-Content "$file.sha256" -Encoding ascii
+
+      - name: GitHub Release yayinla
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.sha256
+          generate_release_notes: true
+          fail_on_unmatched_files: true
