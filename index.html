@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOT Media — PRO EVOLUTION v1.8</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dotBg: '#09090b',
+                        dotCard: '#121216',
+                        dotBorder: '#23232a',
+                        dotPurple: '#a855f7',
+                        dotNeon: '#f43f5e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+.dot-brand-icon{overflow:hidden;padding:0!important;background:#0d101e!important}.dot-brand-image{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.dot-splash-icon{overflow:hidden;padding:0!important;background:#0d101e!important}.dot-splash-icon img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit}
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            background-image:
+                radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 10%, rgba(244, 63, 94, 0.12), transparent 35%);
+            background-attachment: fixed;
+        }
+        /* İnce scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+        .glow-ring:focus-within {
+            box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.35), 0 0 28px rgba(244, 63, 94, 0.18);
+            border-color: rgba(168, 85, 247, 0.7);
+        }
+        .progress-shimmer {
+            background-size: 200% 100%;
+            animation: shimmer 1.6s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        :root { --accent:#ad77ff; --surface:#141321; }
+        body { font-family:Inter,system-ui,sans-serif; background:#0a0911!important; }
+        #desktopShell { display:flex; min-height:100vh; }
+        #desktopSidebar { position:sticky; top:0; height:100vh; width:250px; flex:none; padding:26px 16px; background:linear-gradient(170deg,#171325,#100e1a 65%,#130e20); border-right:1px solid #30243d; display:flex; flex-direction:column; gap:24px; }
+        #desktopContent { flex:1; min-width:0; }
+        .dot-brand { padding:12px 13px 20px; border-bottom:1px solid #30243d; display:flex; gap:12px; align-items:center; }
+        .dot-brand-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:15px; font-size:24px; color:#fff; background:linear-gradient(135deg,#8246fa,#e52e9a); box-shadow:0 8px 28px #b34ff544; }
+        .dot-nav { width:100%; display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:13px; font-size:13px; font-weight:650; color:#aaa4bc; text-align:left; transition:.18s; }
+        .dot-nav:hover { background:#30243f; color:white; }
+        .dot-nav.active { color:#fff; background:linear-gradient(100deg,#6935b4,#3b235b); box-shadow:inset 3px 0 #e9a3ff; }
+        .dot-nav-icon { font-size:18px; width:23px; text-align:center; }
+        #desktopContent > header { position:relative;max-width:none!important; padding:20px 34px; background:#100e19c9; border-bottom:1px solid #2c2438; }
+        #desktopContent > main { max-width:1240px!important; padding:32px 34px!important; }
+        #desktopContent > footer { max-width:none!important; }
+        #desktopContent main > section, .studio-page > section { box-shadow:0 12px 36px #0002; }
+        .studio-page { max-width:1240px; margin:0 auto; padding:32px 34px 60px; }
+        .studio-card { background:linear-gradient(145deg,#1b1829,#14121e); border:1px solid #352b48; border-radius:22px; padding:25px; }
+        .studio-field { background:#0c0b14; border:1px solid #413653; color:white; border-radius:12px; padding:12px 14px; width:100%; }
+        .studio-button { background:linear-gradient(100deg,#853ce8,#d52d9c); color:white; padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; }
+        .studio-button:hover { filter:brightness(1.15); }
+        .studio-muted { color:#9f97b2; font-size:13px; }
+        .studio-page h2 { font-size:27px; font-weight:800; color:white; letter-spacing:-.035em; }
+        .studio-page h3 { font-size:16px; font-weight:750; color:white; }
+        .studio-stat { background:#1b1727; border:1px solid #352943; border-radius:18px; padding:20px; }
+        .studio-stat strong { display:block; font-size:28px; color:#fff; }
+        #desktopContent #openBackendModal { display:none; }
+        #desktopContent header .max-w-4xl { max-width:none; }
+        @media(max-width:900px) { #desktopSidebar { width:76px; padding:22px 9px; } .dot-brand-text,.dot-nav-text,.sidebar-footer { display:none; } .dot-brand { padding:12px 6px; } .dot-nav { justify-content:center; padding:14px 5px; } #desktopContent > main,.studio-page { padding:22px 16px!important; } }
+        @media(max-width:560px) { #desktopSidebar { width:62px; } .dot-brand-icon { width:36px;height:36px; } }
+
+        /* v1.7 brand refresh: consistent header and footer identity */
+        #desktopSidebar { gap:20px; }
+        .dot-brand { gap:11px; padding:10px 5px 22px; min-height:80px; }
+        .dot-brand-icon { width:46px; height:46px; flex:0 0 46px; border-radius:15px; background:linear-gradient(140deg,#7c3aed 0%,#a13ee9 48%,#e044a7 100%); border:1px solid #d9a5ff44; box-shadow:0 8px 24px #9f44f944, inset 0 1px #ffffff35; }
+        .dot-logo-mark { font-weight:900; font-size:23px; letter-spacing:-.1em; line-height:1; transform:translateX(-1px); }
+        .dot-logo-point { color:#ffb4e4; }
+        .dot-brand-name { color:#fff; font-size:16px; line-height:1.3; font-weight:850; letter-spacing:-.045em; white-space:nowrap; }
+        .dot-brand-name span { color:#e5d6ff; }
+        .dot-brand-edition { color:#c5a2f5; font-size:9px; letter-spacing:.095em; font-weight:800; margin-top:5px; white-space:nowrap; }
+        .dot-brand-edition span { color:#7d659b; padding:0 2px; }
+        .sidebar-footer { margin-top:auto; border:1px solid #392d4e; border-radius:14px; background:linear-gradient(145deg,#21182e,#171321); padding:14px 13px; box-shadow:inset 0 1px #ffffff08; }
+        .dot-runtime-row { display:flex; align-items:center; gap:8px; color:#c9bedb; font-size:10px; font-weight:750; letter-spacing:.07em; white-space:nowrap; }
+        .dot-runtime-indicator { width:8px; height:8px; border-radius:50%; background:#3fe0a1; box-shadow:0 0 0 3px #3fe0a118,0 0 12px #3fe0a155; flex:none; }
+        .dot-version-row { display:flex; align-items:center; gap:9px; margin-top:12px; white-space:nowrap; }
+        .dot-version-number { color:#fff; font-weight:850; font-size:14px; }
+        .dot-version-separator { width:1px; height:13px; background:#5b476d; }
+        .dot-version-label { color:#bc9fe5; font-size:9px; font-weight:800; letter-spacing:.06em; }
+        .dot-footer-caption { margin-top:10px; padding-top:10px; border-top:1px solid #392d4e; font-size:9px; color:#887a9b; letter-spacing:.11em; }
+        @media(max-width:900px) { .sidebar-footer { padding:10px 5px; } .dot-runtime-row,.dot-version-row,.dot-footer-caption { display:none; } }
+
+/* DOT v1.7.3 delightful micro-interactions: low-impact, accessible, user-configurable */
+.dot-delight-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e7dcf5;font-size:13px;cursor:pointer}
+.dot-delight-toggle input{accent-color:var(--dot-accent,#a855f7);width:19px;height:19px;flex:none;cursor:pointer}
+.dot-delight-range{width:100%;accent-color:var(--dot-accent,#a855f7);cursor:pointer}
+.dot-pet-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:150;contain:layout style;}
+.dot-floating-pet{position:absolute;bottom:-65px;left:var(--pet-x);font-size:var(--pet-size,26px);opacity:0;will-change:transform,opacity;animation:dotPetFloat var(--pet-duration,9s) ease-in-out forwards;filter:drop-shadow(0 2px 8px #0007);user-select:none}
+@keyframes dotPetFloat{0%{transform:translate3d(0,0,0) rotate(-10deg) scale(.7);opacity:0}12%{opacity:.86}48%{transform:translate3d(var(--pet-sway,28px),-42vh,0) rotate(10deg) scale(1)}85%{opacity:.8}100%{transform:translate3d(calc(var(--pet-sway,28px) * -1),-108vh,0) rotate(-8deg) scale(.8);opacity:0}}
+body.dot-motion-on .studio-page:not(.hidden),body.dot-motion-on #originalMain:not(.hidden){animation:dotPageEnter .24s ease-out both}
+@keyframes dotPageEnter{from{opacity:.5;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+body.dot-motion-on .studio-button,body.dot-motion-on .dot-nav,body.dot-motion-on button{transition:transform .16s ease,filter .16s ease,background-color .18s ease}
+body.dot-motion-on button:active{transform:scale(.965)}
+@media(prefers-reduced-motion:reduce){.dot-floating-pet{display:none!important}body.dot-motion-on .studio-page:not(.hidden),body.dot-motion-on #originalMain:not(.hidden){animation:none!important}body.dot-motion-on button{transition:none!important}}
+    
+/* v1.7.9 — resmi alt bilgi */
+.dot-legal-footer{max-width:850px;margin:0 auto;padding:18px 16px 5px;border-top:1px solid var(--dot-border,#332a41);display:flex;flex-direction:column;align-items:center;gap:7px}
+.dot-legal-title{font-size:11px;font-weight:850;letter-spacing:.17em;color:#d7c9e9}
+.dot-legal-title span{color:var(--dot-accent,#a855f7)}
+.dot-legal-title .dot-legal-dot{font-size:7px;vertical-align:middle;margin:0 4px}
+.dot-legal-copy{font-size:11px;color:#aaa0b7}
+.dot-legal-note{font-size:10px;color:#82788e;line-height:1.5}
+
+/* v1.8.4: Native white titlebar replaced by themed draggable chrome */
+html,body{margin:0;min-height:100%;}body{padding-top:42px!important;}
+#toast{top:58px!important;z-index:2900!important;max-width:min(420px,calc(100vw - 32px));}
+#dotWindowBar{height:42px;position:fixed;top:0;left:0;right:0;width:100%;box-sizing:border-box;z-index:3000;display:flex;align-items:center;justify-content:space-between;background:#11101b;border-bottom:1px solid #382b49;color:#eae4f5;user-select:none;}
+#dotWindowDrag{height:100%;flex:1;display:flex;align-items:center;gap:10px;padding:0 15px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.02em;cursor:default;}
+#dotWindowDrag img{height:23px;width:23px;border-radius:6px;object-fit:cover;}
+#dotWindowActions{height:100%;display:flex;align-items:stretch;}
+.dot-win-btn{width:47px;color:#c6bcd3;background:transparent;border:0;font:17px system-ui;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s;}
+.dot-win-btn:hover{background:#352644;color:white;}.dot-win-close:hover{background:#c42c4b;color:white;}
+#desktopShell{min-height:calc(100vh - 42px)!important;}
+#desktopSidebar{height:calc(100vh - 42px)!important;top:0!important;align-self:flex-start;overflow-y:auto;}
+/* Modal is portaled directly to body so transformed pages cannot clip its position. */
+#storyPreviewModal{position:fixed!important;inset:42px 0 0!important;z-index:2000!important;overflow-y:auto!important;align-items:center!important;justify-content:center!important;padding:16px!important;}
+#storyPreviewModal.hidden{display:none!important;}
+#storyPreviewModal:not(.hidden){display:flex!important;}
+#storyPreviewModal>div{width:min(680px,100%)!important;max-height:calc(100vh - 76px)!important;overflow-y:auto!important;margin:auto!important;display:flex;flex-direction:column;gap:12px;}
+#storyPreviewMedia{min-height:0!important;flex:1 1 auto;overflow:hidden;}
+#storyPreviewMedia video,#storyPreviewMedia img{display:block;max-width:100%!important;max-height:calc(100vh - 230px)!important;width:auto;height:auto;object-fit:contain;margin:auto;}
+#storyPreviewClose{position:sticky;top:0;z-index:2;flex-shrink:0;}
+@media(max-height:520px){#storyPreviewModal{align-items:flex-start!important;}#storyPreviewMedia video,#storyPreviewMedia img{max-height:calc(100vh - 185px)!important;}}
+body.dot-light-mode .dot-pet{display:none!important}body.dot-light-mode *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+
+/* DOT Media Live Theme Studio: fixed backdrop shared by all pages. */
+#dotLiveBackdrop{position:fixed;inset:42px 0 0;z-index:0;pointer-events:none;overflow:hidden;display:none;background-position:center;background-size:cover;background-repeat:no-repeat}
+#dotLiveBackdrop.active{display:block}
+#dotLiveBackdrop::after{content:"";position:absolute;inset:0;background:rgba(8,7,18,var(--live-dark,.70));backdrop-filter:blur(var(--live-blur,0px));-webkit-backdrop-filter:blur(var(--live-blur,0px))}
+body.dot-live-theme{background:transparent!important;background-image:none!important}body.dot-live-theme #desktopShell{position:relative;z-index:1}
+body.dot-live-theme #desktopContent,body.dot-live-theme #desktopShell,body.dot-live-theme main{background:transparent!important;background-image:none!important}
+body.dot-live-theme .studio-card,body.dot-live-theme .glass-card,body.dot-live-theme .card{background-color:rgba(20,17,32,.84)}
+.dot-live-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dot-live-controls button{padding:9px 14px;border-radius:10px;border:1px solid #55436a;background:#282039;color:#f5edff;cursor:pointer}
+.dot-live-controls input[type=range]{width:210px;max-width:100%;accent-color:#bc80ff}
+</style>
+<style>
+#dotSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#2c1748 0%,#130c22 44%,#090810 100%);transition:opacity .55s ease,visibility .55s ease;overflow:hidden;pointer-events:auto}
+#dotSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+.dot-splash-inner{text-align:center;position:relative;z-index:2;padding:24px;animation:dotArrive .65s ease both}
+.dot-splash-icon{width:98px;height:98px;border-radius:28px;display:grid;place-items:center;margin:0 auto 22px;background:linear-gradient(145deg,#df82fa,#8247e5 60%,#4d2a93);box-shadow:0 12px 60px #b15af34a,inset 0 1px 2px #ffffff88;animation:dotBreathe 2.1s ease-in-out infinite}
+.dot-splash-icon img{width:76px;height:76px;object-fit:contain}
+.dot-splash-title{font:800 clamp(26px,4vw,43px)/1.2 system-ui,sans-serif;color:#f6edff;letter-spacing:.08em}
+.dot-splash-title b{color:#ce9afa;font-weight:900}
+.dot-splash-sub{margin:12px 0 30px;color:#b7a4c9;font:600 10px system-ui,sans-serif;letter-spacing:.32em}
+.dot-splash-progress{height:4px;width:min(270px,70vw);margin:auto;background:#ffffff1c;border-radius:99px;overflow:hidden}
+.dot-splash-progress:before{content:'';display:block;height:100%;width:42%;background:linear-gradient(90deg,#9b5cf6,#ef9bdd);border-radius:99px;animation:dotSlide 1.2s ease-in-out infinite alternate}
+.dot-splash-status{margin-top:14px;color:#a18db9;font:11px system-ui,sans-serif}
+.dot-splash-star{position:absolute;color:#e5b6ff;font-size:18px;opacity:.7;animation:dotFloat 3.2s ease-in-out infinite alternate}
+.dot-splash-star:nth-child(1){top:19%;left:23%}.dot-splash-star:nth-child(2){top:67%;left:16%;animation-delay:.8s}.dot-splash-star:nth-child(3){top:28%;right:17%;animation-delay:1.2s}.dot-splash-star:nth-child(4){bottom:18%;right:25%;animation-delay:.4s}
+@keyframes dotFloat{to{transform:translateY(-19px) rotate(25deg);opacity:.25}}@keyframes dotSlide{to{transform:translateX(140%)}}@keyframes dotBreathe{50%{box-shadow:0 12px 75px #c477fa88,inset 0 1px 2px #ffffff88;transform:scale(1.035)}}@keyframes dotArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#dotSplash,#dotSplash *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
+<div id="dotLiveBackdrop" aria-hidden="true"></div>
+<div id="dotWindowBar"><div id="dotWindowDrag" class="pywebview-drag-region"><img src="dot-icon.png" alt="DOT Media"><span>DOT <span style="color:#c88dff">Media</span></span><span style="font-weight:400;color:#84768f;margin-left:8px">PRO EVOLUTION</span></div><div id="dotWindowActions"><button class="dot-win-btn" id="dotWinMin" title="Küçült" aria-label="Küçült">−</button><button class="dot-win-btn" id="dotWinMax" title="Büyüt / Geri al" aria-label="Büyüt">□</button><button class="dot-win-btn dot-win-close" id="dotWinClose" title="Kapat" aria-label="Kapat">×</button></div></div>
+<script>
+(function(){
+  function callWin(name){if(window.pywebview&&window.pywebview.api&&window.pywebview.api[name])window.pywebview.api[name]();}
+  document.addEventListener('DOMContentLoaded',function(){
+    var modal=document.getElementById('storyPreviewModal');
+    if(modal && modal.parentElement!==document.body)document.body.appendChild(modal);
+    document.getElementById('dotWinMin').addEventListener('click',()=>callWin('window_minimize'));
+    document.getElementById('dotWinMax').addEventListener('click',()=>callWin('window_toggle_maximize'));
+    document.getElementById('dotWinClose').addEventListener('click',()=>callWin('window_close'));
+    modal?.addEventListener('click',e=>{if(e.target===modal)document.getElementById('storyPreviewClose')?.click();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && modal && !modal.classList.contains('hidden'))document.getElementById('storyPreviewClose')?.click();});
+  });
+})();
+</script>
+
+<div id="dotSplash" role="status" aria-label="DOT Media başlatılıyor"><span class="dot-splash-star">✦</span><span class="dot-splash-star">✧</span><span class="dot-splash-star">✦</span><span class="dot-splash-star">✧</span><div class="dot-splash-inner"><div class="dot-splash-icon"><img src="dot-icon.png" alt="DOT simgesi"></div><div class="dot-splash-title">DOT <b>Media</b></div><div class="dot-splash-sub">YOUR MEDIA. YOUR STYLE.</div><div class="dot-splash-progress"></div><div class="dot-splash-status">Uygulama hazırlanıyor...</div></div></div>
+<script>
+(function(){const started=Date.now();let hidden=false;function finish(){if(hidden)return;hidden=true;const el=document.getElementById('dotSplash');if(!el)return;el.classList.add('done');setTimeout(()=>el.remove(),650);}
+function ready(){setTimeout(finish,Math.max(0,850-(Date.now()-started)));}
+if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
+setTimeout(finish,6500);
+})();
+</script>
+<div id="desktopShell">
+<aside id="desktopSidebar">
+  <div class="dot-brand"><div class="dot-brand-icon" aria-hidden="true"><img src="dot-icon.png" alt="" class="dot-brand-image"></div><div class="dot-brand-text"><div class="dot-brand-name">DOT <span>Media</span></div><div class="dot-brand-edition">PRO EVOLUTION <span>·</span> DESKTOP</div></div></div>
+  <nav class="space-y-1" aria-label="Ana menü">
+    <button class="dot-nav active" data-page="home"><span class="dot-nav-icon">◈</span><span class="dot-nav-text">Ana Sayfa</span></button>
+    <button class="dot-nav" data-page="download"><span class="dot-nav-icon">↓</span><span class="dot-nav-text">Tekli İndirme</span></button>
+    <button class="dot-nav" data-page="batch"><span class="dot-nav-icon">☷</span><span class="dot-nav-text">Toplu İndirme</span></button>
+    <button class="dot-nav" data-page="profile"><span class="dot-nav-icon">▦</span><span class="dot-nav-text">Profil İndir</span></button>
+    <button class="dot-nav" data-page="gallery"><span class="dot-nav-icon">▧</span><span class="dot-nav-text">DOT Galeri</span></button>
+    <button class="dot-nav" data-page="stories"><span class="dot-nav-icon">◎</span><span class="dot-nav-text">Hikâyeler</span></button>
+    <button class="dot-nav" data-page="convert"><span class="dot-nav-icon">⇄</span><span class="dot-nav-text">Dosya Dönüştürücü</span></button>
+    <button class="dot-nav" data-page="history"><span class="dot-nav-icon">◷</span><span class="dot-nav-text">Kuyruk & Geçmiş</span></button>
+    <button class="dot-nav" data-page="center"><span class="dot-nav-icon">🛡</span><span class="dot-nav-text">Kontrol Merkezi</span></button>
+    <button class="dot-nav" data-page="settings"><span class="dot-nav-icon">⚙</span><span class="dot-nav-text">Ayarlar</span></button>
+    <button class="dot-nav" data-page="about"><span class="dot-nav-icon">ⓘ</span><span class="dot-nav-text">Hakkında</span></button>
+  </nav>
+  <div class="sidebar-footer mt-auto">
+    <div class="dot-runtime-row"><span class="dot-runtime-indicator" aria-hidden="true"></span><span>MASAÜSTÜ SÜRÜMÜ</span></div>
+    <div class="dot-version-row"><span class="dot-version-number">v1.8</span><span class="dot-version-separator"></span><span class="dot-version-label">PRO EVOLUTION</span></div>
+    <div class="dot-footer-caption">DOT Media · WINDOWS</div>
+  </div>
+</aside>
+<div id="desktopContent">
+
+    <!-- Üst Bildirim (Toast) -->
+    <div id="toast" class="fixed right-5 z-50 transform transition-all duration-300 translate-y-[-140%] opacity-0 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#18181f]/95 backdrop-blur-md border border-zinc-700/80 shadow-2xl">
+            <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-rose-500"></span>
+            <p id="toastMessage" class="text-sm font-medium text-zinc-100">Bildirim</p>
+        </div>
+    </div>
+
+    <!-- Üst Çubuk (Header) -->
+    <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
+        <!-- DOT Logo -->
+        <div class="flex items-center gap-3 select-none">
+            <div class="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-zinc-900 border border-zinc-800 shadow-lg">
+                <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-purple-500 via-fuchsia-500 to-rose-500 shadow-[0_0_16px_rgba(244,63,94,0.85)]"></span>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                    DOT
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                </h1>
+                <p class="text-[11px] font-medium text-zinc-400 tracking-wide uppercase">Hızlı Medya İndirici</p>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Önizleme Rozeti & Backend Kurulumu Butonu -->
+        <div class="flex items-center gap-2.5">
+            <span id="dotEngineBadge" role="status" aria-live="polite" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-900/90 border border-zinc-800 text-zinc-300">
+                <span id="dotEngineDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <span id="dotEngineText">Motor kontrol ediliyor</span>
+            </span>
+            <button id="openBackendModal" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-100 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-purple-500/60 transition-all cursor-pointer">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Backend Kurulumu
+            </button>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main id="originalMain" class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pb-16 pt-4 sm:pt-8 space-y-6">
+
+        <!-- Başlık ve Desteklenen Platform Rozetleri -->
+        <section class="text-center space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                Yapıştır, seç ve
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-rose-500">anında indir.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
+                Birden fazla platform için sadeleştirilmiş, reklamsız ve yüksek hızlı medya arayüzü.
+            </p>
+
+            <!-- Platform Rozetleri -->
+            <div id="platformBadges" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pt-1">
+                <!-- YouTube -->
+                <button type="button" data-platform="youtube" aria-pressed="false" class="platform-badge flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-xs font-semibold text-zinc-400 transition-all duration-200">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                    YouTube
+                </button>
+                <!-- Instagram -->
+                <button type="button" data-platform="instagram" aria-pressed="false" class="platform-badge flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-xs font-semibold text-zinc-400 transition-all duration-200">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram
+                </button>
+                <!-- TikTok -->
+                <button type="button" data-platform="tiktok" aria-pressed="false" class="platform-badge flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-xs font-semibold text-zinc-400 transition-all duration-200">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                    TikTok
+                </button>
+                <button type="button" data-platform="rednote" aria-pressed="false" class="platform-badge flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-xs font-semibold text-zinc-400 transition-all duration-200">🌸 RedNote</button>
+                <button type="button" data-platform="pinterest" aria-pressed="false" class="platform-badge flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-xs font-semibold text-zinc-400 transition-all duration-200">📌 Pinterest</button>
+                <!-- X (Twitter) -->
+                <button type="button" data-platform="x" aria-pressed="false" class="platform-badge flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-zinc-800 text-xs font-semibold text-zinc-400 transition-all duration-200">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    X (Twitter)
+                </button>
+            </div>
+            <p id="dotPlatformSelectionHint" class="text-xs text-zinc-400" aria-live="polite">Platform seçebilir veya doğrudan bağlantı yapıştırabilirsin.</p>
+        </section>
+
+        <!-- URL Yapıştırma ve Format Kartı -->
+        <section class="rounded-3xl bg-dotCard/95 border border-dotBorder p-4 sm:p-6 shadow-2xl space-y-5">
+            <!-- URL Input Çubuğu -->
+            <div class="glow-ring flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-2 rounded-2xl bg-[#0b0b0f] border border-zinc-800 transition-all">
+                <div class="flex items-center flex-1 gap-3 px-2.5 py-1.5 min-w-0">
+                    <svg class="w-5 h-5 text-zinc-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                    </svg>
+                    <input
+                        id="urlInput"
+                        type="url"
+                        placeholder="YouTube, Instagram, TikTok, RedNote, Pinterest veya X bağlantısını yapıştır..."
+                        class="w-full bg-transparent text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none truncate"
+                        autocomplete="off"
+                    >
+                    <button id="clearUrlBtn" type="button" title="Temizle" class="hidden text-zinc-500 hover:text-zinc-200 p-1 rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="pasteBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        Yapıştır
+                    </button>
+                    <button id="analyzeBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-rose-600 hover:from-purple-500 hover:to-rose-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-rose-500/20 active:scale-[0.98] transition-all cursor-pointer">
+                        <span>Analiz Et</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hızlı Test Linkleri -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-500 px-1">
+                <span>Hızlı dene:</span>
+                <button type="button" data-sample="https://www.youtube.com/watch?v=dQw4w9WgXcQ" class="sample-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-rose-500/50 hover:text-zinc-200 transition-colors cursor-pointer">YouTube Örneği</button>
+                <button type="button" data-sample="https://www.instagram.com/reel/C8xYz123AbC/" class="sample-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-fuchsia-500/50 hover:text-zinc-200 transition-colors cursor-pointer">Instagram Reel</button>
+                <button type="button" data-sample="https://www.tiktok.com/@kullanici/video/734918273645" class="sample-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-purple-500/50 hover:text-zinc-200 transition-colors cursor-pointer">TikTok Video</button>
+                <button type="button" data-sample="https://x.com/hesap/status/1876543210987" class="sample-btn px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer">X Gönderisi</button>
+            </div>
+
+            <!-- Format ve Kalite Seçici -->
+            <div class="pt-2 border-t border-zinc-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Tür Sekmeleri -->
+                <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#0b0b0f] border border-zinc-800/90" id="formatTabs">
+                    <button type="button" data-format="video" class="format-tab active flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-zinc-800 text-white shadow">
+                        Video (MP4)
+                    </button>
+                    <button type="button" data-format="audio" class="format-tab flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-zinc-400 hover:text-zinc-200">
+                        Sadece Ses (MP3)
+                    </button>
+                    <button type="button" data-format="image" class="format-tab flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-zinc-400 hover:text-zinc-200">
+                        Görsel / Galeri
+                    </button>
+                </div>
+
+                <!-- Kalite Seçenekleri -->
+                <div class="flex items-center gap-2.5">
+                    <span class="text-xs font-medium text-zinc-400 shrink-0">Kalite:</span>
+                    <div id="qualityOptions" class="flex flex-wrap items-center gap-1.5">
+                        <!-- JS ile dinamik doldurulur -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algılanan İçerik Önizleme Kartı -->
+            <div id="previewCard" class="hidden pt-3">
+                <div class="rounded-2xl bg-[#0d0d12] border border-purple-500/30 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <!-- Küçük Görsel (Thumbnail) -->
+                    <div class="relative w-full sm:w-44 h-28 rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 shrink-0">
+                        <img id="previewThumb" src="https://placehold.co/320x180/18181b/a855f7?text=DOT+Medya" alt="Önizleme" onerror="this.src='https://placehold.co/320x180/18181b/f43f5e?text=Medya'" class="w-full h-full object-cover">
+                        <span id="previewDuration" class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 text-[11px] font-semibold text-white">03:42</span>
+                    </div>
+
+                    <!-- Bilgiler -->
+                    <div class="flex-1 min-w-0 space-y-1.5 w-full">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="previewPlatformTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-purple-500/20 text-purple-300 border border-purple-500/30">Platform</span>
+                            <span id="previewMetaTag" class="text-[11px] text-zinc-400 font-medium">MP4 • En İyi Kalite</span>
+                        </div>
+                        <h3 id="previewTitle" class="text-sm sm:text-base font-bold text-white truncate">Örnek Medya Başlığı</h3>
+                        <p id="previewUrlText" class="text-xs text-zinc-500 truncate">https://...</p>
+
+                        <div class="pt-2 flex flex-wrap items-center gap-2">
+                            <button id="startDownloadBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-bold transition-all cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                İndirmeyi Başlat
+                            </button>
+                            <span class="text-[11px] text-zinc-500">Dosyalar bilgisayarına kaydedilir</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOT PRO: Toplu indirme paneli -->
+        <section class="rounded-3xl bg-dotCard/90 border border-dotBorder p-5 md:p-7 space-y-4" id="bulkPanel">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-[10px] tracking-[.25em] uppercase text-fuchsia-400 font-bold">DOT PRO • Batch Engine</div>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Toplu Bağlantı İndirme</h2>
+                    <p class="text-xs text-zinc-400 mt-1">Instagram, TikTok, RedNote, Pinterest, X ve YouTube linklerini alt alta yapıştır. Karışık liste desteklenir.</p>
+                </div>
+                <span class="px-3 py-1 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-200 text-xs">Sıralı indirme • Tekrarları atla</span>
+            </div>
+            <textarea id="bulkUrls" rows="6" spellcheck="false" class="w-full rounded-2xl bg-zinc-950 border border-zinc-700 focus:border-fuchsia-500 focus:outline-none text-zinc-100 p-4 font-mono text-xs leading-6 resize-y" placeholder="https://www.instagram.com/reel/.../&#10;https://www.instagram.com/p/.../&#10;https://www.tiktok.com/@.../video/..."></textarea>
+            <div class="flex flex-wrap gap-3 items-center justify-between">
+                <label class="text-xs text-zinc-400">İndirmeler arası bekleme
+                    <select id="bulkDelay" class="ml-2 rounded-lg bg-zinc-900 text-white border border-zinc-700 px-2 py-2">
+                        <option value="0">Yok</option><option value="2" selected>2 saniye</option><option value="5">5 saniye</option><option value="10">10 saniye</option>
+                    </select>
+                </label>
+                <div class="flex gap-2">
+                    <button type="button" id="bulkClear" class="rounded-xl border border-zinc-700 px-4 py-2.5 text-xs text-zinc-300 hover:bg-zinc-800">Temizle</button>
+                    <button type="button" id="bulkStart" class="rounded-xl bg-gradient-to-r from-fuchsia-600 to-violet-600 hover:from-fuchsia-500 hover:to-violet-500 px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-fuchsia-900/20">✦ Sıraya Ekle ve İndir</button>
+                </div>
+            </div>
+            <div class="flex gap-2 flex-wrap"><button id="batchPause" class="studio-button" type="button">⏸ Kuyruğu Duraklat</button><button id="batchResume" class="studio-button" type="button">▶ Devam Et</button><span class="text-xs text-zinc-400 self-center">Aktif dosya tamamlanır; sonraki bekler.</span></div><p id="bulkFeedback" role="status" aria-live="polite" class="text-xs text-zinc-400">Her bağlantı ayrı işlenir. Hatalı bağlantı diğer indirmeleri durdurmaz.</p>
+        </section>
+
+        <!-- Alt Bölüm: Canlı İndirme Kuyruğu ve Son İndirilenler -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Canlı İndirme Kuyruğu -->
+            <div class="rounded-3xl bg-dotCard/90 border border-dotBorder p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <h3 class="text-sm font-bold text-white">Canlı İndirme Kuyruğu</h3>
+                        <span id="queueCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300">0</span>
+                    </div>
+                    <span class="text-[11px] text-zinc-500 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Hazır
+                    </span>
+                </div>
+
+                <div id="queueList" class="space-y-3 min-h-[120px] flex flex-col justify-center">
+                    <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-zinc-800 text-zinc-500 text-xs">
+                        Aktif indirme yok. Yukarıdan bir bağlantı analiz edip indirmeyi başlatabilirsin.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Son İndirilenler (localStorage) -->
+            <div class="rounded-3xl bg-dotCard/90 border border-dotBorder p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <h3 class="text-sm font-bold text-white">Son İndirilenler</h3>
+                        <span id="historyCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300">0</span>
+                    </div>
+                    <button id="clearHistoryBtn" type="button" class="text-[11px] font-medium text-zinc-500 hover:text-rose-400 transition-colors cursor-pointer">
+                        Geçmişi Temizle
+                    </button>
+                </div>
+
+                <div id="historyList" class="space-y-2.5 max-h-[280px] overflow-y-auto pr-1">
+                    <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-zinc-800 text-zinc-500 text-xs">
+                        İndirilenler burada saklanır (tarayıcı yerel hafızası).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section class="rounded-3xl bg-[#15111f] border border-fuchsia-900/40 p-5 sm:p-7 space-y-5" id="instagramStoriesPanel">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div><div class="text-[10px] font-bold text-fuchsia-400 tracking-[.24em] mb-2">DOT Media • STORY CENTER</div><h2 class="text-xl font-black text-white">📖 Hikâye Merkezi</h2><p class="text-xs text-zinc-400 mt-2">Kullanıcı adıyla herkese açık aktif hikâyeleri ara. Giriş ve şifre gerekmez.</p></div>
+<span class="text-xs text-violet-200 border border-violet-700/50 bg-violet-900/20 rounded-full px-3 py-1">Yerel çözümleyici</span></div>
+<div class="flex gap-2" role="group" aria-label="Platform seç">
+<button id="storyInstagram" class="story-platform bg-fuchsia-700 text-white px-5 py-3 rounded-xl text-sm font-bold" type="button">◎ Instagram</button>
+<button id="storyTikTok" class="story-platform bg-zinc-900 border border-zinc-700 text-zinc-300 px-5 py-3 rounded-xl text-sm font-bold" type="button">♪ TikTok</button></div>
+<div class="flex flex-wrap gap-3"><input id="storyUsername" class="flex-1 min-w-[190px] bg-zinc-950 border border-zinc-700 focus:border-fuchsia-500 outline-none rounded-xl px-4 py-3 text-sm text-white" placeholder="@kullaniciadi" autocomplete="off">
+<button id="storySearch" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:brightness-110 rounded-xl px-6 py-3 text-sm font-bold text-white" type="button">🔎 Hikâyeleri Ara</button></div>
+<p id="storyStatus" class="text-xs text-zinc-400" role="status" aria-live="polite">Platform seç, kullanıcı adını yaz ve ara.</p>
+<div id="storyResults" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div><div id="storyPreviewModal" class="hidden fixed inset-0 z-[999] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Hikâye ön izleme"><div class="w-full max-w-2xl bg-[#171322] border border-fuchsia-700/40 rounded-3xl p-5 space-y-4 shadow-2xl"><div class="flex justify-between items-center"><h3 class="font-bold text-white">🎬 Hikâye Ön İzleme</h3><button type="button" id="storyPreviewClose" class="rounded-xl bg-zinc-800 text-white px-4 py-2 text-sm">✕ Kapat</button></div><div id="storyPreviewMedia" class="flex items-center justify-center min-h-[140px]"></div><p id="storyPreviewSize" class="text-xs text-zinc-400"></p></div></div>
+<p class="text-[11px] text-zinc-500">Not: Herkese açık hikâyelerde bile platform erişimi engelleyebilir. Girişsiz indirme her hesapta garanti değildir.</p>
+</section>
+    </main>
+
+    <!-- DOT Media resmi alt bilgi -->
+    <footer id="originalFooter" class="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-8 pt-4 text-center" aria-label="Telif hakkı ve yasal bilgiler">
+        <div class="dot-legal-footer">
+            <div class="dot-legal-title">✦ DOT <span>Media</span> <span class="dot-legal-dot">●</span> DESKTOP</div>
+            <div class="dot-legal-copy">© 2026 DOT Media. Tüm hakları saklıdır.</div>
+            <div class="dot-legal-note">Bağımsız masaüstü uygulaması · İndirilen içeriklerin hakları ilgili sahiplerine aittir.</div>
+        </div>
+    </footer>
+
+    <!-- Backend Kurulumu Modalı -->
+    <div id="backendModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-xl rounded-3xl bg-[#121216] border border-zinc-800 shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800/80">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-purple-500 to-rose-500"></span>
+                    <h3 class="text-base font-bold text-white">Yerel Backend Kurulumu</h3>
+                </div>
+                <button id="closeBackendModal" type="button" class="text-zinc-400 hover:text-white p-1.5 rounded-xl hover:bg-zinc-800 transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-zinc-300 max-h-[75vh] overflow-y-auto">
+                <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                    DOT Media Desktop, desteklenen platformlardan indirme işlemlerini yerel Python motoruyla yürütür. Platformların erişim kısıtlamaları bazı bağlantıları etkileyebilir.
+                </p>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">1. Gerekli Paketler</p>
+                    <div class="relative rounded-xl bg-[#09090b] border border-zinc-800 p-3 font-mono text-xs text-purple-300">
+                        pip install fastapi uvicorn yt-dlp
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400">2. Hızlı Başlatma (baslat.bat)</p>
+                    <div class="relative rounded-xl bg-[#09090b] border border-zinc-800 p-3 font-mono text-xs text-rose-300 leading-relaxed">
+                        @echo off<br>
+                        title DOT Yerel Sunucu<br>
+                        python -m uvicorn server:app --host 127.0.0.1 --port 8765<br>
+                        pause
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-purple-500/10 border border-purple-500/20 p-3 text-xs text-purple-200 leading-relaxed">
+                    <strong>İpucu:</strong> Backend çalıştığında bu arayüzdeki "İndirmeyi Başlat" butonu <code class="px-1 py-0.5 rounded bg-black/40">http://127.0.0.1:8765/download</code> adresine istek atarak dosyayı doğrudan bilgisayarındaki <code class="px-1 py-0.5 rounded bg-black/40">İndirilenler</code> klasörüne kaydeder.
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-zinc-900/60 border-t border-zinc-800/80 flex justify-end">
+                <button id="okBackendModal" type="button" class="px-5 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold transition-colors cursor-pointer">
+                    Anladım
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+<div id="profilePage" class="studio-page hidden space-y-6">
+  <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs">v1.8</span></div>
+  <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><select id="profileLimit" class="studio-field"><option value="10">Son 10</option><option value="25" selected>Son 25</option><option value="50">Son 50</option><option value="100">Son 100</option></select><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div></section>
+</div>
+<div id="galleryPage" class="studio-page hidden space-y-6">
+  <section class="studio-card space-y-4"><div class="flex justify-between items-center flex-wrap gap-2"><div><h2 class="text-2xl font-black">▧ DOT Galeri</h2><p class="studio-muted">İndirdiğin dosyaları tek yerden yönet.</p></div><button id="galleryRefresh" class="studio-button">↻ Yenile</button></div><div class="flex flex-wrap gap-2"><input id="dotGallerySearch" class="studio-field" placeholder="🔎 Dosya adında ara" aria-label="Galeride ara"><select id="dotGallerySort" class="studio-field"><option value="new">En yeni</option><option value="old">En eski</option><option value="name">Dosya adı</option><option value="size">Dosya boyutu</option></select><select id="galleryFilter" class="studio-field"><option value="all">Tüm platformlar</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="rednote">RedNote</option><option value="pinterest">Pinterest</option><option value="other">Diğer</option></select><button id="galleryOpenFolder" class="studio-button">📂 Klasörü Aç</button></div><p id="galleryStatus" class="studio-muted" role="status"></p><div id="galleryResults" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div></section>
+</div>
+<div id="centerPage" class="studio-page hidden space-y-6">
+  <section class="studio-card space-y-3"><h2 class="text-2xl font-black">🛡 DOT Kontrol Merkezi</h2><p class="studio-muted">Hata onarımı, bildirimler ve indirme raporları.</p><div class="flex gap-2 flex-wrap"><button class="studio-button" id="dotCenterRefresh">↻ Yenile</button><button class="studio-button" id="dotExportLogs">📄 Hata Raporu Oluştur</button></div><p id="dotCenterStatus" class="studio-muted"></p></section>
+  <section class="studio-card space-y-3"><h3>🔔 Bildirim Merkezi</h3><div id="dotCenterNotifications" class="space-y-2 studio-muted">Henüz bildirim yok.</div></section>
+  <section class="studio-card space-y-3"><h3>🩺 Hata Analizi</h3><div id="dotCenterErrors" class="space-y-2 studio-muted">Henüz hata kaydı yok.</div></section>
+</div>
+<div id="settingsPage" class="studio-page hidden space-y-6">
+  <div><div class="text-fuchsia-400 text-xs font-bold tracking-widest">KİŞİSELLEŞTİRME</div><h2 class="mt-2">Ayarlar</h2><p class="studio-muted mt-2">DOT Media Desktop ayarları</p></div>
+  <div class="grid lg:grid-cols-2 gap-5">
+    <section class="studio-card space-y-4"><h3>📁 İndirme Klasörü</h3><p class="studio-muted">İndirilen dosyalar Windows İndirilenler / DOT klasöründe saklanır.</p><button id="settingsOpenFolder" class="studio-button">Klasörü Aç</button></section>
+    <section class="studio-card space-y-4"><h3>⏱ Toplu İndirme</h3><label for="settingsDelay" class="studio-muted block">İndirmeler arası bekleme</label><select id="settingsDelay" class="studio-field"><option value="0">Yok</option><option value="2">2 saniye</option><option value="5">5 saniye</option><option value="10">10 saniye</option></select></section>
+    <section class="studio-card space-y-4" id="dotWindowSizeSettings">
+      <div><h3>🖥️ Pencere Boyutu</h3><p class="studio-muted mt-1">Uygulamayı istediğin ölçüde aç. Seçimin sonraki açılışlarda korunur.</p></div>
+      <div class="flex gap-2 flex-wrap"><button type="button" class="studio-button dot-size-preset" data-width="900" data-height="700">Küçük</button><button type="button" class="studio-button dot-size-preset" data-width="1100" data-height="800">Orta</button><button type="button" class="studio-button dot-size-preset" data-width="1280" data-height="900">Büyük</button><button type="button" class="studio-button" id="dotSizeMaximize">⛶ Tam Ekrana Yakın</button></div>
+      <div class="flex gap-2 flex-wrap items-end"><label class="studio-muted">Genişlik (px)<input id="dotSizeWidth" type="number" min="820" max="2560" value="1150" class="studio-field block mt-1" style="width:140px"></label><label class="studio-muted">Yükseklik (px)<input id="dotSizeHeight" type="number" min="650" max="1600" value="850" class="studio-field block mt-1" style="width:140px"></label><button type="button" class="studio-button" id="dotSizeApply">Uygula</button></div>
+      <p class="studio-muted" id="dotSizeStatus" role="status">En küçük boyut: 820 × 650 px.</p>
+    </section>
+    <section class="studio-card dot-theme-studio"><div class="dot-theme-head"><div><h3>🎨 DOT Tema Stüdyosu</h3><p class="studio-muted">36 canlı renk + 20 pastel ve soluk ton. Bir renge dokun, uygulama anında değişsin.</p></div><span class="dot-theme-counter">56 TEMA · 20 PASTEL</span></div><div id="dotThemeChoices" class="dot-theme-grid" role="group" aria-label="Uygulama renk temaları"></div><div class="dot-theme-custom"><label for="dotCustomColor">✨ Kendi rengini oluştur</label><input type="color" id="dotCustomColor" value="#a855f7" aria-label="Özel vurgu rengi"><button type="button" id="dotCustomApply" class="studio-button">Rengi Uygula</button><button type="button" id="dotThemeReset" class="dot-theme-reset">Varsayılana dön</button></div><p class="studio-muted">Seçimin otomatik kaydedilir ve uygulama yeniden açıldığında korunur.</p></section>
+    <section class="studio-card space-y-4" id="dotLiveThemeStudio">
+      <div><h3>🌌 Canlı Arka Plan · GIF & Fotoğraf</h3><p class="studio-muted mt-1">Seçtiğin anime GIF'i veya fotoğrafı tüm uygulamada görünür. 56 renk teman korunur.</p></div>
+      <div class="dot-live-controls"><button type="button" id="dotLiveChoose">📁 GIF / Fotoğraf Seç</button><button type="button" id="dotLiveClear">↩ Arka Planı Kaldır</button></div>
+      <label class="studio-muted block">Koyu katman: <strong id="dotLiveDarkLabel">70%</strong><input id="dotLiveDark" type="range" min="0" max="95" value="70" class="block w-full"></label>
+      <label class="studio-muted block">Bulanıklık: <strong id="dotLiveBlurLabel">0 px</strong><input id="dotLiveBlur" type="range" min="0" max="20" value="0" class="block w-full"></label>
+      <label class="dot-delight-toggle"><span>✨ GIF animasyonları oynatılsın</span><input id="dotLiveMotion" type="checkbox" checked></label>
+      <p class="studio-muted" id="dotLiveStatus" role="status">PNG, JPG, WEBP ve GIF · En fazla 35 MB. Görsel yalnızca bilgisayarında saklanır.</p>
+    </section>
+    <section class="studio-card dot-delight-settings space-y-4">
+      <div><h3>🐾 Canlı Arayüz & Tatlı Sesler</h3><p class="studio-muted mt-1">Minik dostlar ekranda dolaşsın, tıklamalar ve bildirimler tatlı seslerle canlansın.</p></div>
+      <label class="dot-delight-toggle"><span>🐱 Ekranda minik hayvanlar ve emojiler</span><input id="dotPetsEnabled" type="checkbox" checked></label>
+      <label class="dot-delight-toggle"><span>✨ Menü geçiş animasyonları</span><input id="dotMotionEnabled" type="checkbox" checked></label>
+      <label class="dot-delight-toggle"><span>🔊 Buton ve menü sesleri</span><input id="dotSoundsEnabled" type="checkbox" checked></label>
+      <label class="dot-delight-toggle"><span>🔔 Bildirimlerde 'dling' sesi</span><input id="dotNotificationsEnabled" type="checkbox" checked></label>
+      <div><label class="studio-muted block mb-2" for="dotSoundVolume">Ses seviyesi <strong id="dotSoundVolumeLabel">30%</strong></label><input id="dotSoundVolume" type="range" min="0" max="100" value="30" step="5" class="dot-delight-range"></div>
+      <div><label class="studio-muted block mb-2" for="dotPetFrequency">Minik dostların sıklığı</label><select id="dotPetFrequency" class="studio-field w-full"><option value="rare">Nadiren</option><option value="normal" selected>Normal</option><option value="often">Sık sık</option></select></div>
+      <div class="flex gap-2 flex-wrap"><button type="button" class="studio-button" id="dotTestClickSound">♪ Tıklama Sesini Dene</button><button type="button" class="studio-button" id="dotTestDingSound">🔔 Bildirim Sesini Dene</button><button type="button" class="studio-button" id="dotPetNow">🐾 Minik Dost Çağır</button></div>
+      <p class="studio-muted">Ayarların otomatik kaydedilir. Sesler çevrimdışı üretilir; internet veya harici ses dosyası gerekmez.</p>
+    </section>
+    <section class="studio-card space-y-4"><h3>⚡ Performans & İndirme Profilleri</h3>
+      <label class="studio-muted block">Performans modu<select id="dotPerformance" class="studio-field block w-full mt-1"><option value="light">Hafif (az animasyon)</option><option value="balanced">Dengeli</option><option value="turbo">Turbo (daha az bekleme)</option></select></label>
+      <label class="studio-muted block">Toplu indirme varsayılan kalitesi<select id="dotDownloadProfile" class="studio-field block w-full mt-1"><option value="best">En yüksek kalite</option><option value="small">720p / daha küçük dosya</option><option value="audio">Sadece ses (MP3)</option></select></label>
+      <label class="dot-delight-toggle"><span>📋 Panodaki desteklenen linkleri algıla (isteğe bağlı)</span><input id="dotClipboard" type="checkbox"></label>
+      <label class="dot-delight-toggle"><span>🖥️ Kapatınca sistem tepsisine küçült</span><input id="dotTray" type="checkbox"></label>
+      <label class="dot-delight-toggle"><span>🔔 İndirme bildirimleri</span><input id="dotJobNotifications" type="checkbox" checked></label>
+      <p class="studio-muted">Sistem tepsisi için pystray gerekir. Uygulama kapatıldığında tepsi seçeneği etkinse arka planda kalır; tepsi menüsünden Çıkış seçebilirsin.</p>
+    </section>
+    <section class="studio-card space-y-4" id="dotUpdateCenter">
+      <div><h3>🚀 DOT Media Update Center</h3><p class="studio-muted mt-1">GitHub Releases üzerinden güvenli sürüm kontrolü. İndirmeler SHA-256 ile doğrulanır.</p></div>
+      <label class="studio-muted block">GitHub depon (kullanıcı/depo)<input id="dotUpdateRepo" class="studio-field block w-full mt-1" placeholder="kullanici/dot-media" autocomplete="off"></label>
+      <div class="flex gap-2 flex-wrap"><button id="dotUpdateSave" class="studio-button" type="button">Depoyu Kaydet</button><button id="dotUpdateCheck" class="studio-button" type="button">🔍 Güncellemeleri Kontrol Et</button><button id="dotUpdateInstall" class="studio-button hidden" type="button">⬇ İndir ve Kur</button></div>
+      <p id="dotUpdateStatus" class="studio-muted" role="status">Mevcut sürüm: v1.9.5</p>
+      <pre id="dotUpdateNotes" class="studio-muted" style="white-space:pre-wrap;max-height:160px;overflow:auto"></pre>
+      <p class="studio-muted">Kurulum başlamadan önce dosyanın SHA-256 değeri doğrulanır. Güncelleme kullanıcı onayıyla başlar; eski sürümü elle kaldırmana gerek yoktur.</p>
+    </section>
+    <section class="studio-card space-y-4"><h3>🧹 Geçmiş</h3><p class="studio-muted">İndirme geçmişini temizle. İndirilen dosyalar silinmez.</p><button id="settingsClearHistory" class="studio-button">Geçmişi Temizle</button></section>
+    <section class="studio-card space-y-4"><h3>🔧 İndirme Motoru</h3><p class="studio-muted">Python ve yt-dlp tabanlı yerel indirme motoru. Bazı platformlarda erişim kısıtlamaları olabilir.</p></section>
+  </div>
+</div>
+<style>
+
+/* v1.7.7 — Platform buttons: bright by default, neon when selected */
+.platform-badge{--platform-color:#a855f7;--platform-rgb:168,85,247;cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:8px;min-height:37px;padding:8px 15px;border-radius:999px;border:1px solid rgba(var(--platform-rgb),.55)!important;background:rgba(var(--platform-rgb),.12)!important;color:var(--platform-color)!important;font-weight:750;opacity:1!important;transition:background .2s,box-shadow .2s,transform .2s,border-color .2s!important}
+.platform-badge[data-platform="youtube"]{--platform-color:#ff5266;--platform-rgb:255,82,102}
+.platform-badge[data-platform="instagram"]{--platform-color:#fa78df;--platform-rgb:250,120,223}
+.platform-badge[data-platform="tiktok"]{--platform-color:#60f4e7;--platform-rgb:96,244,231}
+.platform-badge[data-platform="pinterest"]{--platform-color:#e60023;--platform-rgb:230,0,35}
+.platform-badge[data-platform="rednote"]{--platform-color:#ff637d;--platform-rgb:255,99,125}
+.platform-badge[data-platform="x"]{--platform-color:#f1f5f9;--platform-rgb:241,245,249}
+.platform-badge:hover{transform:translateY(-2px);background:rgba(var(--platform-rgb),.2)!important;box-shadow:0 0 15px rgba(var(--platform-rgb),.23)}
+.platform-badge[aria-pressed="true"]{background:rgba(var(--platform-rgb),.24)!important;border-color:var(--platform-color)!important;box-shadow:0 0 0 1px rgba(var(--platform-rgb),.4),0 0 22px rgba(var(--platform-rgb),.38)!important;transform:translateY(-1px)}
+.platform-badge:focus-visible{outline:2px solid var(--platform-color);outline-offset:3px}
+.platform-badge svg{flex-shrink:0}
+
+/* DOT Theme Studio: centralized palette for all desktop sections */
+:root{--dot-accent:#a855f7;--dot-accent2:#d946ef;--dot-bg:#0a0911;--dot-panel:#1b1829;--dot-panel2:#14121e;--dot-sidebar:#171325;--dot-border:#352b48;--dot-glow:#a855f744;--dot-text:#e8def7}
+body[data-dot-theme]{background:var(--dot-bg)!important;color:var(--dot-text)}
+body[data-dot-theme] #desktopShell,body[data-dot-theme] #desktopContent{background:var(--dot-bg)!important}
+body.dot-live-theme[data-dot-theme] #desktopShell,
+body.dot-live-theme[data-dot-theme] #desktopContent,
+body.dot-live-theme[data-dot-theme] main{background:transparent!important;background-image:none!important}
+body.dot-live-theme[data-dot-theme] #desktopSidebar{background:rgba(18,15,29,.76)!important}
+body.dot-live-theme[data-dot-theme] .studio-card,
+body.dot-live-theme[data-dot-theme] .studio-stat{background:rgba(20,17,32,.76)!important}
+body.dot-live-theme[data-dot-theme] #desktopContent > header{background:rgba(20,17,32,.80)!important}
+body[data-dot-theme] #desktopSidebar{background:linear-gradient(165deg,var(--dot-sidebar),var(--dot-bg))!important;border-color:var(--dot-border)!important}
+body[data-dot-theme] #desktopContent > header{background:var(--dot-panel)!important;border-color:var(--dot-border)!important}
+body[data-dot-theme] .studio-card,body[data-dot-theme] .studio-stat{background:linear-gradient(145deg,var(--dot-panel),var(--dot-panel2))!important;border-color:var(--dot-border)!important}
+body[data-dot-theme] .sidebar-footer{background:var(--dot-panel)!important;border-color:var(--dot-border)!important}
+body[data-dot-theme] .dot-brand{border-color:var(--dot-border)!important}
+body[data-dot-theme] .dot-brand-icon,body[data-dot-theme] .studio-button{background:linear-gradient(115deg,var(--dot-accent),var(--dot-accent2))!important;color:#fff!important}
+body[data-dot-theme] .dot-brand-icon{box-shadow:0 8px 24px var(--dot-glow)!important}
+body[data-dot-theme] .dot-brand-edition,body[data-dot-theme] .dot-version-label{color:var(--dot-accent)!important}
+body[data-dot-theme] .dot-nav.active{background:linear-gradient(100deg,var(--dot-accent),var(--dot-panel))!important;color:white!important;box-shadow:inset 3px 0 var(--dot-accent2)!important}
+body[data-dot-theme] .dot-nav:hover{background:var(--dot-panel)!important}
+body[data-dot-theme] .studio-field{background:var(--dot-panel2)!important;border-color:var(--dot-border)!important}
+body[data-dot-theme] .dot-file-card{background:var(--dot-panel2)!important;border-color:var(--dot-border)!important}
+body[data-dot-theme] .dot-file-card button{background:var(--dot-panel)!important}
+body[data-dot-theme] .text-fuchsia-400,body[data-dot-theme] .text-violet-300,body[data-dot-theme] .text-purple-400{color:var(--dot-accent)!important}
+body[data-dot-theme] .from-purple-600,body[data-dot-theme] .from-fuchsia-600{--tw-gradient-from:var(--dot-accent)!important}
+body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-gradient-to:var(--dot-accent2)!important}
+.dot-theme-studio{grid-column:1/-1}.dot-theme-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dot-theme-counter{color:var(--dot-accent);font-size:11px;font-weight:800;white-space:nowrap}
+.dot-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:12px;margin-top:18px}
+.dot-theme-tile{padding:8px;border:1px solid var(--dot-border);border-radius:15px;background:var(--dot-panel2);color:#fff;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s;position:relative}
+.dot-theme-tile:hover{transform:translateY(-3px);border-color:var(--dot-accent)}
+.dot-theme-tile[aria-pressed="true"]{border:2px solid var(--dot-accent);padding:7px;box-shadow:0 0 0 2px var(--dot-glow)}
+.dot-theme-preview{height:62px;border-radius:10px;display:flex;gap:6px;padding:10px;overflow:hidden}
+.dot-theme-preview-sidebar{width:20%;border-radius:6px;opacity:.7}
+.dot-theme-preview-main{flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.dot-theme-preview-main i{height:8px;border-radius:8px;display:block}
+.dot-theme-name{display:block;font-size:11px;font-weight:750;padding:9px 3px 3px}
+.dot-theme-check[hidden]{display:none!important}.dot-theme-check{position:absolute;right:12px;top:11px;background:#fff;color:#171125;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;font-size:12px;font-weight:900}
+.dot-theme-custom{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding:16px;border:1px solid var(--dot-border);border-radius:14px;background:var(--dot-panel2)}
+.dot-theme-custom label{font-weight:750;font-size:13px}.dot-theme-custom input[type=color]{width:46px;height:35px;border:0;background:transparent;cursor:pointer}
+.dot-theme-reset{border:1px solid var(--dot-border);border-radius:10px;padding:10px 14px;font-size:12px;color:#ddd}
+@media(max-width:600px){.dot-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dot-file-card{background:#11101b;border:1px solid #393047;border-radius:15px;padding:14px;min-width:0}
+.dot-file-card button{font-size:12px;padding:7px 10px;border-radius:9px;background:#342448;color:#fff}
+.dot-file-card button:hover{background:#51356d}
+.dot-file-card .dot-file-name{overflow-wrap:anywhere;font-size:12px;font-weight:700}
+</style>
+<div id="aboutPage" class="studio-page hidden space-y-6">
+  <section class="studio-card space-y-4"><div class="text-fuchsia-400 text-xs tracking-widest font-bold">GELİŞTİRİCİ · BÜNO 💙</div><h2>DOT Media</h2><p class="text-violet-300 text-sm">PRO EVOLUTION • v1.8</p><p class="studio-muted leading-7">Instagram, TikTok, RedNote, YouTube ve diğer desteklenen bağlantıları tek tek veya topluca indirmek için tasarlanmış Windows masaüstü uygulaması.</p></section>
+  <div class="grid lg:grid-cols-3 gap-4"><section class="studio-card"><h3>✦ Toplu İndirme</h3><p class="studio-muted mt-2">Bağlantı listeleri ve akıllı kuyruk.</p></section><section class="studio-card"><h3>◈ Hikâyeler</h3><p class="studio-muted mt-2">Platform erişim koşullarına bağlı hikâye araçları.</p></section><section class="studio-card"><h3>⌘ Masaüstü</h3><p class="studio-muted mt-2">Windows için geniş ekran arayüzü.</p></section></div>
+  <section class="studio-card"><h3>Bilgilendirme</h3><p class="studio-muted mt-3">DOT Media sosyal medya platformlarının resmî uygulaması değildir. İçerik haklarına ve platform kurallarına dikkat et.</p></section>
+</div>
+    <script>
+        // Durum (State)
+        const state = {
+            format: 'video',
+            quality: 'En İyi',
+            detectedPlatform: null,
+            currentUrl: '',
+            queue: [],
+            history: JSON.parse(localStorage.getItem('dot_history_v1') || '[]')
+        };
+
+        // Format bazlı kalite seçenekleri
+        const QUALITY_MAP = {
+            video: ['En İyi', '1080p', '720p'],
+            audio: ['320 kbps', '192 kbps', '128 kbps'],
+            image: ['PNG', 'JPG (Yüksek)']
+        };
+
+        // Platform meta verileri
+        const PLATFORMS = {
+            youtube: {
+                name: 'YouTube',
+                colorClass: 'border-rose-500/80 text-rose-400 bg-rose-500/10 shadow-[0_0_15px_rgba(244,63,94,0.2)]',
+                sampleTitle: 'YouTube Video / Shorts İçeriği',
+                duration: '04:18',
+                thumb: 'https://placehold.co/320x180/18181b/f43f5e?text=YouTube'
+            },
+            instagram: {
+                name: 'Instagram',
+                colorClass: 'border-fuchsia-500/80 text-fuchsia-400 bg-fuchsia-500/10 shadow-[0_0_15px_rgba(217,70,239,0.2)]',
+                sampleTitle: 'Instagram Reel / Gönderi Medyası',
+                duration: '00:45',
+                thumb: 'https://placehold.co/320x180/18181b/e879f9?text=Instagram'
+            },
+            tiktok: {
+                name: 'TikTok',
+                colorClass: 'border-purple-500/80 text-purple-300 bg-purple-500/10 shadow-[0_0_15px_rgba(168,85,247,0.25)]',
+                sampleTitle: 'TikTok Video (Filigransız)',
+                duration: '00:32',
+                thumb: 'https://placehold.co/320x180/18181b/a855f7?text=TikTok'
+            },
+            pinterest: { name: 'Pinterest', colorClass: 'border-red-500/80 text-red-200 bg-red-500/10', sampleTitle: 'Pinterest Pin / Video', duration: '', thumb: '' },
+            rednote: { name: 'RedNote', colorClass: 'border-rose-400/80 text-rose-200 bg-rose-500/10', sampleTitle: 'RedNote Fotoğraf / Video Gönderisi', duration: '', thumb: '' },
+            x: {
+                name: 'X (Twitter)',
+                colorClass: 'border-zinc-400 text-white bg-zinc-700/30 shadow-[0_0_15px_rgba(255,255,255,0.12)]',
+                sampleTitle: 'X Gönderi Videosu / Görseli',
+                duration: '01:05',
+                thumb: 'https://placehold.co/320x180/18181b/ffffff?text=X+Media'
+            }
+        };
+
+        // DOM Elemanları
+        const urlInput = document.getElementById('urlInput');
+        const clearUrlBtn = document.getElementById('clearUrlBtn');
+        const pasteBtn = document.getElementById('pasteBtn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const qualityOptions = document.getElementById('qualityOptions');
+        const previewCard = document.getElementById('previewCard');
+        const previewThumb = document.getElementById('previewThumb');
+        const previewDuration = document.getElementById('previewDuration');
+        const previewPlatformTag = document.getElementById('previewPlatformTag');
+        const previewMetaTag = document.getElementById('previewMetaTag');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewUrlText = document.getElementById('previewUrlText');
+        const startDownloadBtn = document.getElementById('startDownloadBtn');
+        const queueList = document.getElementById('queueList');
+        const queueCountBadge = document.getElementById('queueCountBadge');
+        const historyList = document.getElementById('historyList');
+        const historyCountBadge = document.getElementById('historyCountBadge');
+        const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        const backendModal = document.getElementById('backendModal');
+
+        // Bildirim (Toast)
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-[-140%]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-[-140%]', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        // URL'den platform algılama
+        function detectPlatform(url) {
+            const lower = (url || '').toLowerCase();
+            if (lower.includes('youtube.com') || lower.includes('youtu.be')) return 'youtube';
+            if (lower.includes('instagram.com')) return 'instagram';
+            if (lower.includes('tiktok.com')) return 'tiktok';
+            if (lower.includes('xiaohongshu.com') || lower.includes('xhslink.com') || lower.includes('rednote.com')) return 'rednote';
+            if (lower.includes('pinterest.com') || lower.includes('pin.it')) return 'pinterest';
+            if (lower.includes('twitter.com') || lower.includes('x.com')) return 'x';
+            return null;
+        }
+
+        // Rozetleri güncelle
+        let manuallySelectedPlatform = null;
+        function updateBadges(platform) {
+            document.querySelectorAll('.platform-badge').forEach(badge => {
+                const active = badge.dataset.platform === platform;
+                badge.setAttribute('aria-pressed', String(active));
+                badge.setAttribute('aria-label', (PLATFORMS[badge.dataset.platform]?.name || badge.dataset.platform) + (active ? ' seçili' : ' seç'));
+            });
+            const hint = document.getElementById('dotPlatformSelectionHint');
+            if (hint) hint.textContent = platform ? `${PLATFORMS[platform].name} seçili · Farklı bir bağlantı yapıştırırsan otomatik değişir.` : 'Platform seçebilir veya doğrudan bağlantı yapıştırabilirsin.';
+        }
+        document.querySelectorAll('.platform-badge').forEach(badge => {
+            badge.addEventListener('click', () => {
+                manuallySelectedPlatform = badge.dataset.platform;
+                updateBadges(manuallySelectedPlatform);
+                urlInput.placeholder = `${PLATFORMS[manuallySelectedPlatform].name} bağlantısını yapıştır...`;
+                showToast(`${PLATFORMS[manuallySelectedPlatform].name} seçildi. Bağlantı yapıştırabilirsin.`);
+                urlInput.focus();
+            });
+        });
+
+        // Format etiketi
+        function getFormatLabel() {
+            if (state.format === 'video') return 'MP4';
+            if (state.format === 'audio') return 'MP3';
+            return 'Görsel';
+        }
+
+        // Kalite butonlarını çiz
+        function renderQualityOptions() {
+            const opts = QUALITY_MAP[state.format];
+            if (!opts.includes(state.quality)) {
+                state.quality = opts[0];
+            }
+            qualityOptions.innerHTML = '';
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const active = opt === state.quality;
+                btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                    active
+                        ? 'bg-purple-500/20 border-purple-500/60 text-purple-200'
+                        : 'bg-[#0b0b0f] border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                }`;
+                btn.textContent = opt;
+                btn.addEventListener('click', () => {
+                    state.quality = opt;
+                    renderQualityOptions();
+                    updatePreviewMeta();
+                });
+                qualityOptions.appendChild(btn);
+            });
+        }
+
+        function updatePreviewMeta() {
+            previewMetaTag.textContent = `${getFormatLabel()} • ${state.quality}`;
+            if (state.format === 'image') {
+                previewDuration.textContent = 'GALERİ';
+            } else if (state.detectedPlatform) {
+                previewDuration.textContent = PLATFORMS[state.detectedPlatform].duration;
+            }
+        }
+
+        // Analiz Et
+        function analyzeUrl() {
+            const raw = urlInput.value.trim();
+            if (!raw) {
+                showToast('Önce bir bağlantı yapıştır.');
+                urlInput.focus();
+                return;
+            }
+            const platform = detectPlatform(raw);
+            if (!platform) {
+                updateBadges(null);
+                previewCard.classList.add('hidden');
+                showToast('YouTube, Instagram, TikTok, RedNote, Pinterest veya X bağlantısı yapıştır.');
+                return;
+            }
+
+            state.detectedPlatform = platform;
+            manuallySelectedPlatform = platform;
+            state.currentUrl = raw;
+            updateBadges(platform);
+
+            const meta = PLATFORMS[platform];
+            previewThumb.src = meta.thumb;
+            previewPlatformTag.textContent = meta.name;
+            previewTitle.textContent = meta.sampleTitle;
+            previewUrlText.textContent = raw;
+            updatePreviewMeta();
+            previewCard.classList.remove('hidden');
+            showToast(`${meta.name} bağlantısı algılandı.`);
+        }
+
+        // İndirme Kuyruğunu Çiz
+        function renderQueue() {
+            queueCountBadge.textContent=state.queue.length;
+            queueList.replaceChildren();
+            if(!state.queue.length){
+                const empty=document.createElement('p');empty.className='text-xs text-zinc-400 p-5';empty.textContent='Henüz indirme yok.';queueList.append(empty);return;
+            }
+            for(const item of state.queue.slice(0,100)){
+                const card=document.createElement('div');card.className='dot-file-card space-y-2';
+                const header=document.createElement('div');header.className='flex justify-between gap-3 items-start';
+                const title=document.createElement('div');title.className='text-xs font-semibold text-zinc-100 break-all';title.textContent=item.title||'Medya';
+                const status=document.createElement('span');status.className='text-xs text-fuchsia-300 shrink-0';
+                const names={done:'✓ Tamamlandı',queued:'⏳ Bekliyor',downloading:'⬇ İndiriliyor',processing:'⚙ İşleniyor',error:'⚠ Hata',cancelled:'İptal'};
+                status.textContent=names[item.status]||item.status||'Bekliyor';header.append(title,status);
+                const bar=document.createElement('div');bar.className='h-2 rounded-full bg-zinc-800 overflow-hidden';
+                const fill=document.createElement('div');fill.className='h-full rounded-full bg-fuchsia-600';fill.style.width=Math.max(0,Math.min(100,Number(item.progress)||0))+'%';bar.append(fill);
+                const meta=document.createElement('p');meta.className='text-[11px] text-zinc-400';meta.textContent=(Number(item.progress)||0).toFixed(0)+'%'+(item.speed?' • '+item.speed:'')+(item.eta?' • Kalan '+item.eta:'');
+                const controls=document.createElement('div');controls.className='flex gap-2 flex-wrap';
+                const control=(label,action)=>{const btn=document.createElement('button');btn.className='text-xs rounded-lg bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5';btn.textContent=label;btn.onclick=async()=>{if(!bridge())return;try{const r=await action();if(r.error)showToast(r.error);else await pollJobs();}catch(e){showToast(String(e));}};controls.append(btn);};
+                if(item.status==='queued'){
+                    control('↑',()=>bridge().move_batch(item.id,'up'));
+                    control('↓',()=>bridge().move_batch(item.id,'down'));
+                    control('✕ İptal',()=>bridge().cancel_queued(item.id));
+                }
+                if(item.status==='error'||item.status==='cancelled')control('↻ Yeniden Dene',()=>bridge().retry_job(item.id));
+                if(item.error){const err=document.createElement('p');err.className='text-xs text-rose-400 break-all';err.textContent=item.error;card.append(err);}
+                card.append(header,bar,meta,controls);queueList.append(card);
+            }
+        }
+
+        // v1.7.4: Missing renderer previously raised ReferenceError on startup,
+        // preventing Instagram/TikTok story button handlers from being registered.
+        function renderHistory() {
+            historyCountBadge.textContent = String(state.history.length);
+            historyList.replaceChildren();
+            if (!state.history.length) {
+                const empty = document.createElement('p');
+                empty.className = 'text-xs text-zinc-400 p-4';
+                empty.textContent = 'Henüz tamamlanmış indirme yok.';
+                historyList.appendChild(empty);
+                return;
+            }
+            for (const item of state.history.slice(0, 30)) {
+                const row = document.createElement('div');
+                row.className = 'rounded-xl border border-zinc-800 bg-zinc-900/70 p-3 flex justify-between gap-3 items-center';
+                const details = document.createElement('div');
+                details.className = 'min-w-0';
+                const name = document.createElement('p');
+                name.className = 'text-sm text-white font-semibold break-words';
+                name.textContent = item.title || 'İndirilen medya';
+                const meta = document.createElement('p');
+                meta.className = 'text-xs text-zinc-400 mt-1';
+                meta.textContent = [item.platformName, item.formatLabel, item.quality, item.time].filter(Boolean).join(' • ');
+                details.append(name, meta);
+                const check = document.createElement('span');
+                check.className = 'text-emerald-400 text-sm shrink-0';
+                check.textContent = '✓';
+                row.append(details, check);
+                historyList.appendChild(row);
+            }
+        }
+
+        function saveHistory() {
+            localStorage.setItem('dot_history_v1', JSON.stringify(state.history.slice(0, 20)));
+        }
+
+        // Gerçek DOT Desktop indirme motoru
+        let instagramMedia = null;
+        const galleryChoice = document.createElement('div');
+        galleryChoice.id='galleryChoice';
+        galleryChoice.className='hidden mt-3 rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/10 p-3 text-xs text-zinc-200';
+        galleryChoice.innerHTML='<label class="block mb-2 font-bold text-fuchsia-300">📸 Instagram kaydırmalı gönderi</label><select id="galleryMode" class="bg-zinc-900 text-white border border-zinc-700 rounded-lg px-3 py-2 w-full"><option value="all">Tüm fotoğraf ve videoları indir</option><option value="selected">Yalnızca bağlantıda seçili görseli indir</option></select><div id="galleryInfo" class="mt-2 text-zinc-400"></div>';
+        previewCard.appendChild(galleryChoice);
+
+        const bridge = () => window.pywebview && window.pywebview.api;
+        // Rozet, gerçek Python köprüsü hazır olduğunda güncellenir.
+        function updateDotEngineBadge(){
+            const online=Boolean(window.pywebview && window.pywebview.api);
+            const label=document.getElementById('dotEngineText');
+            const dot=document.getElementById('dotEngineDot');
+            if(label) label.textContent=online?'Yerel Motor Aktif':'Motor Bağlantısı Bekleniyor';
+            if(dot){dot.classList.toggle('bg-amber-400',!online);dot.classList.toggle('bg-emerald-400',online);}
+        }
+        updateDotEngineBadge();
+        window.addEventListener('pywebviewready',updateDotEngineBadge);
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateDotEngineBadge();});
+
+        const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        async function startSimulatedDownload() {
+            if (!state.currentUrl) return;
+            if (!bridge()) { showToast('DOT masaüstü uygulamasından açmalısın.'); return; }
+            const mode=instagramMedia ? document.getElementById('galleryMode').value : 'all';
+            const result = await bridge().download(state.currentUrl, state.format, state.quality, mode);
+            if (result.error) { showToast(result.error); return; }
+            const meta = PLATFORMS[state.detectedPlatform];
+            state.queue.unshift({id:result.id,title:previewTitle.textContent,platformName:meta.name,formatLabel:getFormatLabel(),quality:state.quality,progress:0,status:'queued'});
+            renderQueue(); showToast('Gerçek indirme başladı!');
+        }
+        async function pollJobs() {
+            if (!bridge()) return;
+            try {
+                const jobs = await bridge().jobs_snapshot();
+                for (const job of jobs) {
+                    let q = state.queue.find(x=>x.id===job.id);
+                    if (!q) {
+                        q={id:job.id,title:job.title,platformName:'Yerel',formatLabel:'Dönüştürme',quality:'',progress:0};
+                        state.queue.unshift(q);
+                    }
+                    q.progress=job.progress; q.status=job.status; q.title=job.title || q.title; q.speed=job.speed||'';q.eta=job.eta||'';q.error=job.error||'';
+                    if (job.status==='error' && !q.reported) { q.reported=true; showToast('Hata: '+job.error); }
+                    if (job.status==='done' && !q.reported) {
+                        q.reported=true;
+                        state.history.unshift({title:q.title,platformName:q.platformName,formatLabel:q.formatLabel,quality:q.quality,time:new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})});
+                        saveHistory(); renderHistory(); showToast('Dosya kaydedildi!');
+                    }
+                }
+                renderQueue();
+            } catch(e) { console.warn(e); }
+        }
+        document.getElementById('bulkClear').addEventListener('click', () => {
+            document.getElementById('bulkUrls').value='';
+            document.getElementById('bulkFeedback').textContent='Liste temizlendi.';
+        });
+        document.getElementById('bulkStart').addEventListener('click', async () => {
+            const button=document.getElementById('bulkStart');
+            const feedback=document.getElementById('bulkFeedback');
+            const text=document.getElementById('bulkUrls').value.trim();
+            if (!text) { feedback.textContent='Önce bağlantılarını yapıştır knk 💙'; return; }
+            if (!bridge()) { feedback.textContent='Bu özellik Windows uygulamasında çalışır.'; return; }
+            button.disabled=true;
+            button.textContent='Bağlantılar ekleniyor...';
+            try {
+                const result=await bridge().add_batch(text,Number(document.getElementById('bulkDelay').value));
+                if (result.error) { feedback.textContent=result.error; showToast(result.error); }
+                else {
+                    feedback.textContent=`${result.added} bağlantı kuyruğa eklendi. ${result.rejected} desteklenmeyen bağlantı atlandı.`;
+                    showToast(`${result.added} bağlantı indirme sırasına eklendi!`);
+                    document.getElementById('bulkUrls').value='';
+                    await pollJobs();
+                }
+            } catch(e) { feedback.textContent='İşlem hatası: '+String(e); }
+            finally { button.disabled=false; button.textContent='✦ Sıraya Ekle ve İndir'; }
+        });
+        setInterval(pollJobs, 1100);
+        async function realAnalyze() {
+            if (!bridge() || !state.currentUrl) return;
+            previewTitle.textContent='İçerik analiz ediliyor...';
+            instagramMedia=null; galleryChoice.classList.add('hidden');
+            const result=await bridge().analyze(state.currentUrl);
+            if (result.error) { previewTitle.textContent='Analiz başarısız'; showToast(result.error); return; }
+            if (result.media_type) {
+                instagramMedia=result; galleryChoice.classList.remove('hidden');
+                document.getElementById('galleryInfo').textContent=result.count+' medya bulundu • bağlantıda seçili: '+result.selected_index+'. görsel';
+                document.getElementById('galleryMode').value='all';
+                state.format='image'; updateQualityOptions(); updatePreviewMeta();
+            }
+            previewTitle.textContent=result.title || 'Medya';
+            if (result.thumbnail) previewThumb.src=result.thumbnail;
+            if (result.duration) previewDuration.textContent=Math.floor(result.duration/60)+':'+String(Math.floor(result.duration%60)).padStart(2,'0');
+            if(result.filesize)previewMetaTag.textContent=(result.filesize/1048576).toFixed(1)+' MB • '+(result.uploader||result.platform||'Medya');
+            else if(result.uploader)previewMetaTag.textContent=result.uploader+' • '+(result.platform||'Medya');
+        }
+        const originalAnalyze=analyzeUrl;
+        analyzeUrl=function() { originalAnalyze(); if(state.currentUrl===urlInput.value.trim() && state.detectedPlatform) realAnalyze(); };
+        // Olay Dinleyicileri
+        urlInput.addEventListener('input', () => {
+            const val = urlInput.value.trim();
+            clearUrlBtn.classList.toggle('hidden', !val);
+            const detected = detectPlatform(val);
+            if (detected) manuallySelectedPlatform = detected;
+            updateBadges(detected || manuallySelectedPlatform);
+        });
+
+        urlInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') analyzeUrl();
+        });
+
+        clearUrlBtn.addEventListener('click', () => {
+            urlInput.value = '';
+            clearUrlBtn.classList.add('hidden');
+            manuallySelectedPlatform = null;
+            updateBadges(null);
+            previewCard.classList.add('hidden');
+            urlInput.focus();
+        });
+
+        pasteBtn.addEventListener('click', async () => {
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        urlInput.value = text.trim();
+                        clearUrlBtn.classList.remove('hidden');
+                        analyzeUrl();
+                        return;
+                    }
+                }
+            } catch (_) {
+                // iFrame/izin kısıtlamasında sessizce geç
+            }
+            urlInput.focus();
+            showToast('Bağlantıyı yapıştırmak için Ctrl+V kullanabilirsin.');
+        });
+
+        analyzeBtn.addEventListener('click', analyzeUrl);
+        startDownloadBtn.addEventListener('click', startSimulatedDownload);
+
+        // Örnek link butonları
+        document.querySelectorAll('.sample-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                urlInput.value = btn.dataset.sample;
+                clearUrlBtn.classList.remove('hidden');
+                analyzeUrl();
+            });
+        });
+
+        // Format sekmeleri
+        document.querySelectorAll('.format-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.format-tab').forEach(t => {
+                    t.className = 'format-tab flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-zinc-400 hover:text-zinc-200';
+                });
+                tab.className = 'format-tab active flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-zinc-800 text-white shadow';
+                state.format = tab.dataset.format;
+                renderQualityOptions();
+                updatePreviewMeta();
+            });
+        });
+
+        // Geçmişi temizle
+        clearHistoryBtn.addEventListener('click', () => {
+            state.history = [];
+            saveHistory();
+            renderHistory();
+            showToast('İndirme geçmişi temizlendi.');
+        });
+
+        // Backend Modal kontrolleri
+        const openModal = () => {
+            backendModal.classList.remove('hidden');
+            backendModal.classList.add('flex');
+        };
+        const closeModal = () => {
+            backendModal.classList.add('hidden');
+            backendModal.classList.remove('flex');
+        };
+        document.getElementById('openBackendModal').addEventListener('click', openModal);
+        document.getElementById('closeBackendModal').addEventListener('click', closeModal);
+        document.getElementById('okBackendModal').addEventListener('click', closeModal);
+        backendModal.addEventListener('click', (e) => {
+            if (e.target === backendModal) closeModal();
+        });
+
+        // Yerel dosya dönüştürme paneli
+        const localPanel=document.createElement('section');
+        localPanel.className='w-full max-w-4xl mx-auto px-4 sm:px-6 pb-6';
+        localPanel.id='dotConverterPanel';
+        localPanel.innerHTML=`<div class="rounded-3xl bg-[#121216] border border-zinc-800 p-5 flex flex-wrap items-center gap-3"><div class="flex-1 min-w-[200px]"><div class="font-bold text-white text-sm">🎨 DOT Dosya Dönüştürücü</div><div class="text-zinc-400 text-xs mt-1">WEBP ↔ PNG ↔ JPG ve video/ses formatları · Dosyanı seç, dönüştür</div></div><select id="localFormat" aria-label="Hedef dosya biçimi" class="bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-white text-sm"><optgroup label="Resim"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WEBP</option><option value="bmp">BMP</option><option value="gif">GIF</option><option value="tiff">TIFF</option></optgroup><optgroup label="Video / Ses (FFmpeg)"><option value="mp4">MP4</option><option value="webm">WEBM</option><option value="mp3">MP3</option><option value="wav">WAV</option><option value="m4a">M4A</option></optgroup></select><button id="localConvert" class="bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl px-4 py-2 text-sm">📁 Dosya Seç & Dönüştür</button><button id="openDotFolder" class="bg-zinc-800 text-white rounded-xl px-4 py-2 text-sm">📂 Klasörü Aç</button><div id="localConvertStatus" role="status" aria-live="polite" class="w-full text-xs text-zinc-400">Resimler Pillow ile çevrilir; video ve ses için FFmpeg gerekir. Çıktı: İndirilenler/DOT</div></div>`;
+        document.getElementById('originalMain').insertAdjacentElement('beforeend',localPanel);
+        document.getElementById('localConvert').onclick=async()=>{
+            const status=document.getElementById('localConvertStatus');
+            if(!bridge()) {status.textContent='Bu özellik yalnızca masaüstü uygulamasında çalışır.';return;}
+            const btn=document.getElementById('localConvert');btn.disabled=true;
+            status.textContent='Dosya seçme penceresi açılıyor…';
+            try {
+                const r=await bridge().choose_and_convert(document.getElementById('localFormat').value);
+                if(r.error) {status.textContent='❌ '+r.error;showToast(r.error);}
+                else if(r.cancelled) status.textContent='Dosya seçimi iptal edildi.';
+                else {status.textContent='⏳ '+r.source+' → '+r.target_format+' dönüştürülüyor. İşlem sonucu indirme kuyruğunda görünecek.';showToast('Dönüştürme başladı.');}
+            } catch(e) {status.textContent='❌ '+String(e);showToast('Dönüştürme başlatılamadı.');}
+            finally {btn.disabled=false;}
+        };
+        document.getElementById('openDotFolder').onclick=()=>bridge()?.open_folder();
+        // Desktop Studio navigation. Existing download logic remains untouched.
+        const originalMain=document.getElementById('originalMain');
+        const settingsPage=document.getElementById('settingsPage');
+        const centerPage=document.getElementById('centerPage');
+        const galleryPage=document.getElementById('galleryPage');
+        const profilePage=document.getElementById('profilePage');
+        const aboutPage=document.getElementById('aboutPage');
+        const originalFooter=document.getElementById('originalFooter');
+        const storyPanel=document.getElementById('instagramStoriesPanel');
+        const batchPanel=document.getElementById('bulkPanel');
+        const sectionList=[...originalMain.querySelectorAll(':scope > section')];
+        const heroSection=sectionList[0];
+        const downloadSection=sectionList[1];
+        const historySection=document.getElementById('queueList')?.closest('section');
+        const converterSection=document.getElementById('dotConverterPanel');
+        // Keep original DOM and event handlers; only change which sections are visible.
+        const mainPages=new Set(['home','download','batch','stories','history','convert']);
+        function navigateStudio(page) {
+            if(!mainPages.has(page) && !['settings','about','gallery','profile','center'].includes(page)) page='home';
+            settingsPage.classList.toggle('hidden',page!=='settings');
+            centerPage.classList.toggle('hidden',page!=='center');
+            if(page==='center') refreshDotCenter();
+            aboutPage.classList.toggle('hidden',page!=='about');
+            galleryPage.classList.toggle('hidden',page!=='gallery');
+            profilePage.classList.toggle('hidden',page!=='profile');
+            originalMain.classList.toggle('hidden',!mainPages.has(page));
+            originalFooter.classList.toggle('hidden',!mainPages.has(page));
+            document.querySelectorAll('.dot-nav').forEach(el=>{
+                const selected=el.dataset.page===page;
+                el.classList.toggle('active',selected);
+                el.setAttribute('aria-current',selected?'page':'false');
+            });
+            sectionList.forEach(el=>el.classList.add('hidden'));
+            if(page==='home') {
+                heroSection?.classList.remove('hidden');
+                downloadSection?.classList.remove('hidden');
+            } else if(page==='download') {
+                downloadSection?.classList.remove('hidden');
+            } else if(page==='batch') {
+                batchPanel?.classList.remove('hidden');
+            } else if(page==='stories') {
+                storyPanel?.classList.remove('hidden');
+            } else if(page==='history') {
+                historySection?.classList.remove('hidden');
+            } else if(page==='convert') {
+                converterSection?.classList.remove('hidden');
+            }
+            if(page==='gallery') refreshDotGallery();
+            window.scrollTo(0,0);
+        }
+        // The converter and batch panels are now dedicated pages, not home widgets.
+        navigateStudio('home');
+        document.querySelectorAll('.dot-nav').forEach(btn=>btn.addEventListener('click',()=>navigateStudio(btn.dataset.page)));
+        const storedDelay=localStorage.getItem('dot_studio_delay')||'2';
+        document.getElementById('settingsDelay').value=storedDelay;
+        document.getElementById('bulkDelay').value=storedDelay;
+        document.getElementById('settingsDelay').addEventListener('change',e=>{
+            localStorage.setItem('dot_studio_delay',e.target.value);
+            document.getElementById('bulkDelay').value=e.target.value;
+            showToast('Bekleme ayarı kaydedildi.');
+        });
+        document.getElementById('bulkDelay').addEventListener('change',e=>{
+            localStorage.setItem('dot_studio_delay',e.target.value);
+            document.getElementById('settingsDelay').value=e.target.value;
+        });
+        document.getElementById('settingsOpenFolder').onclick=()=>bridge()?.open_folder();
+        document.getElementById('settingsClearHistory').onclick=()=>{
+            if(confirm('İndirme geçmişi temizlensin mi?')){
+                state.history=[];saveHistory();renderHistory();showToast('Geçmiş temizlendi.');
+            }
+        };
+
+        // DOT v1.7: theme, gallery, Instagram profile, queue controls.
+        const dotThemePresets=[
+          ['purple','DOT Mor','#a855f7','#d946ef','#0a0911'],
+          ['blue','Gece Mavisi','#348bf6','#22d3ee','#081322'],
+          ['pink','Neon Pembe','#ec4899','#fb7185','#1a0b18'],
+          ['amoled','AMOLED Siyah','#a1a1aa','#d4d4d8','#000000'],
+          ['lavender','Lavanta','#a78bfa','#c4b5fd','#161025'],
+          ['red','Kızıl','#ef4444','#fb7185','#1d0b10'],
+          ['orange','Gün Batımı','#f97316','#fbbf24','#1c120a'],
+          ['gold','Altın','#eab308','#f59e0b','#191509'],
+          ['emerald','Zümrüt','#10b981','#34d399','#071b16'],
+          ['mint','Nane','#2dd4bf','#99f6e4','#071b1b'],
+          ['cyan','Buz Mavisi','#06b6d4','#67e8f9','#071923'],
+          ['ocean','Okyanus','#2563eb','#38bdf8','#07112b'],
+          ['royal','Kraliyet','#6366f1','#a78bfa','#0d0d24'],
+          ['rose','Gül','#f43f5e','#fda4af','#210d18'],
+          ['peach','Şeftali','#fb7185','#fdba74','#22131a'],
+          ['lime','Neon Yeşil','#84cc16','#bef264','#121a0a'],
+          ['teal','Petrol','#0d9488','#2dd4bf','#081a1c'],
+          ['grape','Üzüm','#7c3aed','#e879f9','#160c28'],
+          ['slate','Grafit','#64748b','#94a3b8','#0b1018'],
+          ['midnight','Gece Yarısı','#818cf8','#60a5fa','#080c1e'],
+          ['sakura','Sakura','#ff80bf','#ffb7d5','#21101c'],
+          ['aurora','Kuzey Işıkları','#37d6a1','#7c7bff','#091b22'],
+          ['candy','Pamuk Şeker','#f79ad8','#86d6ff','#1c1226'],
+          ['ruby','Yakut','#d51f54','#ff7d91','#200812'],
+          ['sapphire','Safir','#2165e8','#65a8ff','#07112a'],
+          ['amethyst','Ametist','#b25bff','#e3a2ff','#190b2c'],
+          ['sunflower','Ayçiçeği','#ffca3a','#ff8e3c','#201709'],
+          ['coral','Mercan','#ff6c65','#ffa78d','#25110f'],
+          ['forest','Orman','#3ba86c','#a4df6b','#0a1a11'],
+          ['ice','Buz Kristali','#8deaff','#c6f6ff','#0a1b27'],
+          ['galaxy','Galaksi','#8248e8','#fa63cf','#110c28'],
+          ['coffee','Kahve','#ba8a62','#e5bc91','#1d1410'],
+          ['pearl','İnci','#a6a5ca','#dfdff5','#151520'],
+          ['cherry','Kiraz','#f02b65','#ff7db2','#220b19'],
+          ['electric','Elektrik','#4bafff','#b366ff','#09142b'],
+          ['turquoise','Turkuaz','#20c8c1','#6af1dd','#071d1c'],
+          ['pastel-lilac','Pastel Lila','#b8a5d9','#d9c9ef','#17131f'],
+          ['pastel-rose','Pudra Pembe','#dba8ba','#efd1dc','#21171d'],
+          ['pastel-blue','Bebek Mavisi','#9ebddf','#c8dcf0','#121b25'],
+          ['pastel-mint','Pastel Nane','#a5d4c1','#d1eade','#12201c'],
+          ['pastel-peach','Pastel Şeftali','#e2b6a3','#f2d6c8','#231a17'],
+          ['pastel-lavender','Sisli Lavanta','#b6b4d8','#dcdaf0','#181823'],
+          ['pastel-sage','Adaçayı','#a8bba5','#d4dfd0','#171e18'],
+          ['pastel-cream','Vanilya','#d9c9a3','#f0e4ca','#211e17'],
+          ['pastel-coral','Soluk Mercan','#d9a5a0','#f0ceca','#211817'],
+          ['pastel-sky','Bulut Mavisi','#a6cbd7','#d3e9ef','#131f24'],
+          ['pastel-lemon','Pastel Limon','#d4d6a1','#ebedca','#1f2015'],
+          ['pastel-mauve','Gül Kurusu','#b997ae','#dfc5d5','#201721'],
+          ['pastel-apricot','Kayısı','#ddbc9e','#f0dcc8','#211b16'],
+          ['pastel-ice','Buz Pasteli','#b0d8dc','#d9f0f0','#132124'],
+          ['pastel-violet','Soluk Menekşe','#b5a6c8','#ddd3e9','#1c1724'],
+          ['pastel-pistachio','Fıstık Yeşili','#b7cfaa','#e0ecd6','#182019'],
+          ['pastel-dust','Toz Pembe','#c8adb6','#e5d3da','#20191d'],
+          ['pastel-denim','Soluk Denim','#9eafc9','#cbd5e5','#151b26'],
+          ['pastel-sand','Kum Beji','#c9b9a5','#e6dbce','#211c17'],
+          ['pastel-orchid','Pastel Orkide','#d1acd4','#ead1ec','#211725']
+        ];
+        const dotThemeMap=new Map(dotThemePresets.map(p=>[p[0],p]));
+        function dotHexMix(hex1,hex2,weight){
+            const a=[1,3,5].map(i=>parseInt(hex1.slice(i,i+2),16));
+            const b=[1,3,5].map(i=>parseInt(hex2.slice(i,i+2),16));
+            return '#'+a.map((v,i)=>Math.round(v*(1-weight)+b[i]*weight).toString(16).padStart(2,'0')).join('');
+        }
+        function setDotTheme(t,customHex){
+            const isCustom=t==='custom' && /^#[0-9a-fA-F]{6}$/.test(customHex||'');
+            const preset=dotThemeMap.get(t)||dotThemeMap.get('purple');
+            const primary=isCustom?customHex:preset[2];
+            const secondary=isCustom?dotHexMix(primary,'#ffffff',.30):preset[3];
+            const bg=isCustom?dotHexMix(primary,'#05060d',.91):preset[4];
+            const root=document.documentElement;
+            const vars={
+                '--dot-accent':primary,'--dot-accent2':secondary,'--dot-bg':bg,
+                '--dot-panel':dotHexMix(bg,primary,.13),'--dot-panel2':dotHexMix(bg,'#ffffff',.045),
+                '--dot-sidebar':dotHexMix(bg,primary,.10),'--dot-border':dotHexMix(bg,primary,.30),
+                '--dot-glow':primary+'44'
+            };
+            Object.entries(vars).forEach(([key,val])=>root.style.setProperty(key,val));
+            document.body.dataset.dotTheme=isCustom?'custom':preset[0];
+            localStorage.setItem('dot_theme',isCustom?'custom':preset[0]);
+            if(isCustom){localStorage.setItem('dot_custom_color',primary);document.getElementById('dotCustomColor').value=primary;}
+            document.querySelectorAll('.dot-theme-tile').forEach(b=>{
+                const active=b.dataset.theme===(isCustom?'custom':preset[0]);
+                b.setAttribute('aria-pressed',String(active));
+                const mark=b.querySelector('.dot-theme-check');if(mark)mark.hidden=!active;
+            });
+        }
+        const themeGrid=document.getElementById('dotThemeChoices');
+        dotThemePresets.forEach(([id,name,accent,accent2,bg])=>{
+            const tile=document.createElement('button');tile.type='button';tile.className='dot-theme-tile';tile.dataset.theme=id;
+            tile.setAttribute('aria-label',name+' temasını seç');tile.setAttribute('aria-pressed','false');
+            tile.innerHTML=`<span class="dot-theme-preview" style="background:${bg}"><span class="dot-theme-preview-sidebar" style="background:${accent}"></span><span class="dot-theme-preview-main"><i style="background:${accent2};width:85%"></i><i style="background:${accent};width:62%"></i><i style="background:${accent2};width:74%;opacity:.5"></i></span></span><span class="dot-theme-name">${name}</span><span class="dot-theme-check" hidden>✓</span>`;
+            tile.addEventListener('click',()=>{setDotTheme(id);showToast(name+' teması uygulandı.');});themeGrid.appendChild(tile);
+        });
+        document.getElementById('dotCustomApply').addEventListener('click',()=>{setDotTheme('custom',document.getElementById('dotCustomColor').value);showToast('Özel renk kaydedildi.');});
+        document.getElementById('dotThemeReset').addEventListener('click',()=>{setDotTheme('purple');showToast('DOT Mor temasına dönüldü.');});
+        const savedTheme=localStorage.getItem('dot_theme')||'purple';
+        setDotTheme(savedTheme,localStorage.getItem('dot_custom_color')||'#a855f7');
+        // v1.9 — opt-in clipboard, performance, notifications, error center.
+        const dotPrefControls={performance:'dotPerformance',profile:'dotDownloadProfile',clipboard:'dotClipboard',tray:'dotTray',notifications:'dotJobNotifications'};
+        async function loadDotPreferences(){
+          if(!bridge()?.get_preferences)return;
+          try {const prefs=await bridge().get_preferences();
+            for(const [key,id] of Object.entries(dotPrefControls)){
+              const el=document.getElementById(id);if(!el)continue;
+              if(el.type==='checkbox')el.checked=!!prefs[key];else el.value=prefs[key]||(key==='performance'?'balanced':'best');
+            }
+            applyDotPerformance(prefs.performance||'balanced');
+          }catch(e){console.warn('Preferences',e);}
+        }
+        function applyDotPerformance(mode){
+          document.body.classList.toggle('dot-light-mode',mode==='light');
+          if(mode==='light')document.getElementById('dotMotionEnabled').checked=false;
+        }
+        for(const [key,id] of Object.entries(dotPrefControls)){
+          document.getElementById(id)?.addEventListener('change',async event=>{
+            const value=event.target.type==='checkbox'?event.target.checked:event.target.value;
+            try {await bridge()?.set_preferences({[key]:value});if(key==='performance')applyDotPerformance(value);}
+            catch(e){showToast('Ayar kaydedilemedi: '+String(e));}
+          });
+        }
+        loadDotPreferences();
+        let dotClipboardLast='';
+        setInterval(async()=>{
+          if(!document.getElementById('dotClipboard')?.checked || !bridge()?.clipboard_link)return;
+          try {const r=await bridge().clipboard_link();
+            if(r.url && r.url!==dotClipboardLast){dotClipboardLast=r.url;showToast('📋 Panoda desteklenen bağlantı bulundu. Tekli İndirme alanına yapıştırabilirsin.');}
+          }catch(e){}
+        },5000);
+        async function refreshDotCenter(){
+          if(!bridge())return;
+          const root=document.getElementById('dotCenterNotifications'),errors=document.getElementById('dotCenterErrors');
+          root.replaceChildren();errors.replaceChildren();
+          try{
+            const [notifs,jobs]=await Promise.all([bridge().get_notifications(),bridge().jobs_snapshot()]);
+            if(!notifs.length)root.textContent='Henüz bildirim yok.';
+            for(const n of notifs){const d=document.createElement('div');d.className='dot-file-card';d.textContent=(n.status==='done'?'✅':n.status==='error'?'❌':'ℹ️')+' '+n.title+' — '+new Date(n.time*1000).toLocaleString('tr-TR');root.append(d);}
+            const failed=jobs.filter(j=>j.status==='error');if(!failed.length)errors.textContent='Henüz hata kaydı yok.';
+            for(const j of failed){
+              const d=document.createElement('div');d.className='dot-file-card space-y-2';
+              const title=document.createElement('strong');title.textContent=j.title||'İndirme hatası';d.append(title);
+              const p=document.createElement('p');p.className='studio-muted';p.textContent=j.error||'Bilinmeyen hata';d.append(p);
+              const diag=await bridge().diagnose_error(j.error||'');const tip=document.createElement('p');tip.className='studio-muted';tip.textContent=diag.cause+': '+diag.advice;d.append(tip);
+              const retry=document.createElement('button');retry.className='studio-button';retry.textContent='↻ Yeniden Dene';retry.onclick=async()=>{const r=await bridge().retry_job(j.id);showToast(r.error||'Yeniden indirme başlatıldı.');};d.append(retry);errors.append(d);
+            }
+          }catch(e){document.getElementById('dotCenterStatus').textContent=String(e);}
+        }
+        document.getElementById('dotCenterRefresh').onclick=refreshDotCenter;
+        document.getElementById('dotExportLogs').onclick=async()=>{
+          try{const r=await bridge().export_diagnostics();document.getElementById('dotCenterStatus').textContent='Rapor oluşturuldu: '+r.path;}
+          catch(e){showToast(String(e));}
+        };
+        const dotGallerySearch=document.getElementById('dotGallerySearch');
+        dotGallerySearch.addEventListener('input',()=>refreshDotGallery());
+        document.getElementById('dotGallerySort').addEventListener('change',()=>refreshDotGallery());
+        const galleryStatus=document.getElementById('galleryStatus');
+        async function refreshDotGallery(){
+            if(!bridge()){galleryStatus.textContent='Galeriyi görmek için uygulamayı BASLAT.bat ile aç.';return;}
+            galleryStatus.textContent='Dosyalar taranıyor...';
+            try{
+                const files=await bridge().gallery_files(document.getElementById('galleryFilter').value,240);
+                const root=document.getElementById('galleryResults');root.replaceChildren();
+                const search=dotGallerySearch.value.trim().toLocaleLowerCase('tr');
+                const filtered=files.filter(f=>f.name.toLocaleLowerCase('tr').includes(search));
+                const sort=document.getElementById('dotGallerySort').value;
+                filtered.sort((a,b)=>sort==='old'?a.modified-b.modified:sort==='name'?a.name.localeCompare(b.name,'tr'):sort==='size'?b.size-a.size:b.modified-a.modified);
+                galleryStatus.textContent=filtered.length+' dosya listelendi. Ön izleme için dosyayı açabilirsin.';
+                for(const file of filtered){
+                    const card=document.createElement('div');card.className='dot-file-card space-y-3';
+                    const icon=document.createElement('div');icon.className='text-3xl';icon.textContent=file.video?'🎬':file.image?'🖼️':'🎵';
+                    const name=document.createElement('div');name.className='dot-file-name';name.textContent=file.name;
+                    const meta=document.createElement('p');meta.className='text-xs text-zinc-400';meta.textContent=file.platform+' • '+(file.size/1048576).toFixed(2)+' MB';
+                    const controls=document.createElement('div');controls.className='flex gap-2 flex-wrap';
+                    for(const [label,action] of [['▶ Aç','open_gallery_file'],['📁 Göster','reveal_gallery_file'],['🗑 Sil','delete_gallery_file']]){
+                        const btn=document.createElement('button');btn.textContent=label;
+                        btn.addEventListener('click',async()=>{
+                            if(action==='delete_gallery_file'&&!confirm('Bu dosya kalıcı olarak silinsin mi?'))return;
+                            try{const r=await bridge()[action](file.relative);if(r.error)showToast(r.error);else if(action==='delete_gallery_file')refreshDotGallery();}
+                            catch(e){showToast('Dosya işlemi başarısız: '+String(e));}
+                        });controls.append(btn);
+                    }
+                    card.append(icon,name,meta,controls);root.append(card);
+                }
+            }catch(e){galleryStatus.textContent='Galeri hatası: '+String(e);}
+        }
+        document.getElementById('galleryRefresh').onclick=refreshDotGallery;
+        document.getElementById('galleryFilter').onchange=refreshDotGallery;
+        document.getElementById('galleryOpenFolder').onclick=()=>bridge()?.open_folder();
+        let dotProfileUser='';
+        const profileStatus=document.getElementById('profileStatus');
+        document.getElementById('profileScan').addEventListener('click',async()=>{
+            if(!bridge()){profileStatus.textContent='Uygulamayı BASLAT.bat ile aç.';return;}
+            const btn=document.getElementById('profileScan');btn.disabled=true;btn.textContent='Taranıyor...';
+            profileStatus.textContent='Instagram profili okunuyor. Biraz sürebilir...';
+            try{
+                const r=await bridge().instagram_profile_scan(document.getElementById('profileUsername').value,Number(document.getElementById('profileLimit').value));
+                if(r.error){profileStatus.textContent=r.error;return;}
+                dotProfileUser=r.username;
+                const root=document.getElementById('profileResults');root.replaceChildren();
+                profileStatus.textContent='@'+r.username+' • '+r.count+' erişilebilir gönderi bulundu.';
+                for(const post of r.posts){
+                    const card=document.createElement('label');card.className='dot-file-card flex items-start gap-3 cursor-pointer';
+                    const check=document.createElement('input');check.type='checkbox';check.checked=true;check.className='dot-profile-check mt-1';check.value=post.shortcode;
+                    const detail=document.createElement('div');detail.className='text-sm min-w-0';
+                    const title=document.createElement('p');title.textContent=post.type+' • '+post.date;
+                    const link=document.createElement('a');link.textContent=post.shortcode;link.href=post.url;link.target='_blank';link.rel='noopener noreferrer';link.className='text-xs text-fuchsia-300';
+                    detail.append(title,link);card.append(check,detail);root.append(card);
+                }
+            }catch(e){profileStatus.textContent='Tarama hatası: '+String(e);}
+            finally{btn.disabled=false;btn.textContent='🔎 Profili Tara';}
+        });
+        document.getElementById('profileSelectAll').onclick=()=>document.querySelectorAll('.dot-profile-check').forEach(c=>c.checked=true);
+        document.getElementById('profileSelectNone').onclick=()=>document.querySelectorAll('.dot-profile-check').forEach(c=>c.checked=false);
+        document.getElementById('profileDownload').onclick=async()=>{
+            if(!bridge()||!dotProfileUser)return showToast('Önce profili tara.');
+            const ids=[...document.querySelectorAll('.dot-profile-check:checked')].map(c=>c.value);
+            if(!ids.length)return showToast('Önce gönderi seç.');
+            profileStatus.textContent=ids.length+' gönderi kuyruğa ekleniyor...';
+            try{const r=await bridge().instagram_profile_download(dotProfileUser,ids);profileStatus.textContent=r.error||r.added+' gönderi kuyruğa eklendi. Kuyruk & Geçmiş bölümünden takip edebilirsin.';if(!r.error)pollJobs();}
+            catch(e){profileStatus.textContent='İşlem hatası: '+String(e);}
+        };
+        document.getElementById('batchPause').onclick=async()=>{if(!bridge())return showToast('Uygulamayı BASLAT.bat ile aç.');const r=await bridge().pause_batch(true);showToast(r.note||'Kuyruk duraklatıldı.');};
+        document.getElementById('batchResume').onclick=async()=>{if(!bridge())return showToast('Uygulamayı BASLAT.bat ile aç.');await bridge().pause_batch(false);showToast('Kuyruk devam ediyor.');};
+
+        navigateStudio('home');
+
+        // İlk çizim
+        renderQualityOptions();
+        renderQueue();
+        renderHistory();
+ 
+        // Guest-only Instagram / TikTok story discovery.
+        document.getElementById('storyPreviewClose').addEventListener('click',()=>{
+            const modal=document.getElementById('storyPreviewModal');
+            modal.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
+            document.getElementById('storyPreviewMedia').replaceChildren();
+            modal.classList.add('hidden');
+        });
+        let storyPlatform='instagram';
+        const storyStatus=document.getElementById('storyStatus');
+        const storyResults=document.getElementById('storyResults');
+        const storySearch=document.getElementById('storySearch');
+        const platformButtons={instagram:document.getElementById('storyInstagram'),tiktok:document.getElementById('storyTikTok')};
+        function selectStoryPlatform(platform){
+            storyPlatform=platform;
+            for(const [key,btn] of Object.entries(platformButtons)){
+                btn.classList.toggle('bg-fuchsia-700',key===platform);
+                btn.classList.toggle('text-white',key===platform);
+                btn.classList.toggle('bg-zinc-900',key!==platform);
+                btn.classList.toggle('text-zinc-300',key!==platform);
+            }
+            storyResults.replaceChildren();
+            storyStatus.textContent=(platform==='instagram'?'Instagram':'TikTok')+' kullanıcı adını yazıp ara.';
+        }
+        for(const [platform,btn] of Object.entries(platformButtons))btn.addEventListener('click',()=>selectStoryPlatform(platform));
+        storySearch.addEventListener('click',async()=>{
+            if(!bridge()) {storyStatus.textContent='Uygulamayı BASLAT.bat ile aç.';return;}
+            const username=document.getElementById('storyUsername').value.trim();
+            storySearch.disabled=true;storySearch.textContent='Aranıyor...';
+            storyStatus.textContent='Aktif hikâyeler aranıyor...';storyResults.replaceChildren();
+            try{
+                const result=await bridge().public_story_search(storyPlatform,username);
+                if(result.error){storyStatus.textContent=result.error;return;}
+                storyStatus.textContent='@'+result.username+' • '+result.stories.length+' hikâye bulundu.';
+                for(const [index,story] of result.stories.entries()){
+                    const card=document.createElement('div');
+                    card.className='rounded-2xl border border-zinc-700 bg-zinc-950 p-4 flex items-center gap-3';
+                    const info=document.createElement('div');
+                    info.className='flex-1 min-w-0 text-sm text-zinc-200';
+                    info.textContent=(story.type==='Video'?'🎬':'🖼️')+' '+story.type+' '+(index+1);
+                    const btn=document.createElement('button');
+                    btn.className='bg-fuchsia-700 hover:bg-fuchsia-600 text-white font-bold text-xs rounded-xl px-4 py-2';
+                    btn.textContent='⬇ İndir';
+                    btn.addEventListener('click',async()=>{
+                        btn.disabled=true;btn.textContent='Ekleniyor...';
+                        try{
+                            const r=await bridge().public_story_download(story.id);
+                            if(r.error){storyStatus.textContent=r.error;btn.disabled=false;btn.textContent='Tekrar dene';}
+                            else{btn.textContent='Kuyrukta ✓';storyStatus.textContent='İndirme kuyruğuna eklendi. Durumu Kuyruk bölümünden takip et.';await pollJobs();}
+                        }catch(e){storyStatus.textContent='İndirme hatası: '+String(e);btn.disabled=false;btn.textContent='Tekrar dene';}
+                    });
+                    const previewBtn=document.createElement('button');
+                    previewBtn.className='border border-violet-600/50 bg-violet-900/30 hover:bg-violet-800/40 text-violet-100 font-bold text-xs rounded-xl px-4 py-2';
+                    previewBtn.textContent='▶ İzle';
+                    previewBtn.addEventListener('click',async()=>{
+                        previewBtn.disabled=true;previewBtn.textContent='Yükleniyor...';
+                        storyStatus.textContent='Ön izleme hazırlanıyor. Video yalnızca isteğin üzerine yüklenir.';
+                        try {
+                            const r=await bridge().public_story_preview(story.id);
+                            if(r.error){storyStatus.textContent=r.error;return;}
+                            const viewer=document.getElementById('storyPreviewModal');
+                            const media=document.getElementById('storyPreviewMedia');
+                            media.replaceChildren();
+                            const el=document.createElement(r.video?'video':'img');
+                            el.src=r.url;
+                            el.className='max-w-full max-h-[70vh] rounded-xl mx-auto object-contain';
+                            if(r.video){el.controls=true;el.autoplay=false;el.preload='metadata';el.playsInline=true;}
+                            media.append(el);
+                            document.getElementById('storyPreviewSize').textContent='Ön izleme: '+(r.bytes/1048576).toFixed(2)+' MB • İndir dediğinde aynı dosya kullanılacak.';
+                            viewer.classList.remove('hidden');
+                            storyStatus.textContent='Ön izleme hazır.';
+                        }catch(e){storyStatus.textContent='Ön izleme hatası: '+String(e);}
+                        finally{previewBtn.disabled=false;previewBtn.textContent='▶ İzle';}
+                    });
+                    card.append(info,previewBtn,btn);storyResults.append(card);
+                }
+            }catch(e){storyStatus.textContent='Arama hatası: '+String(e);}
+            finally{storySearch.disabled=false;storySearch.textContent='🔎 Hikâyeleri Ara';}
+        });
+
+    // DOT Media v1.7.3: entirely local sounds, tiny pets, and motion preferences.
+    (() => {
+      const KEY='dot_delight_v173';
+      const defaults={pets:true,motion:true,sounds:true,notifications:true,volume:30,frequency:'normal'};
+      let cfg={...defaults};
+      try { const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object')cfg={...defaults,...saved}; } catch (_) {}
+      const ids={pets:'dotPetsEnabled',motion:'dotMotionEnabled',sounds:'dotSoundsEnabled',notifications:'dotNotificationsEnabled'};
+      const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const layer=document.createElement('div');layer.className='dot-pet-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+      let audio=null,lastClick=0,lastToastText='',lastToastAt=0;
+      function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(_){}}
+      function apply(){document.body.classList.toggle('dot-motion-on',!!cfg.motion&&!reduced);document.getElementById('dotSoundVolumeLabel').textContent=cfg.volume+'%';}
+      for(const [field,id] of Object.entries(ids)){
+        const el=document.getElementById(id);el.checked=!!cfg[field];el.addEventListener('change',()=>{cfg[field]=el.checked;save();apply();});
+      }
+      const vol=document.getElementById('dotSoundVolume');vol.value=cfg.volume;
+      vol.addEventListener('input',()=>{cfg.volume=Math.max(0,Math.min(100,Number(vol.value)||0));save();apply();});
+      const freq=document.getElementById('dotPetFrequency');freq.value=['rare','normal','often'].includes(cfg.frequency)?cfg.frequency:'normal';
+      freq.addEventListener('change',()=>{cfg.frequency=freq.value;save();schedulePet();});
+      apply();
+      function getAudio(){
+        const AudioCtor=window.AudioContext||window.webkitAudioContext;
+        if(!AudioCtor)return null;
+        try {if(!audio)audio=new AudioCtor();if(audio.state==='suspended')audio.resume().catch(()=>{});return audio;}catch(_){return null;}
+      }
+      function tone(hz,start,duration,gain,type='sine'){
+        if(cfg.volume<=0)return;
+        const ctx=getAudio();if(!ctx)return;
+        try{
+          const osc=ctx.createOscillator(),amp=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(hz,ctx.currentTime+start);
+          const t=ctx.currentTime+start;
+          amp.gain.setValueAtTime(.0001,t);amp.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*cfg.volume/100),t+.012);
+          amp.gain.exponentialRampToValueAtTime(.0001,t+duration);
+          osc.connect(amp);amp.connect(ctx.destination);osc.start(t);osc.stop(t+duration+.015);
+        }catch(_){}
+      }
+      function play(kind,force=false){
+        if(kind==='ding'?!cfg.notifications&&!force:!cfg.sounds&&!force)return;
+        if(kind==='ding'){tone(880,0,.18,.09);tone(1320,.105,.35,.075);}
+        else if(kind==='menu'){tone(490,0,.075,.045);tone(720,.065,.12,.037);}
+        else{tone(610,0,.065,.04);tone(830,.045,.095,.028);}
+      }
+      // Event delegation covers dynamically-created queue, story, and gallery controls.
+      document.addEventListener('click',e=>{
+        const button=e.target.closest('button,[role="button"]');if(!button||button.disabled)return;
+        const now=Date.now();if(now-lastClick<75)return;lastClick=now;
+        play(button.classList.contains('dot-nav')?'menu':'click');
+      },true);
+      document.getElementById('dotTestClickSound').addEventListener('click',()=>play('click',true));
+      document.getElementById('dotTestDingSound').addEventListener('click',()=>play('ding',true));
+      const animals=['🐱','🐰','🐻','🦊','🐼','🐸','🐣','🦋','🐾','💙','✨','🌸','🐧','🧸'];
+      function spawnPet(force=false){
+        if((!cfg.pets&&!force)||reduced||document.hidden||layer.childElementCount>=3)return;
+        const pet=document.createElement('span');pet.className='dot-floating-pet';pet.textContent=animals[Math.floor(Math.random()*animals.length)];
+        pet.style.setProperty('--pet-x',(12+Math.random()*76).toFixed(1)+'%');
+        pet.style.setProperty('--pet-sway',Math.round((Math.random()-.5)*130)+'px');
+        pet.style.setProperty('--pet-size',Math.round(20+Math.random()*13)+'px');
+        pet.style.setProperty('--pet-duration',(8+Math.random()*5).toFixed(1)+'s');
+        layer.appendChild(pet);pet.addEventListener('animationend',()=>pet.remove(),{once:true});
+        setTimeout(()=>pet.remove(),14000);
+      }
+      let petTimer=null;
+      function schedulePet(){
+        if(petTimer)clearTimeout(petTimer);
+        const delay={rare:25000,normal:14000,often:6500}[cfg.frequency]||14000;
+        petTimer=setTimeout(()=>{spawnPet();schedulePet();},delay+Math.random()*delay*.5);
+      }
+      document.getElementById('dotPetNow').addEventListener('click',()=>spawnPet(true));
+      schedulePet();
+      // Notification sound only for new toast text; don't sound on initial UI render.
+      const toast=document.getElementById('toast');
+      if(toast&&window.MutationObserver){
+        const observer=new MutationObserver(()=>{
+          const message=(toast.textContent||'').trim(),now=Date.now();
+          if(message&&message!==lastToastText&&now-lastToastAt>350){lastToastText=message;lastToastAt=now;play('ding');}
+        });observer.observe(toast,{childList:true,characterData:true,subtree:true});
+      }
+    })();
+    </script>
+</div>
+</div>
+<script>
+(function(){
+ const key='dot-media-window-size';
+ const w=document.getElementById('dotSizeWidth'),h=document.getElementById('dotSizeHeight'),status=document.getElementById('dotSizeStatus');
+ function api(){return window.pywebview && window.pywebview.api;}
+ async function apply(width,height,save=true){
+   width=Math.max(820,Math.min(2560,Math.round(Number(width)||1150)));
+   height=Math.max(650,Math.min(1600,Math.round(Number(height)||850)));
+   w.value=width;h.value=height;
+   if(!api() || !api().window_set_size){status.textContent='Boyut değiştirmek için Windows uygulamasını aç.';return;}
+   try{await api().window_set_size(width,height);if(save)localStorage.setItem(key,JSON.stringify({width,height}));status.textContent='✓ Pencere boyutu: '+width+' × '+height+' px';}
+   catch(e){status.textContent='Boyut ayarlanamadı: '+String(e);}
+ }
+ document.querySelectorAll('.dot-size-preset').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.width,b.dataset.height)));
+ document.getElementById('dotSizeApply').addEventListener('click',()=>apply(w.value,h.value));
+ document.getElementById('dotSizeMaximize').addEventListener('click',()=>{if(api()&&api().window_toggle_maximize)api().window_toggle_maximize();});
+ function restore(){try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved)apply(saved.width,saved.height,false);}catch(e){}}
+ window.addEventListener('pywebviewready',restore,{once:true});
+})();
+</script>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const bg=$('dotLiveBackdrop'), status=$('dotLiveStatus');
+ const dark=$('dotLiveDark'), blur=$('dotLiveBlur'), motion=$('dotLiveMotion');
+ const setting=(key,def)=>{try{return localStorage.getItem(key)??def}catch{return def}};
+ dark.value=setting('dot_live_dark','70');blur.value=setting('dot_live_blur','0');motion.checked=setting('dot_live_motion','1')==='1';
+ let source='',animated=false;
+ function render(){
+  const d=Number(dark.value),b=Number(blur.value);
+  $('dotLiveDarkLabel').textContent=d+'%';$('dotLiveBlurLabel').textContent=b+' px';
+  bg.style.setProperty('--live-dark',String(d/100));bg.style.setProperty('--live-blur',b+'px');
+  bg.classList.toggle('active',!!source);document.body.classList.toggle('dot-live-theme',!!source);
+  const still=animated&&!motion.checked?'&still=1':'';
+  const target=source?source+still:'';
+  if(bg.dataset.url!==target){bg.style.backgroundImage=target?'url("'+target+'")':'none';bg.dataset.url=target;}
+  try{localStorage.setItem('dot_live_dark',dark.value);localStorage.setItem('dot_live_blur',blur.value);localStorage.setItem('dot_live_motion',motion.checked?'1':'0')}catch{}
+ }
+ [dark,blur,motion].forEach(el=>el.addEventListener('input',render));
+ function api(){return window.pywebview?.api}
+ async function restore(){if(!api()?.live_theme_get)return;try{const result=await api().live_theme_get();if(result.ok){source=result.url||'';animated=!!result.animated;render()}}catch(e){status.textContent='Tema yüklenemedi: '+e.message}}
+ $('dotLiveChoose').addEventListener('click',async()=>{if(!api()?.live_theme_choose){status.textContent='Bu özellik masaüstü uygulamasında çalışır.';return}status.textContent='Dosya seçimi açılıyor...';try{const r=await api().live_theme_choose();if(r.cancelled){status.textContent='Seçim iptal edildi.';return}if(r.error){status.textContent=r.error;return}source=r.url||'';animated=!!r.animated;render();status.textContent='Arka plan seçildi. Görünmüyorsa aşağıdaki koyu katmanı azaltmayı dene. 💜'}catch(e){status.textContent=e.message}});
+ $('dotLiveClear').addEventListener('click',async()=>{try{await api()?.live_theme_clear?.();source='';animated=false;render();status.textContent='Varsayılan arka plana dönüldü.'}catch(e){status.textContent=e.message}});
+ if(api())restore();else window.addEventListener('pywebviewready',restore,{once:true});
+})();
+</script>
+<script>
+(function(){
+ const el=id=>document.getElementById(id), api=()=>window.pywebview?.api;
+ let release=null;
+ const status=message=>el('dotUpdateStatus').textContent=message;
+ async function init(){
+  if(!api()?.update_get_config)return;
+  try{const data=await api().update_get_config();el('dotUpdateRepo').value=data.repo||'';status('Mevcut sürüm: v'+data.version+(data.repo?' · Depo: '+data.repo:''));}
+  catch(e){status('Güncelleme merkezi başlatılamadı: '+e.message)}
+ }
+ el('dotUpdateSave').addEventListener('click',async()=>{
+  if(!api()?.update_set_repo){status('Bu özellik yalnızca Windows uygulamasında çalışır.');return}
+  try{const r=await api().update_set_repo(el('dotUpdateRepo').value);status(r.error||'✓ Depo kaydedildi: '+r.repo);release=null;el('dotUpdateInstall').classList.add('hidden')}
+  catch(e){status(String(e))}
+ });
+ el('dotUpdateCheck').addEventListener('click',async()=>{
+  if(!api()?.update_check){status('Bu özellik yalnızca Windows uygulamasında çalışır.');return}
+  status('GitHub sürümleri kontrol ediliyor...');el('dotUpdateInstall').classList.add('hidden');release=null;
+  try{const r=await api().update_check();if(r.error&&!r.ok){status(r.error);return}
+   release=r;status(r.newer?'✨ Yeni sürüm: v'+r.latest+(r.can_install?' · Kuruluma hazır':' · '+r.error):'✓ Güncelsin! v'+r.current);
+   el('dotUpdateNotes').textContent=r.notes||'';
+   if(r.newer&&r.can_install)el('dotUpdateInstall').classList.remove('hidden');
+  }catch(e){status('Kontrol hatası: '+e.message)}
+ });
+ el('dotUpdateInstall').addEventListener('click',async()=>{
+  if(!release?.can_install||!release.newer)return;
+  if(!confirm('DOT Media v'+release.latest+' indirilsin ve Windows kurulumu başlatılsın mı?'))return;
+  el('dotUpdateInstall').disabled=true;status('Kurulum indiriliyor ve doğrulanıyor. Lütfen bekle...');
+  try{const r=await api().update_install(release.latest,release.asset_url,release.sha256);status(r.error||'✓ '+r.message)}
+  catch(e){status('Güncelleme hatası: '+e.message)}
+  finally{el('dotUpdateInstall').disabled=false}
+ });
+ if(api())init();else window.addEventListener('pywebviewready',init,{once:true});
+})();
+</script>
+</body>
+</html>

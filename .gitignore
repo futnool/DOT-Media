@@ -1,0 +1,8 @@
+build/
+dist/
+release/
+__pycache__/
+*.pyc
+*.db
+.env
+*.log
