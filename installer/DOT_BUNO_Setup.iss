@@ -1,5 +1,5 @@
 #define AppName "DOT Media"
-#define AppVersion "2.0.2"
+#define AppVersion "2.0.3"
 #define AppExe "DOT_Media.exe"
 [Setup]
 AppId={{B91A7642-18A2-46E5-BF34-7992A36E3C9A}
@@ -22,7 +22,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=2.0.2.0
+VersionInfoVersion=2.0.3.0
 VersionInfoDescription=DOT Media Windows Installer
 [Languages]
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
