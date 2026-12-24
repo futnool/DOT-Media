@@ -627,7 +627,9 @@ setTimeout(finish,6500);
       <div><h3>🚀 DOT Media Update Center</h3><p class="studio-muted mt-1">GitHub Releases üzerinden güvenli sürüm kontrolü. İndirmeler SHA-256 ile doğrulanır.</p></div>
       <label class="studio-muted block">GitHub depon (kullanıcı/depo)<input id="dotUpdateRepo" class="studio-field block w-full mt-1" placeholder="kullanici/dot-media" autocomplete="off"></label>
       <div class="flex gap-2 flex-wrap"><button id="dotUpdateSave" class="studio-button" type="button">Depoyu Kaydet</button><button id="dotUpdateCheck" class="studio-button" type="button">🔍 Güncellemeleri Kontrol Et</button><button id="dotUpdateInstall" class="studio-button hidden" type="button">⬇ İndir ve Kur</button></div>
-      <p id="dotUpdateStatus" class="studio-muted" role="status">Mevcut sürüm: v1.9.6</p>
+      <label class="studio-muted flex items-center gap-2"><input id="dotUpdateAuto" type="checkbox" checked> Açılışta güncellemeleri otomatik kontrol et</label>
+      <p id="dotUpdateStatus" class="studio-muted" role="status">Mevcut sürüm: v1.9.8</p>
+      <div id="dotUpdateNotice" class="hidden" style="padding:12px;border:1px solid #a855f7;border-radius:12px;background:rgba(100,35,145,.18)">✨ Yeni sürüm bulundu! <button id="dotUpdateNoticeInstall" class="studio-button" type="button">Güncelle</button> <button id="dotUpdateNoticeLater" class="studio-button" type="button">Daha Sonra</button></div>
       <pre id="dotUpdateNotes" class="studio-muted" style="white-space:pre-wrap;max-height:160px;overflow:auto"></pre>
       <p class="studio-muted">Kurulum başlamadan önce dosyanın SHA-256 değeri doğrulanır. Güncelleme kullanıcı onayıyla başlar; eski sürümü elle kaldırmana gerek yoktur.</p>
     </section>
@@ -1660,22 +1662,22 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  const dark=$('dotLiveDark'), blur=$('dotLiveBlur'), motion=$('dotLiveMotion');
  const setting=(key,def)=>{try{return localStorage.getItem(key)??def}catch{return def}};
  dark.value=setting('dot_live_dark','70');blur.value=setting('dot_live_blur','0');motion.checked=setting('dot_live_motion','1')==='1';
- let source='',animated=false;
+ let source='',animated=false,themeRevision=0;
  function render(){
   const d=Number(dark.value),b=Number(blur.value);
   $('dotLiveDarkLabel').textContent=d+'%';$('dotLiveBlurLabel').textContent=b+' px';
   bg.style.setProperty('--live-dark',String(d/100));bg.style.setProperty('--live-blur',b+'px');
   bg.classList.toggle('active',!!source);document.body.classList.toggle('dot-live-theme',!!source);
   const still=animated&&!motion.checked?'&still=1':'';
-  const target=source?source+still:'';
+  const target=source?source+still+(source.includes('?')?'&':'?')+'rev='+themeRevision:'';
   if(bg.dataset.url!==target){bg.style.backgroundImage=target?'url("'+target+'")':'none';bg.dataset.url=target;}
   try{localStorage.setItem('dot_live_dark',dark.value);localStorage.setItem('dot_live_blur',blur.value);localStorage.setItem('dot_live_motion',motion.checked?'1':'0')}catch{}
  }
  [dark,blur,motion].forEach(el=>el.addEventListener('input',render));
  function api(){return window.pywebview?.api}
  async function restore(){if(!api()?.live_theme_get)return;try{const result=await api().live_theme_get();if(result.ok){source=result.url||'';animated=!!result.animated;render()}}catch(e){status.textContent='Tema yüklenemedi: '+e.message}}
- $('dotLiveChoose').addEventListener('click',async()=>{if(!api()?.live_theme_choose){status.textContent='Bu özellik masaüstü uygulamasında çalışır.';return}status.textContent='Dosya seçimi açılıyor...';try{const r=await api().live_theme_choose();if(r.cancelled){status.textContent='Seçim iptal edildi.';return}if(r.error){status.textContent=r.error;return}source=r.url||'';animated=!!r.animated;render();status.textContent='Arka plan seçildi. Görünmüyorsa aşağıdaki koyu katmanı azaltmayı dene. 💜'}catch(e){status.textContent=e.message}});
- $('dotLiveClear').addEventListener('click',async()=>{try{await api()?.live_theme_clear?.();source='';animated=false;render();status.textContent='Varsayılan arka plana dönüldü.'}catch(e){status.textContent=e.message}});
+ $('dotLiveChoose').addEventListener('click',async()=>{if(!api()?.live_theme_choose){status.textContent='Bu özellik masaüstü uygulamasında çalışır.';return}status.textContent='Dosya seçimi açılıyor...';try{const r=await api().live_theme_choose();if(r.cancelled){status.textContent='Seçim iptal edildi.';return}if(r.error){status.textContent=r.error;return}source=r.url||'';animated=!!r.animated;themeRevision++;render();status.textContent='Arka plan seçildi. Görünmüyorsa aşağıdaki koyu katmanı azaltmayı dene. 💜'}catch(e){status.textContent=e.message}});
+ $('dotLiveClear').addEventListener('click',async()=>{try{await api()?.live_theme_clear?.();source='';animated=false;themeRevision++;render();status.textContent='Varsayılan arka plana dönüldü.'}catch(e){status.textContent=e.message}});
  if(api())restore();else window.addEventListener('pywebviewready',restore,{once:true});
 })();
 </script>
@@ -1684,29 +1686,50 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  const el=id=>document.getElementById(id), api=()=>window.pywebview?.api;
  let release=null;
  const status=message=>el('dotUpdateStatus').textContent=message;
+ const note=message=>{el('dotUpdateNotes').textContent=String(message||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/^#+\s*/gm,'').trim()};
+ const showNotice=visible=>el('dotUpdateNotice').classList.toggle('hidden',!visible);
+ async function check(automatic=false){
+  if(!api()?.update_check)return;
+  if(!automatic)status('GitHub sürümleri kontrol ediliyor...');
+  el('dotUpdateInstall').classList.add('hidden');release=null;showNotice(false);
+  try{
+   const r=await api().update_check();
+   if(r.error&&!r.ok){if(!automatic)status(r.error);return}
+   release=r;
+   status(r.newer?'✨ Yeni sürüm: v'+r.latest+(r.can_install?' · Kuruluma hazır':' · '+r.error):'✓ Güncelsin! v'+r.current);
+   note(r.notes);
+   if(r.newer&&r.can_install){
+    el('dotUpdateInstall').classList.remove('hidden');showNotice(true);
+    if(automatic){
+     const b=el('dotUpdateNotice');b.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+   }
+  }catch(e){if(!automatic)status('Kontrol hatası: '+e.message)}
+ }
  async function init(){
   if(!api()?.update_get_config)return;
-  try{const data=await api().update_get_config();el('dotUpdateRepo').value=data.repo||'';status('Mevcut sürüm: v'+data.version+(data.repo?' · Depo: '+data.repo:''));}
-  catch(e){status('Güncelleme merkezi başlatılamadı: '+e.message)}
+  try{
+   const data=await api().update_get_config();
+   el('dotUpdateRepo').value=data.repo||'futnool/DOT-Media';
+   status('Mevcut sürüm: v'+data.version);
+   const enabled=localStorage.getItem('dot_auto_update_check')!=='0';
+   el('dotUpdateAuto').checked=enabled;
+   if(enabled)check(true);
+  }catch(e){status('Güncelleme merkezi başlatılamadı: '+e.message)}
  }
+ el('dotUpdateAuto').addEventListener('change',e=>localStorage.setItem('dot_auto_update_check',e.target.checked?'1':'0'));
  el('dotUpdateSave').addEventListener('click',async()=>{
   if(!api()?.update_set_repo){status('Bu özellik yalnızca Windows uygulamasında çalışır.');return}
-  try{const r=await api().update_set_repo(el('dotUpdateRepo').value);status(r.error||'✓ Depo kaydedildi: '+r.repo);release=null;el('dotUpdateInstall').classList.add('hidden')}
+  try{const r=await api().update_set_repo(el('dotUpdateRepo').value);status(r.error||'✓ Depo kaydedildi: '+r.repo);release=null;showNotice(false);el('dotUpdateInstall').classList.add('hidden')}
   catch(e){status(String(e))}
  });
- el('dotUpdateCheck').addEventListener('click',async()=>{
-  if(!api()?.update_check){status('Bu özellik yalnızca Windows uygulamasında çalışır.');return}
-  status('GitHub sürümleri kontrol ediliyor...');el('dotUpdateInstall').classList.add('hidden');release=null;
-  try{const r=await api().update_check();if(r.error&&!r.ok){status(r.error);return}
-   release=r;status(r.newer?'✨ Yeni sürüm: v'+r.latest+(r.can_install?' · Kuruluma hazır':' · '+r.error):'✓ Güncelsin! v'+r.current);
-   el('dotUpdateNotes').textContent=r.notes||'';
-   if(r.newer&&r.can_install)el('dotUpdateInstall').classList.remove('hidden');
-  }catch(e){status('Kontrol hatası: '+e.message)}
- });
+ el('dotUpdateCheck').addEventListener('click',()=>check(false));
+ el('dotUpdateNoticeLater').addEventListener('click',()=>showNotice(false));
+ el('dotUpdateNoticeInstall').addEventListener('click',()=>el('dotUpdateInstall').click());
  el('dotUpdateInstall').addEventListener('click',async()=>{
   if(!release?.can_install||!release.newer)return;
-  if(!confirm('DOT Media v'+release.latest+' indirilsin ve Windows kurulumu başlatılsın mı?'))return;
-  el('dotUpdateInstall').disabled=true;status('Kurulum indiriliyor ve doğrulanıyor. Lütfen bekle...');
+  if(!confirm('DOT Media v'+release.latest+' indirilsin ve mevcut kurulum güncellensin mi?'))return;
+  el('dotUpdateInstall').disabled=true;status('Kurulum indiriliyor ve SHA-256 doğrulanıyor. Lütfen bekle...');
   try{const r=await api().update_install(release.latest,release.asset_url,release.sha256);status(r.error||'✓ '+r.message)}
   catch(e){status('Güncelleme hatası: '+e.message)}
   finally{el('dotUpdateInstall').disabled=false}
