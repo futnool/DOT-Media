@@ -1,32 +1,39 @@
-
 #define AppName "DOT Media"
-#define AppVersion "1.9.5"
-#define AppPublisher "DOT Media"
-#define AppExeName "DOT_Media.exe"
-
+#define AppVersion "1.9.6"
+#define AppExe "DOT_Media.exe"
 [Setup]
-AppId={{A87D0B36-EE31-4B6B-A8ED-EBE27C0E14AD}
+AppId={{B91A7642-18A2-46E5-BF34-7992A36E3C9A}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher={#AppPublisher}
+AppVerName=DOT Media {#AppVersion}
+AppPublisher=DOT Media
 DefaultDirName={autopf}\DOT Media
 DefaultGroupName=DOT Media
+DisableProgramGroupPage=yes
 OutputDir=..\release
 OutputBaseFilename=DOT-Media-Setup-v{#AppVersion}
+SetupIconFile=..\dot-icon.ico
+UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-PrivilegesRequired=lowest
-UninstallDisplayIcon={app}\{#AppExeName}
-SetupIconFile=..\dot-icon.ico
-VersionInfoVersion=1.9.5.0
-
+PrivilegesRequired=admin
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+CloseApplications=yes
+RestartApplications=no
+VersionInfoVersion=1.9.6.0
+VersionInfoDescription=DOT Media Windows Installer
+[Languages]
+Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
+[Tasks]
+Name: "desktopicon"; Description: "Masaüstü kısayolu oluştur"; GroupDescription: "Ek seçenekler:"; Flags: checkedonce
 [Files]
 Source: "..\dist\DOT_Media\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-
 [Icons]
-Name: "{autoprograms}\DOT Media"; Filename: "{app}\{#AppExeName}"
-Name: "{autodesktop}\DOT Media"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
-
-[Tasks]
-Name: "desktopicon"; Description: "Masaüstü kısayolu oluştur"; GroupDescription: "Ek görevler:"
+Name: "{autoprograms}\DOT Media"; Filename: "{app}\{#AppExe}"; IconFilename: "{app}\{#AppExe}"
+Name: "{autodesktop}\DOT Media"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+[Run]
+Filename: "{app}\{#AppExe}"; Description: "DOT Media uygulamasını şimdi başlat"; Flags: nowait postinstall skipifsilent
+[UninstallDelete]
+; Kullanıcının İndirilenler\DOT içeriğine dokunulmaz.
