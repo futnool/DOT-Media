@@ -6,6 +6,9 @@ on:
     tags:
       - 'v*.*.*'
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -26,11 +29,12 @@ jobs:
       - name: Surumu kontrol et
         shell: pwsh
         run: |
-          $tag = '${{ github.ref_name }}'
-          if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') {
-            throw 'vX.Y.Z etiketi gerekli'
+          $version = (Select-String -Path app.py -Pattern "APP_VERSION = '(\d+\.\d+\.\d+)'").Matches.Groups[1].Value
+          if (-not $version) { throw 'app.py surumu bulunamadi' }
+          $tag = 'v' + $version
+          if ('${{ github.ref_type }}' -eq 'tag' -and '${{ github.ref_name }}' -ne $tag) {
+            throw "Tag ve uygulama surumu uyusmuyor: $tag"
           }
-          $version = $Matches[1]
           $app = Select-String -Path app.py -Pattern "APP_VERSION = '$version'" -SimpleMatch
           if (-not $app) {
             throw "app.py surumu uyusmuyor: $version"
@@ -85,10 +89,15 @@ jobs:
           "$hash  DOT-Media-Setup-v$version.exe" | Set-Content "$file.sha256" -Encoding ascii
 
       - name: GitHub Release yayinla
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            release/*.exe
-            release/*.sha256
-          generate_release_notes: true
-          fail_on_unmatched_files: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Select-String -Path app.py -Pattern "APP_VERSION = '(\d+\.\d+\.\d+)'").Matches.Groups[1].Value
+          $tag = "v$version"
+          $existing = gh release view $tag --json isDraft --jq '.isDraft' 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            throw "Release zaten mevcut: $tag. Otomatik uzerine yazilmayacak."
+          }
+          gh release create $tag "release/DOT-Media-Setup-v$version.exe" "release/DOT-Media-Setup-v$version.exe.sha256" --target "${{ github.sha }}" --title "DOT Media v$version — NEBULA REFINED" --generate-notes
+
