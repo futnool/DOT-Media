@@ -1,5 +1,5 @@
 #define AppName "DOT Media"
-#define AppVersion "2.1.1"
+#define AppVersion "2.1.2"
 #define AppExe "DOT_Media.exe"
 [Setup]
 AppId={{B91A7642-18A2-46E5-BF34-7992A36E3C9A}
