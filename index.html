@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOT Media — v2.0.4</title>
+    <title>DOT Media — v2.1.0</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -220,6 +220,47 @@ body.dot-live-theme .studio-card,body.dot-live-theme .glass-card,body.dot-live-t
 @keyframes dotSweetSpark{0%{opacity:1;transform:rotate(var(--angle)) translateX(0) scale(1.3)}100%{opacity:0;transform:rotate(var(--angle)) translateX(var(--distance)) scale(.2)}}
 @media(prefers-reduced-motion:reduce){.dot-sweet-burst{display:none!important}}
 </style>
+<script>
+/* DOT Media v2.1.0: preserve selected settings outside WebView storage. */
+(function(){
+  const keys=['dot_history_v1','dot_theme','dot_custom_color','dot_studio_delay',
+    'dot_auto_update_check','dot_window_size','dot_live_dark','dot_live_blur',
+    'dot_live_motion','nebula_mini_visible','dot_delight_v173'];
+  const captured={};
+  for(const k of keys){try{const v=localStorage.getItem(k);if(v!==null)captured[k]=v;}catch(e){}}
+  let ready=false,timer=null,started=false;
+  const nativeSet=Storage.prototype.setItem;
+  function snapshot(){const out={};for(const k of keys){try{const v=localStorage.getItem(k);if(v!==null)out[k]=v;}catch(e){}}return out;}
+  async function save(){if(!ready||!window.pywebview?.api?.ui_state_save)return;
+    try{const r=await window.pywebview.api.ui_state_save(snapshot());if(r?.error)console.warn('DOT state:',r.error)}catch(e){console.warn('DOT state:',e)}
+  }
+  Storage.prototype.setItem=function(key,value){nativeSet.call(this,key,value);
+    if(this===localStorage && keys.includes(key) && ready){clearTimeout(timer);timer=setTimeout(save,350)}
+  };
+  async function hydrate(){
+    if(started||!window.pywebview?.api?.ui_state_load)return;
+    started=true;
+    try{
+      const result=await window.pywebview.api.ui_state_load();
+      if(!result?.ok){console.warn('DOT state load:',result?.error);return;}
+      const remote=result.values||{};
+      const merged=Object.keys(remote).length?remote:captured;
+      let changed=false;
+      for(const [key,val] of Object.entries(merged)){
+        if(!keys.includes(key)||typeof val!=='string')continue;
+        if(localStorage.getItem(key)!==val){nativeSet.call(localStorage,key,val);changed=true;}
+      }
+      ready=true;
+      if(!Object.keys(remote).length && Object.keys(captured).length)await save();
+      if(changed && sessionStorage.getItem('dot_ui_hydrated')!=='1'){
+        sessionStorage.setItem('dot_ui_hydrated','1');location.reload();
+      }
+    }catch(e){console.warn('DOT UI recovery:',e)}
+  }
+  window.addEventListener('pywebviewready',hydrate,{once:true});
+  if(window.pywebview?.api?.ui_state_load)hydrate();
+})();
+</script>
 </head>
 <body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
 <div id="dotLiveBackdrop" aria-hidden="true"></div>
@@ -265,7 +306,7 @@ setTimeout(finish,6500);
   </nav>
   <div class="sidebar-footer mt-auto">
     <div class="dot-runtime-row"><span class="dot-runtime-indicator" aria-hidden="true"></span><span>MASAÜSTÜ SÜRÜMÜ</span></div>
-    <div class="dot-version-row"><span class="dot-version-number" id="dotSidebarVersion">v2.0.4</span><span class="dot-version-separator"></span><span class="dot-version-label" id="dotSidebarEdition">VERSION SYNC</span></div>
+    <div class="dot-version-row"><span class="dot-version-number" id="dotSidebarVersion">v2.1.0</span><span class="dot-version-separator"></span><span class="dot-version-label" id="dotSidebarEdition">VERSION SYNC</span></div>
     <div class="dot-footer-caption">DOT Media · WINDOWS</div>
   </div>
 </aside>
@@ -614,7 +655,7 @@ setTimeout(finish,6500);
 
 
 <div id="profilePage" class="studio-page hidden space-y-6">
-  <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs" id="dotProfileVersion">v2.0.4</span></div>
+  <section class="studio-card space-y-4"><div class="flex justify-between items-center"><div><h2 class="text-2xl font-black">◎ Instagram Profil İndirici</h2><p class="studio-muted">Herkese açık ve erişilebilir gönderileri önce listele, sonra seçerek indir.</p></div><span class="text-fuchsia-300 text-xs" id="dotProfileVersion">v2.1.0</span></div>
   <div class="space-y-2"><label for="profileSavedSelect" class="studio-muted text-xs font-bold">💜 Kayıtlı Profillerim</label><div class="flex flex-wrap gap-2 items-center"><select id="profileSavedSelect" class="studio-field flex-1 min-w-[170px]" aria-label="Kayıtlı Instagram profili seç"><option value="">Kayıtlı profil seç...</option></select><button id="profileSave" class="studio-button" type="button">♡ Profili Kaydet</button><button id="profileRemove" class="studio-button" type="button">🗑 Kaydı Sil</button></div><p class="studio-muted text-xs">Kayıtlar Windows AppData\Roaming\DOT Media klasöründe tutulur. Profil seçince ilk 4 gönderi taranır.</p><div class="flex flex-wrap gap-2 mt-2"><button id="profileExport" class="studio-button" type="button">📤 JSON Yedeği Al</button><button id="profileImport" class="studio-button" type="button">📥 JSON İçe Aktar</button><input id="profileImportFile" type="file" accept=".json,application/json" class="hidden"><span id="profileSaveStatus" class="studio-muted text-xs self-center" role="status">Kayıt sistemi yükleniyor...</span></div></div>
   <div class="flex flex-wrap gap-3"><input id="profileUsername" class="studio-field flex-1 min-w-[190px]" placeholder="@kullaniciadi" autocomplete="off"><span class="studio-muted text-xs self-center">İlk 4 gönderi otomatik gösterilir</span><button id="profileScan" class="studio-button">🔎 Profili Tara</button></div><p id="profileStatus" class="studio-muted" role="status">Girişsiz erişim Instagram tarafından sınırlanabilir. Gizli hesaplar desteklenmez.</p><div class="flex gap-3 flex-wrap"><button id="profileSelectAll" class="studio-button" type="button">Tümünü Seç</button><button id="profileSelectNone" class="studio-button" type="button">Seçimi Kaldır</button><button id="profileDownload" class="studio-button" type="button">⬇ Seçilenleri İndir</button></div><div id="profileResults" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div><div class="flex flex-wrap gap-2"><button id="profileMore" class="studio-button hidden" type="button">＋ 4 Daha Göster</button><button id="profileStories" class="studio-button" type="button">◎ Bu Profilin Hikâyeleri</button></div></section>
 </div>
@@ -764,7 +805,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
  <section class="dot-about-hero space-y-5">
   <div class="dot-about-kicker">GELİŞTİRİCİ · BÜNO 💙</div>
   <div class="dot-about-identity"><img src="dot-icon.png" alt="DOT Media logosu"><div><h2>DOT Media</h2><p class="studio-muted text-sm">Medyanın en güzel hâli, tek bir yerde.</p></div></div>
-  <div class="flex flex-wrap items-center gap-2"><span class="dot-about-pill">✦ <span id="dotAboutVersion">v2.0.4</span></span><span class="dot-about-pill" id="dotAboutEdition">VERSION SYNC & UI FIX</span><span class="dot-about-pill">🖥️ Windows Masaüstü</span></div>
+  <div class="flex flex-wrap items-center gap-2"><span class="dot-about-pill">✦ <span id="dotAboutVersion">v2.1.0</span></span><span class="dot-about-pill" id="dotAboutEdition">VERSION SYNC & UI FIX</span><span class="dot-about-pill">🖥️ Windows Masaüstü</span></div>
   <p class="studio-muted leading-7 text-sm">Instagram, YouTube, TikTok, RedNote ve desteklenen diğer platformlardan erişilebilir içerikleri tek tek veya toplu indir. Profil keşfi, hikâyeler, indirme kuyruğu ve akıllı araçlar tek bir merkezde.</p>
  </section>
  <div class="dot-about-grid">
@@ -1290,6 +1331,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
         // Keep original DOM and event handlers; only change which sections are visible.
         const mainPages=new Set(['home','download','batch','stories','history','convert']);
         function navigateStudio(page) {
+            if(page==='download')page='home';
             if(!mainPages.has(page) && !['settings','about','gallery','profile','center'].includes(page)) page='home';
             settingsPage.classList.toggle('hidden',page!=='settings');
             centerPage.classList.toggle('hidden',page!=='center');
@@ -1323,6 +1365,7 @@ body[data-dot-theme] .to-pink-600,body[data-dot-theme] .to-fuchsia-600{--tw-grad
             window.scrollTo(0,0);
         }
         // The converter and batch panels are now dedicated pages, not home widgets.
+        document.querySelectorAll('.dot-nav[data-page="download"]').forEach(el=>el.classList.add('hidden'));
         navigateStudio('home');
         document.querySelectorAll('.dot-nav').forEach(btn=>btn.addEventListener('click',()=>navigateStudio(btn.dataset.page)));
         const storedDelay=localStorage.getItem('dot_studio_delay')||'2';
