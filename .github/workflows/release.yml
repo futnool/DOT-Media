@@ -3,12 +3,11 @@ name: DOT Media Windows Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*.*.*'
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: write
