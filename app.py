@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.0.5'
+APP_VERSION = '2.1.0'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -25,6 +25,7 @@ DATA_HOME = Path(os.environ.get('APPDATA') or (Path.home() / '.config')) / 'DOT 
 PROFILE_FILE = DATA_HOME / 'instagram_profiles.json'
 PROFILE_BACKUP = DATA_HOME / 'instagram_profiles.backup.json'
 PROFILE_LOCK = threading.RLock()
+UI_STATE_LOCK = threading.RLock()
 
 def _profile_names(values):
     if not isinstance(values, list):
@@ -59,6 +60,42 @@ def _atomic_json(path, profiles):
         temporary.unlink(missing_ok=True)
 
 class API:
+    def ui_state_load(self):
+        with UI_STATE_LOCK:
+            path = DATA_HOME / 'ui_state.json'
+            try:
+                data = json.loads(path.read_text(encoding='utf-8'))
+                if not isinstance(data, dict):
+                    raise ValueError('Invalid UI state')
+                return {'ok': True, 'values': {k: v for k, v in data.items() if isinstance(k, str) and isinstance(v, str)}}
+            except FileNotFoundError:
+                return {'ok': True, 'values': {}}
+            except Exception as exc:
+                return {'error': 'Arayüz kayıtları okunamadı: ' + str(exc)[:160]}
+
+    def ui_state_save(self, values):
+        with UI_STATE_LOCK:
+            if not isinstance(values, dict) or len(values) > 100:
+                return {'error': 'Geçersiz arayüz verisi.'}
+            filtered = {k: v for k, v in values.items() if isinstance(k, str) and k.startswith(('dot_', 'nebula_')) and isinstance(v, str) and len(v) < 100000}
+            if sum(map(len, filtered.values())) > 300000:
+                return {'error': 'Arayüz verisi çok büyük.'}
+            try:
+                path = DATA_HOME / 'ui_state.json'
+                path.parent.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+                try:
+                    with tmp.open('w', encoding='utf-8') as file:
+                        json.dump(filtered, file, ensure_ascii=False)
+                        file.flush()
+                        os.fsync(file.fileno())
+                    os.replace(tmp, path)
+                finally:
+                    tmp.unlink(missing_ok=True)
+                return {'ok': True}
+            except Exception as exc:
+                return {'error': 'Arayüz verisi kaydedilemedi: ' + str(exc)[:160]}
+
     def profiles_load(self):
         with PROFILE_LOCK:
             try:
@@ -81,12 +118,22 @@ class API:
         with PROFILE_LOCK:
             try:
                 profiles = _profile_names(values)
-                # Backup always contains the last known valid primary version.
+                old = None
                 if PROFILE_FILE.exists():
-                    old = _read_profile_file(PROFILE_FILE)
-                    _atomic_json(PROFILE_BACKUP, old)
+                    try:
+                        old = _read_profile_file(PROFILE_FILE)
+                    except (ValueError, OSError, KeyError, TypeError):
+                        logging.exception('Primary profile file damaged; preserving for recovery')
+                        if PROFILE_BACKUP.exists():
+                            old = _read_profile_file(PROFILE_BACKUP)
+                        damaged = PROFILE_FILE.with_name('instagram_profiles.damaged.' + datetime.datetime.now().strftime('%Y%m%d_%H%M%S_%f') + '.json')
+                        shutil.copy2(PROFILE_FILE, damaged)
+                elif PROFILE_BACKUP.exists():
+                    old = _read_profile_file(PROFILE_BACKUP)
                 _atomic_json(PROFILE_FILE, profiles)
-                if not PROFILE_BACKUP.exists():
+                if old is not None:
+                    _atomic_json(PROFILE_BACKUP, old)
+                elif not PROFILE_BACKUP.exists():
                     _atomic_json(PROFILE_BACKUP, profiles)
                 return {'ok': True, 'profiles': profiles, 'path': str(PROFILE_FILE)}
             except Exception as exc:
@@ -341,7 +388,18 @@ class API:
             logging.exception('Güncelleme kontrolü')
             return {'error': 'GitHub kontrolü başarısız: ' + str(exc)[:180]}
 
+    def update_busy(self):
+        with self.lock:
+            active = [j for j in self.jobs.values() if j.get('status') in ('queued', 'processing', 'downloading', 'converting')]
+        with self.batch_lock:
+            pending = len(self.batch_queue)
+            running = self.batch_running
+        return {'busy': bool(active or pending or running), 'active': len(active), 'pending': pending}
+
     def update_install(self, latest, url, sha256):
+        busy = self.update_busy()
+        if busy['busy']:
+            return {'error': 'Aktif veya bekleyen indirmeler var. Güncellemeden önce tamamlanmalarını bekle.', **busy}
         # Check again on server side; JS arguments are untrusted.
         checked = self.update_check()
         if not checked.get('newer') or not checked.get('can_install'):
@@ -369,6 +427,9 @@ class API:
             partial.replace(target)
             if os.name != 'nt':
                 return {'ok':True,'path':str(target),'message':'Windows dışında otomatik kurulum başlatılmaz.'}
+            busy = self.update_busy()
+            if busy['busy']:
+                return {'error':'İndirme başladı; kurulum ertelendi. İndirmeler bitince yeniden dene.', **busy}
             # Inno Setup preserves the existing AppId and install directory. The installer
             # is verified above and runs quietly after DOT Media closes.
             subprocess.Popen([str(target), '/VERYSILENT', '/SUPPRESSMSGBOXES',
@@ -682,6 +743,9 @@ class API:
             return {'error': 'Bir seferde en fazla 200 farklı bağlantı ekleyebilirsin.'}
         if not accepted:
             return {'error': 'Desteklenen Instagram, TikTok, YouTube, X veya RedNote bağlantısı bulunamadı.'}
+        profile = self.preferences.get('profile', 'best')
+        batch_kind = 'audio' if profile == 'audio' else 'video'
+        batch_quality = '720p' if profile == 'small' else 'En İyi'
         with self.batch_lock:
             if len(self.batch_queue) + len(accepted) > 300:
                 return {'error': 'Kuyruk dolu. Önce mevcut işlemlerin tamamlanmasını bekle.'}
@@ -692,7 +756,7 @@ class API:
                 platform = 'Instagram' if 'instagram.com' in host else 'TikTok' if 'tiktok.com' in host else 'YouTube' if ('youtube.com' in host or host == 'youtu.be') else 'RedNote' if any(x in host for x in ('xiaohongshu.com','xhslink.com','rednote.com')) else 'Pinterest' if ('pinterest.com' in host or 'pin.it' in host) else 'Diğer'
                 with self.lock:
                     self.jobs[jid] = {'id':jid,'title':platform + ' • ' + url.split('?')[0][-45:],
-                                      'progress':0,'status':'queued','error':'','path':'','platform':platform,'url':url,'speed':'','eta':'','kind':'video','quality':'En İyi','gallery_mode':'all'}
+                                      'progress':0,'status':'queued','error':'','path':'','platform':platform,'url':url,'speed':'','eta':'','kind':batch_kind,'quality':batch_quality,'gallery_mode':'all'}
                 self.batch_queue.append((jid, url, delay))
                 ids.append(jid)
             if not self.batch_running:
@@ -713,8 +777,10 @@ class API:
                     continue
             self._set(jid, status='processing', progress=1)
             # Each job is processed before the next one starts.
-            profile=self.preferences.get('profile','best')
-            self._download(jid, url, 'audio' if profile=='audio' else 'video', '720p' if profile=='small' else 'En İyi', 'all')
+            with self.lock:
+                job = self.jobs[jid]
+                kind, quality, gallery_mode = job['kind'], job['quality'], job['gallery_mode']
+            self._download(jid, url, kind, quality, gallery_mode)
             if delay: time.sleep(delay)
 
     def cancel_queued(self, jid):
