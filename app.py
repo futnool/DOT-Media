@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.1.0'
+APP_VERSION = '2.1.1'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -406,7 +406,7 @@ class API:
             return {'error': checked.get('error') or 'Kurulabilir yeni sürüm bulunamadı.'}
         if latest != checked['latest'] or url != checked['asset_url'] or sha256.lower() != checked['sha256'].lower():
             return {'error': 'Güncelleme bilgileri değişmiş; tekrar kontrol et.'}
-        repo = self.preferences['update_repo']
+        repo = self.preferences.get('update_repo') or 'futnool/DOT-Media'
         if not url.startswith('https://github.com/' + repo + '/releases/download/'):
             return {'error': 'Güvenilir olmayan indirme bağlantısı.'}
         target = OUTPUT / ('DOT-Media-Setup-v' + latest + '.exe')
