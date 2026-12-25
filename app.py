@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.1.1'
+APP_VERSION = '2.1.2'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
@@ -1409,6 +1409,6 @@ class API:
 
 if __name__=='__main__':
     api = API()
-    window = webview.create_window('DOT Media • Medya Merkezi',str(ROOT/'index.html'),js_api=api,width=1150,height=850,min_size=(820,650),background_color='#09090b',frameless=True,easy_drag=False)
+    window = webview.create_window('DOT Media • Medya Merkezi',str(ROOT/'index.html'),js_api=api,width=1150,height=850,min_size=(820,650),background_color='#09090b',frameless=True,easy_drag=True)
     # Sync when users maximize/restore using Windows keyboard shortcuts too.
     webview.start(debug=False)
