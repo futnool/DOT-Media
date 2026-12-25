@@ -9,7 +9,7 @@ import instaloader
 ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).parent))
 OUTPUT = Path.home() / 'Downloads' / 'DOT'
 OUTPUT.mkdir(parents=True, exist_ok=True)
-APP_VERSION = '2.1.2'
+APP_VERSION = '2.1.3'
 ALLOWED = ('youtube.com','youtu.be','instagram.com','tiktok.com','x.com','twitter.com','xiaohongshu.com','xhslink.com','rednote.com','pinterest.com','pin.it')
 
 def ffmpeg_path():
